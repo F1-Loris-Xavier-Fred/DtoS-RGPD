@@ -90,21 +90,22 @@
 <a id="preuves"></a>
 ## 2. Preuves (étape 13)
 
-Commande exécutée : …
+### Commande exécutée
+…
 
-Sortie du premier passage (copiez-la) :
+### Sortie du premier passage (copiez-la)
 
 ```
 …
 ```
 
-Sortie du second passage (copiez-la) :
+### Sortie du second passage (copiez-la)
 
 ```
 …
 ```
 
-Contrôle par procédure (avant → après, échantillon vérifié, faux positifs, oublis) :
+### Contrôle par procédure (avant → après, échantillon vérifié, faux positifs, oublis)
 
 - **P1** · avant : … · après : … · échantillon : … · faux positifs : … · oublis : …
 - **P2** · avant : … · après : … · échantillon : … · faux positifs : … · oublis : …
@@ -113,13 +114,13 @@ Contrôle par procédure (avant → après, échantillon vérifié, faux positif
 - **P5** · avant : … · après : … · échantillon : … · faux positifs : … · oublis : …
 - **P6** · lignes : … · vérification qu'aucune colonne identifiante ne reste : …
 
-Extrait de la table `journal_tri` après les deux passages :
+### Extrait de la table `journal_tri` après les deux passages
 
 ```
 …
 ```
 
-Ce que votre script ne détecte pas encore, et ce que vous proposez :
+### Limites du script et améliorations proposées
 - …
 
 ---
@@ -127,6 +128,7 @@ Ce que votre script ne détecte pas encore, et ce que vous proposez :
 <a id="planification"></a>
 ## 3. Planification (étape 14)
 
+### Rythme et responsabilités
 - À chaque import de nouvelles données, on lance : …
 - Chaque semaine / chaque mois, on lance : …
 - Ce qui reste manuel, qui le fait, comment c'est validé : …
