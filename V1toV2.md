@@ -18,11 +18,12 @@ Objectif : intégrer les exigences et le dossier RGPD directement dans notre str
 ## 3. Base de données et Snowflake V2
 - **Structure :** Le script d'initialisation `sql/snowflake_init.sql` crée les tables nécessaires (dont `USERS` et la table de logs/connexions).
 - **Rappel de conception (Merise) :**
-  > **Merise :**
-  > 
+  
+> **Merise :**
   > - **MCD** → Schéma des **entités** et associations avec les **cardinalités** *(pas encore des tables)*.
   > - **MRD / MLD** → Schéma des **tables** reliées par des flèches avec les **clés primaires (PK) et étrangères (FK)** *(le MLD est le schéma visuel, le MRD est la version texte)*.
   > - **MPD** → Le même schéma avec les **types de données** (`INT`, `VARCHAR`...), qui sert à générer le **fichier SQL** de création de la BDD.
+  > 
 - **Sécurité & Logs :** La journalisation des connexions est gérée dans `onglets/auth.py` et s'appuie sur Snowflake (table `LOGIN_LOGS` / `CONNEXION`). Aucun mot de passe en clair ni information excessive dans les logs.
 
 ## 4. Implémentation des procédures RGPD (P1 à P6)
