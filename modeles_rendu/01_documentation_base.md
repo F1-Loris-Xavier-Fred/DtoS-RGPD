@@ -32,20 +32,19 @@
 - **Problèmes de doublons potentiels :** 
   - même `email` et mêmes `nom`/`prenom`, à vérifier avant de conclure qu'il s'agit de la même personne (ex. CLI00017 et CLI01228).
 - **Problèmes de cohérence des dates :**
-  -  `date_dernier_achat` antérieure à `date_creation` (ex. CLI00232).
+  - `date_dernier_achat` antérieure à `date_creation` (ex. CLI00232).
 - **Problèmes de cohérence des achats :**
-  -  `nb_achats` égal à 0 alors que `montant_total_eur` est positif (ex. CLI00274).
+  - `nb_achats` égal à 0 alors que `montant_total_eur` est positif (ex. CLI00274).
 
-### Problèmes repérés dans les commentaires (au moins 50 lus) :
-- Présence de coordonnées personnelles (ex. CLI00038), de données bancaires (ex. CLI00021), ainsi que de mentions sensibles ou de jugements sur les clients (ex. CLI00081, CLI00069), à confirmer par lecture manuelle.
+### Problèmes repérés dans les commentaires (au moins 50 lus manuellement) :
+- La vérification manuelle a confirmé la présence de coordonnées personnelles (ex. CLI00038), de données bancaires (ex. CLI00021), ainsi que de mentions sensibles ou de jugements sur les clients (ex. CLI00081, CLI00069). Ces contenus contreviennent aux consignes du brief RGPD et doivent être masqués ou supprimés selon la procédure P3.
 
 
 ### Problèmes repérés dans le journal des connexions :
-- **Problème de typage :** 
+- **Problème de typage :**
   - `horodatage`, str → date/heure.
-- **Données personnelles à protéger :**
-  -  chaque entrée contient `identifiant_saisi` et `adresse_ip` ; 
-  - limiter l'accès au journal et supprimer les données après un an, conformément au brief.
+- **Problèmes RGPD vérifiés manuellement dans le CSV :**
+  - Chaque entrée contient `identifiant_saisi` et `adresse_ip` en clair. Ce sont des données personnelles non anonymisées ; leur accès doit être limité et leur conservation limitée à un an, conformément au brief.
 
 ---
 
