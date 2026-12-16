@@ -1,7 +1,7 @@
 # 03 · Procédures de tri RGPD
 
-**Groupe :**
-**Membres :**
+**Groupe : FLX - Data to Survive**
+**Membres : Frédéric ARNOULD - Loris BRIQUET - Xavier DAMIENS**
 **À remplir : mercredi 16 (étape 11) et jeudi 17 (étapes 13 et 14)**
 
 > Remplissez dans l'ordre. Remplacez chaque `…` par votre réponse.

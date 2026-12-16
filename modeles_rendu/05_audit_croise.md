@@ -1,7 +1,7 @@
 # 05 · Audit RGPD croisé
 
-**Groupe auditeur :**
-**Groupe audité :**
+**Groupe : FLX - Data to Survive**
+**Membres : Frédéric ARNOULD - Loris BRIQUET - Xavier DAMIENS**
 **Lien du dépôt audité :**
 **À remplir : vendredi 18 matin (étape 16), puis à copier dans une issue GitHub du groupe audité**
 

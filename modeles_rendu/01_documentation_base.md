@@ -52,24 +52,25 @@
 ## 2. Modèle (étape 3)
 
 ### Liens vers les modèles
-- Lien vers le MCD mis à jour (image ou fichier dans le dépôt) : …
-- Lien vers le MPD mis à jour : …
+- Lien vers le MCD mis à jour : [MCD](../docs/MCD-DtoS-RGPD.png)
+- Lien vers le MPD mis à jour : [MPD](../docs/MPD-DtoS-RGPD.png) (à créer)
 
 ### Entité CLIENT
-- Identifiant : …
-- Lien avec les tables de votre projet (oui/non, lequel, pourquoi) : …
+- Identifiant : `ID_CLIENT` dans `CLIENTS`.
+- Lien avec les tables de votre projet (oui/non, lequel, pourquoi) : Oui. `CLIENTS` est lié facultativement à `CIVILITES`, `ADRESSES` et `CANAUX_ACQUISITION`, et à plusieurs `COORDONNEES_CLIENTS` et `COMMENTAIRES_CLIENTS`. Chaque client est associé à exactement un compte dans `USERS` via `CLIENTS.ID_USER`. Une vente pourra lui être associée lorsque les ventes détaillées seront disponibles. Il n’a pas de lien direct avec `CLIENTS_ANALYSE`, afin de préserver la séparation RGPD.
 
 ### Entité UTILISATEUR
-- Identifiant : …
-- D'où viennent les utilisateurs : …
+- Identifiant : `ID_USER` dans `USERS`.
+- D'où viennent les utilisateurs : des comptes de connexion de l’application. Chaque client possède un compte utilisateur ; les administrateurs et autres comptes internes peuvent exister sans être liés à un client. La connexion utilise `MAIL_CONNEXION`, unique, et un mot de passe stocké sous forme de hash.
 
 ### Entité CONNEXION
-- Identifiant : …
+- Identifiant : `ID_EVENEMENT` dans `TENTATIVES_CONNEXION`.
 
 ### Association UTILISATEUR — CONNEXION
-- Cardinalité côté UTILISATEUR, avec la phrase qui la justifie : …
-- Cardinalité côté CONNEXION, avec la phrase qui la justifie : …
-- Que fait-on d'une tentative avec un identifiant inconnu : …
+- Cardinalité : aucune association directe dans le modèle ; `TENTATIVES_CONNEXION` ne contient pas de clé étrangère vers `USERS`.
+- Justification : les tentatives sont journalisées indépendamment des comptes, qu’ils soient connus ou non.
+- Que fait-on d'une tentative avec un identifiant inconnu : On conserve l’événement et l’identifiant saisi dans `TENTATIVES_CONNEXION`, sans créer de compte ni de lien vers `USERS`.
+- Protection : `identifiant_saisi` peut permettre d’identifier une personne ; le journal reste donc une donnée personnelle, à accès limité et conservée un an selon le brief.
 
 ---
 

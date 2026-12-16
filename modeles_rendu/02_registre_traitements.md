@@ -1,7 +1,7 @@
 # 02 · Inventaire des données personnelles et registre des traitements
 
-**Groupe :**
-**Membres :**
+**Groupe : FLX - Data to Survive**
+**Membres : Frédéric ARNOULD - Loris BRIQUET - Xavier DAMIENS**
 **À remplir : mardi 15 (étapes 7 à 10)**
 
 > Remplissez dans l'ordre. Remplacez chaque `…` par votre réponse.

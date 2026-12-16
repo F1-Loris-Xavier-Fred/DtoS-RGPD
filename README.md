@@ -25,14 +25,14 @@ L'application propose par défaut les cinq circuits du projet, mais permet aussi
   * Suivi quotidien des tâches -> [Tableau de suivi — Data to Survive](https://docs.google.com/spreadsheets/d/1i7hicBHCIE0ChhZ_ZcqStX2iAYfbgVwJfkxkMjlQ4_U/edit?gid=0#gid=0)
 * **Github**
   * **Organisation** -> [F1-Loris-Xavier-Fred](https://github.com/F1-Loris-Xavier-Fred)
-  * **Repository** -> [Data-to-Survive](https://github.com/F1-Loris-Xavier-Fred/Data-to-Survive)
-  * **Kanban** -> [Kanban Projet Data to Survive](https://github.com/orgs/F1-Loris-Xavier-Fred/projects/3/views/1)
+  * **Repository** -> [Data-to-Survive](https://github.com/F1-Loris-Xavier-Fred/DtoS-RGPD)
+  * **Kanban** -> [Kanban Projet Data to Survive](https://github.com/orgs/F1-Loris-Xavier-Fred/projects/4)
 * **Branches Git**
-  * **`main`** branche version stable du projet [-> lien](https://github.com/F1-Loris-Xavier-Fred/Data-to-Survive/tree/main)
-  * **`dev`** branche d'intégration commune de l'équipe [-> lien](https://github.com/F1-Loris-Xavier-Fred/Data-to-Survive/tree/dev) 
-  * **`dev-fred`** branche de développement de **Fred** [-> lien](https://github.com/F1-Loris-Xavier-Fred/Data-to-Survive/tree/dev-fred)
-  * **`dev-xavier`** branche de développement de **Xavier** [-> lien](https://github.com/F1-Loris-Xavier-Fred/Data-to-Survive/tree/dev-xavier)
-  * **`dev-loris`** branche de développement de **Loris** [-> lien](https://github.com/F1-Loris-Xavier-Fred/Data-to-Survive/tree/dev-loris)
+  * **`main`** branche version stable du projet [-> lien](https://github.com/F1-Loris-Xavier-Fred/DtoS-RGPD/tree/main)
+  * **`dev`** branche d'intégration commune de l'équipe [-> lien](https://github.com/F1-Loris-Xavier-Fred/DtoS-RGPD/tree/dev) 
+  * **`dev-fred`** branche de développement de **Fred** [-> lien](https://github.com/F1-Loris-Xavier-Fred/DtoS-RGPD/tree/dev-fred)
+  * **`dev-xavier`** branche de développement de **Xavier** [-> lien](https://github.com/F1-Loris-Xavier-Fred/DtoS-RGPD/tree/dev-xav)
+  * **`dev-loris`** branche de développement de **Loris** [-> lien](https://github.com/F1-Loris-Xavier-Fred/DtoS-RGPD/tree/dev-loris)
 
 ---
 
