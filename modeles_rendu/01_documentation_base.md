@@ -57,7 +57,7 @@
 
 ### Entité CLIENT
 - Identifiant : `ID_CLIENT` dans `CLIENTS`.
-- Lien avec les tables de votre projet (oui/non, lequel, pourquoi) : Oui. `CLIENTS` est lié facultativement à `CIVILITES` et `ADRESSES`, obligatoirement à `CANAUX_ACQUISITION`, et à plusieurs `COORDONNEES_CLIENTS` et `COMMENTAIRES_CLIENTS`. Chaque client est associé à exactement un compte dans `USERS` via `CLIENTS.ID_USER`. Une vente pourra lui être associée lorsque les ventes détaillées seront disponibles. Il n’a pas de lien direct avec `CLIENTS_ANALYSE`, afin de préserver la séparation RGPD.
+- Lien avec les tables de votre projet (oui/non, lequel, pourquoi) : Oui. `CLIENTS` est lié facultativement à `CIVILITES`, `ADRESSES` et `CANAUX_ACQUISITION`, et à plusieurs `COORDONNEES_CLIENTS` et `COMMENTAIRES_CLIENTS`. Chaque client est associé à exactement un compte dans `USERS` via `CLIENTS.ID_USER`. Une vente pourra lui être associée lorsque les ventes détaillées seront disponibles. Il n’a pas de lien direct avec `CLIENTS_ANALYSE`, afin de préserver la séparation RGPD.
 
 ### Entité UTILISATEUR
 - Identifiant : `ID_USER` dans `USERS`.
@@ -67,9 +67,10 @@
 - Identifiant : `ID_EVENEMENT` dans `TENTATIVES_CONNEXION`.
 
 ### Association UTILISATEUR — CONNEXION
-- Cardinalité côté UTILISATEUR, avec la phrase qui la justifie : Un utilisateur peut avoir zéro à plusieurs tentatives de connexion (0,N), car il peut ne s’être jamais connecté ou avoir tenté de se connecter plusieurs fois.
-- Cardinalité côté CONNEXION, avec la phrase qui la justifie : Une tentative est associée à zéro ou un utilisateur (0,1) : si l’identifiant est reconnu, elle est liée au compte correspondant ; sinon, aucun utilisateur n’est associé.
-- Que fait-on d'une tentative avec un identifiant inconnu : On conserve l’événement avec `ID_USER` à `NULL`, sans créer de faux compte utilisateur.
+- Cardinalité : aucune association directe dans le modèle ; `TENTATIVES_CONNEXION` ne contient pas de clé étrangère vers `USERS`.
+- Justification : les tentatives sont journalisées indépendamment des comptes, qu’ils soient connus ou non.
+- Que fait-on d'une tentative avec un identifiant inconnu : On conserve l’événement et l’identifiant saisi dans `TENTATIVES_CONNEXION`, sans créer de compte ni de lien vers `USERS`.
+- Protection : `identifiant_saisi` peut permettre d’identifier une personne ; le journal reste donc une donnée personnelle, à accès limité et conservée un an selon le brief.
 
 ---
 

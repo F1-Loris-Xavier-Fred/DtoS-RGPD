@@ -99,14 +99,13 @@ users
     role_user
     id_client (FK, nullable, unique)
 
-tentatives_connexion
+connexion
     id_evenement (PK)
     horodatage
     identifiant_saisi
     adresse_ip
     resultat
     navigateur
-    id_user (FK, nullable si identifiant inconnu)
 
 ## Zone d'analyse — pseudonymisee, acces applicatif limite
 

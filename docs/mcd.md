@@ -117,8 +117,6 @@ erDiagram
     CLIENT ||--o{ COMMENTAIRE_CLIENT : concerne
     UTILISATEUR o|--o{ COMMENTAIRE_CLIENT : redige
     CLIENT o|--o| UTILISATEUR : possede_un_compte
-    UTILISATEUR o|--o{ TENTATIVE_CONNEXION : effectue
-
     %% Ventes detaillees, si les donnees transactionnelles existent
     CLIENT o|--o{ VENTE : effectue
     VENTE ||--|{ LIGNE_VENTE : contient
@@ -296,8 +294,8 @@ erDiagram
 
 - `UTILISATEUR` regroupe les comptes existants de l'application et les comptes
   CRM eventuellement lies a un client.
-- Une tentative avec un identifiant inconnu n'a pas d'utilisateur associe ;
-  le lien vers `UTILISATEUR` est donc facultatif.
+- `TENTATIVE_CONNEXION` n'est pas reliee a `UTILISATEUR` : elle enregistre
+  l'identifiant saisi independamment de l'existence d'un compte correspondant.
 - Un resultat de tour est identifie par le Grand Prix, le pilote et le numero
   de tour, comme dans la cle composee du modele physique existant.
 - Une adresse peut etre partagee par plusieurs clients ; chaque client a au plus
