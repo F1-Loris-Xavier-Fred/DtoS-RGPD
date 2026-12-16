@@ -1,38 +1,11 @@
 import os
 from pathlib import Path
 import tomllib
-from dotenv import load_dotenv
 import pandas as pd
 import snowflake.connector
 from snowflake.connector.pandas_tools import write_pandas
 
 secrets_path = Path(".streamlit/secrets.toml")
-
-if not secrets_path.exists():
-    env_path = Path(".streamlit/.env")
-    if not env_path.exists():
-        raise FileNotFoundError(
-            "Ni .streamlit/secrets.toml ni .env n'ont été trouvés. Crée un .env avec tes accès Snowflake."
-        )
-
-    load_dotenv(env_path)
-
-    creds_env = {
-        "account": os.environ["SNOWFLAKE_ACCOUNT"],
-        "user": os.environ["SNOWFLAKE_USER"],
-        "password": os.environ["SNOWFLAKE_PASSWORD"],
-        "role": os.environ["SNOWFLAKE_ROLE"],
-        "warehouse": os.environ["SNOWFLAKE_WAREHOUSE"],
-        "database": os.environ["SNOWFLAKE_DATABASE"],
-        "schema": os.environ["SNOWFLAKE_SCHEMA"],
-    }
-
-    secrets_path.parent.mkdir(parents=True, exist_ok=True)
-    contenu_toml = "[connections.snowflake]\n" + "\n".join(
-        f'{cle} = "{valeur}"' for cle, valeur in creds_env.items()
-    ) + "\n"
-    secrets_path.write_text(contenu_toml, encoding="utf-8")
-    print("Fichier .streamlit/secrets.toml généré automatiquement depuis le .env.")
 
 with open(secrets_path, "rb") as f:
     creds = tomllib.load(f)["connections"]["snowflake"]
