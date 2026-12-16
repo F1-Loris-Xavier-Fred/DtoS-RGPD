@@ -14,6 +14,7 @@ Table clients {
   date_dernier_achat date
   date_dernier_contact date
   id_adresse int
+  commentaire_conseiller text
   id_utilisateur int [not null, unique, ref: - utilisateurs.id_utilisateur]
 }
 
@@ -70,29 +71,16 @@ Adresse client facultative. Un code postal par ville.
 
 ## Commentaires
 
-Retirer `commentaire_conseiller` de `clients`. Dates/auteurs inconnus : `NULL`.
-
-```dbml
-Table commentaires_clients {
-  id_commentaire int [pk, increment]
-  contenu_nettoye text [not null]
-  date_commentaire date
-  id_client varchar(10) [not null]
-  id_utilisateur int
-}
-
-Ref: commentaires_clients.id_client > clients.id_client
-Ref: commentaires_clients.id_utilisateur >? utilisateurs.id_utilisateur
-```
+Garder `commentaire_conseiller` dans `clients` ; ne pas creer `commentaires_clients`.
 
 ## `clients_analyse`
 
-Garder les six colonnes. `id_client` = HMAC-SHA256 de l'e-mail, sans FK.
-Secret dans `.env` ou `st.secrets`.
+Champs de `crm_clients.csv` : `id_client` devient un HMAC de l'e-mail ;
+`tranche_age` est calculee depuis `date_naissance`.
 
 ```dbml
 Table clients_analyse {
-  id_client varchar(64) [pk, note: 'HMAC-SHA256 de clients.email']
+  id_client varchar(64) [pk, note: 'HMAC-SHA256 de clients.email, sans FK']
   tranche_age varchar(30) [not null]
   nb_achats int
   montant_total_eur float
@@ -100,8 +88,6 @@ Table clients_analyse {
   canal_acquisition varchar(50)
 }
 ```
-
-Pas de donnees directement identifiantes ni de HMAC si l'e-mail est vide.
 
 ## References F1
 
