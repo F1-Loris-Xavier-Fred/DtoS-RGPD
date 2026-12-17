@@ -1,0 +1,844 @@
+id_client;civilite;nom_client;prenom_client;telephone;date_creation;date_dernier_achat;date_dernier_contact;nb_achats;montant_total_eur;consentement_newsletter;canal_acquisition;id_adresse;id_utilisateur;commentaire_conseiller
+CLI00002;Mme;Jean;Lucie;+33 6 39 98 88 86;2021-07-04;2024-07-19;2024-07-19;1;161.99;0;site web;2;2;
+CLI00003;M.;Morin;Éric;01 99 00 33 14;2021-02-27;2022-03-10;2026-09-07;5;590.26;0;salon;3;3;
+CLI00004;Mme;Arnaud;Noémie;06 39 98 55 89;2019-02-07;2024-07-14;2024-07-14;5;643.08;1;téléphone;4;4;
+CLI00005;M.;Guillaume;Maxime;06.39.98.25.03;2025-09-22;2025-10-29;2025-10-29;1;258.73;1;site web;5;5;
+CLI00006;Mme;Leroux;Noémie;0199005610;2019-09-26;2024-11-01;2024-11-01;3;476.93;0;téléphone;6;6;Souhaite recevoir les factures par courrier.
+CLI00007;M.;Mercier;François;+33 6 39 98 07 90;2025-01-11;2026-09-01;2026-09-01;2;183.86;0;recommandation;7;7;
+CLI00008;Mme;Muller;Océane;06.39.98.73.53;2025-05-04;2026-06-19;2026-06-19;3;465.93;0;réseaux sociaux;8;8;
+CLI00009;Mme;Laurent;Sophie;01 99 00 12 47;2023-03-12;2025-06-27;2025-06-27;11;1578.02;1;recommandation;9;9;Intéressé par la gamme premium.
+CLI00010;Mme;Noël;Yasmine;+33 1 99 00 86 62;2024-06-22;2025-09-02;2025-09-02;9;1115.02;1;recommandation;10;10;
+CLI00011;M.;Blanc;Yanis;01.99.00.42.82;2020-07-25;2025-11-16;2025-11-16;4;201.43;1;recommandation;11;11;Portable du conjoint : [téléphone supprimé]
+CLI00012;M.;Da Silva;Karim;+33 1 99 00 43 07;2024-12-21;2025-11-02;2025-11-02;1;188.45;1;salon;12;12;Rappeler après le 15 du mois.
+CLI00013;M.;Rivière;Kevin;0639982188;2018-04-17;2018-12-07;2024-06-11;6;973.49;0;téléphone;13;13;Préfère être contacté en fin de journée.
+CLI00014;Mme;François;Agnès;+33 1 99 00 27 70;2025-06-21;;2025-12-31;0;0.0;0;site web;14;14;Rappeler après le 15 du mois.
+CLI00015;Mme;Leclercq;Lucie;01.99.00.51.68;2024-08-18;;2024-11-26;0;0.0;0;recommandation;15;15;
+CLI00017;M.;Henry;Antoine;0199001195;2018-05-08;2024-05-17;2024-05-17;2;103.33;0;magasin;17;17;
+CLI00019;M.;Denis;Olivier;01.99.00.36.08;2026-04-10;2026-06-06;2026-06-06;4;435.11;1;recommandation;19;19;
+CLI00020;M.;Brun;Loïc;0639981629;2026-11-27;;2026-11-28;0;0.0;1;recommandation;20;20;
+CLI00021;M.;Vidal;Samir;+33 6 39 98 07 29;2025-01-12;2025-12-16;2025-12-16;1;27.97;1;magasin;21;21;IBAN communiqué par téléphone : FR76 8882 [téléphone supprimé]96 9327 647
+CLI00025;Mme;Garnier;Yasmine;01.99.00.28.11;2026-02-08;2026-04-22;2026-04-22;10;1503.06;1;site web;25;25;A demandé un devis en mars.
+CLI00026;M.;Leroux;Laurent;0639989432;2025-08-10;2026-03-10;2026-03-10;8;1114.28;1;magasin;26;26;
+CLI00028;Mme;  LECLERCQ ;Sarah;0199003682;2026-10-04;2026-12-01;2026-12-01;2;520.18;0;site web;28;28;
+CLI00029;Mme;David;Martine;06.39.98.83.48;2026-10-18;2026-10-23;2026-10-23;5;467.59;0;salon;29;29;Joignable aussi au [téléphone supprimé].
+CLI00030;Mme;Marie;Emma;0639983642;2021-11-26;2026-03-09;2026-03-09;1;176.97;0;salon;30;30;
+CLI00032;M.;Rousseau;Jérôme;0639984502;2020-06-04;2025-07-13;2025-07-13;1;173.88;1;recommandation;32;32;A signalé un retard de livraison, geste commercial accordé.
+CLI00034;Mme;Bertrand;Françoise;0639985585;2025-05-24;2026-03-18;2026-03-18;15;2387.37;1;magasin;34;34;
+CLI00035;Mme;Lefèvre;Margaux;06 39 98 68 50;2023-02-23;2026-07-09;2026-07-09;15;1607.52;0;recommandation;35;35;
+CLI00036;M.;Benali;Yanis;01.99.00.35.16;2025-06-01;2026-01-26;2026-01-26;2;219.16;1;téléphone;36;36;Demande à ne plus recevoir de catalogue papier.
+CLI00037;M.;Mansouri;Pascal;0199005870;2024-04-19;2024-09-14;2024-09-14;2;120.71;0;recommandation;37;37;
+CLI00038;M.;André;Olivier;01.99.00.03.03;2024-12-29;2025-06-24;2025-06-24;2;262.3;0;magasin;38;38;Écrire plutôt à [e-mail supprimé]
+CLI00039;Mme;Noël;Noémie;06.39.98.77.77;2021-05-22;2024-03-06;2024-03-06;9;1063.2;0;téléphone;39;39;
+CLI00040;Mme;Nguyen;Élodie;0639980719;2023-09-14;2026-06-06;2026-06-06;4;391.02;0;réseaux sociaux;40;40;
+CLI00041;M.;Fernandez;Mathis;01 99 00 98 09;2022-12-30;2025-09-27;2025-09-27;6;1146.66;0;recommandation;41;41;
+CLI00043;Mme;François;Aurélie;01.99.00.31.76;2025-09-24;2026-08-27;2026-08-27;1;217.09;0;téléphone;43;43;A signalé un retard de livraison, geste commercial accordé.
+CLI00044;Mme;Rivière;Isabelle;0199005559;2025-06-04;2025-11-21;2025-11-21;3;282.66;1;téléphone;44;44;Joignable aussi au [téléphone supprimé].
+CLI00046;M.;Gautier;Antoine;06 39 98 77 18;2022-06-15;2025-06-09;2025-06-09;7;587.0;1;salon;46;46;
+CLI00048;M.;Dumas;Bruno;01 99 00 82 06;2021-03-20;2025-12-15;2025-12-15;8;875.88;1;téléphone;48;48;A demandé un devis en mars.
+CLI00049;M.;Roy;Damien;0199003418;2024-04-20;;2024-05-04;0;0.0;0;réseaux sociaux;49;49;
+CLI00051;Mme;Joly;Lucie;06.39.98.21.52;2021-05-14;2023-12-31;2023-12-31;10;1704.19;1;magasin;51;51;Écrire plutôt à [e-mail supprimé]
+CLI00052;Mme;Aubert;Hélène;06 39 98 34 49;2021-12-03;2024-12-08;2024-12-08;9;1529.07;1;recommandation;52;52;Portable du conjoint : [téléphone supprimé]
+CLI00055;Mme;Chevalier;Agnès;01.99.00.41.25;2026-01-31;2026-12-02;2026-12-02;2;403.93;0;magasin;55;55;Achète surtout en période de soldes.
+CLI00056;Mme;Benali;Nadia;+33 1 99 00 97 81;2026-08-27;2026-10-12;2026-10-12;3;640.24;1;salon;56;56;
+CLI00057;M.;Petitjean;Maxime;01 99 00 76 22;2022-07-08;2023-02-06;2024-03-25;6;803.87;0;salon;57;57;Portable du conjoint : [téléphone supprimé]
+CLI00058;Mme;Leclercq;Sarah;+33 1 99 00 38 69;2022-08-07;2026-12-07;2026-12-07;1;218.58;1;salon;58;58;
+CLI00060;Mme;Carpentier;Margaux;01 99 00 58 89;2024-08-26;2024-12-31;2024-12-31;3;325.88;1;recommandation;60;60;Rappeler après le 15 du mois.
+CLI00061;M.;Bonnet;Benoît;06 39 98 82 84;2020-11-18;2025-03-25;2025-03-25;12;1294.88;1;site web;61;61;Joignable aussi au [téléphone supprimé].
+CLI00062;Mme;Lefèvre;Hélène;+33 1 99 00 37 56;2020-09-08;2024-02-16;2024-02-16;1;218.52;1;salon;62;62;
+CLI00064;M.;Blanc;Olivier;0639986237;2022-04-27;2026-07-23;2026-07-23;1;240.86;1;téléphone;64;64;Préfère être contacté en fin de journée.
+CLI00067;Mme;Lacroix;Julie;01.99.00.84.52;2019-02-27;2025-02-08;2025-02-08;3;493.12;1;recommandation;67;67;
+CLI00071;Mme;Fournier;Aurélie;+33 1 99 00 67 90;2021-03-04;2026-09-16;2026-09-16;11;1597.01;1;téléphone;71;71;Nouveau numéro : [téléphone supprimé]
+CLI00074;M.;Marie;Cédric;01.99.00.09.13;2023-06-04;2026-02-26;2026-02-26;3;372.03;0;recommandation;74;74;
+CLI00077;Mme;Gautier;Agnès;06.39.98.49.19;2021-11-11;2024-08-06;2024-08-06;9;1469.34;0;recommandation;77;77;
+CLI00078;M.;Renaud;Jérôme;06 39 98 44 08;2024-06-21;2025-11-28;2025-11-28;10;1369.99;0;site web;78;78;Intéressé par la gamme premium.
+CLI00079;Mme;Roussel;Sarah;01.99.00.72.65;2025-11-03;2026-03-03;2026-03-03;13;1982.3;0;téléphone;79;79;
+CLI00080;Mme;Adam;Nadia;06 39 98 23 12;2023-01-26;2025-04-10;2025-04-10;14;2127.97;1;site web;80;80;Préfère être contacté en fin de journée.
+CLI00081;M.;Barbier;Jérôme;01 99 00 83 47;2019-10-10;2026-07-09;2026-07-09;2;210.1;0;magasin;81;81;
+CLI00082;Mme;Da Silva;Emma;01.99.00.85.99;2025-04-18;2026-12-09;2026-12-09;1;76.96;1;site web;82;82;
+CLI00083;Mme;Bourgeois;Isabelle;01 99 00 39 05;2019-11-16;2023-12-21;2023-12-21;1;148.96;0;salon;83;83;
+CLI00085;M.;Mansouri;Olivier;0639986551;2024-02-02;2024-08-11;2024-08-11;2;383.44;0;salon;85;85;A signalé un retard de livraison, geste commercial accordé.
+CLI00086;M.;Muller;Loïc;06 39 98 35 13;2026-11-06;2026-12-06;2026-12-06;1;85.89;0;téléphone;86;86;Souhaite recevoir les factures par courrier.
+CLI00088;Mme;Garnier;Noémie;06.39.98.33.41;2025-08-08;2026-04-05;2026-04-05;26;3975.66;1;réseaux sociaux;88;88;
+CLI00090;M.;Benoît;Benoît;01.99.00.05.80;2021-11-02;2023-09-29;2025-12-18;1;244.27;0;réseaux sociaux;90;90;
+CLI00091;Mme;Barbier;Laure;0639984634;2019-03-24;2024-03-08;2024-03-08;5;879.4;1;recommandation;91;91;A demandé un devis en mars.
+CLI00092;M.;Legrand;Mehdi;0199005471;2020-04-26;2026-07-12;2026-07-12;1;28.04;0;recommandation;92;92;
+CLI00093;Mme;Gautier;Léa;01 99 00 47 76;2021-10-07;2025-05-10;2025-05-10;3;359.76;0;site web;93;93;Intéressé par la gamme premium.
+CLI00094;M.;Fournier;Thomas;+33 1 99 00 69 47;2023-07-02;2024-06-01;2024-06-01;5;464.07;1;téléphone;94;94;
+CLI00095;M.;Bonnet;Nicolas;01 99 00 10 65;2021-03-25;2023-04-08;2025-08-27;1;157.22;1;magasin;95;95;Client fidèle depuis l'ouverture du magasin.
+CLI00096;M.;Guérin;François;06 39 98 79 36;2021-03-29;2024-11-24;2024-11-24;4;577.35;0;téléphone;96;96;
+CLI00097;Mme;Mercier;Sophie;0199001299;2023-06-05;2026-05-02;2026-05-02;1;31.47;1;site web;97;97;
+CLI00098;M.;Bertrand;Hugo;+33 1 99 00 92 43;2018-07-11;2024-10-06;2024-10-06;1;220.11;1;téléphone;98;98;A signalé un retard de livraison, geste commercial accordé.
+CLI00101;M.;Barbier;Bruno;+33 1 99 00 18 79;2019-06-28;2026-09-14;2026-09-14;10;1728.07;0;réseaux sociaux;101;101;
+CLI00102;M.;Fabre;Benoît;0199003279;2026-08-31;2026-09-22;2026-09-22;1;183.88;1;réseaux sociaux;102;102;
+CLI00103;M.;Muller;Damien;01 99 00 34 97;2019-06-27;2026-05-26;2026-05-26;7;519.0;1;magasin;103;103;
+CLI00104;M.;Dubois;Thomas;+33 1 99 00 59 88;2022-11-20;2025-04-18;2025-04-18;2;229.93;1;site web;104;104;
+CLI00105;Mme;Boyer;Julie;+33 1 99 00 84 13;2022-06-24;2025-11-29;2025-11-29;5;925.7;0;salon;105;105;
+CLI00107;Mme;Faure;Sarah;01 99 00 45 69;2021-12-19;2026-02-12;2026-02-12;5;689.97;1;salon;107;107;Adresse pro : [e-mail supprimé]
+CLI00109;Mme;Olivier;Françoise;01.99.00.73.61;2025-05-26;2026-02-11;2026-02-11;9;1037.27;1;téléphone;109;109;
+CLI00110;Mme;Bonnet;Amandine;0639984021;2026-03-20;2026-12-04;2026-12-04;8;709.47;0;site web;110;110;
+CLI00111;M.;Girard;Rémi;0639980703;2025-04-20;2026-05-28;2026-05-28;3;259.74;1;réseaux sociaux;111;111;
+CLI00112;Mme;Lefèvre;Emma;01.99.00.68.06;2023-11-02;2025-03-18;2025-03-18;15;2252.23;1;salon;112;112;Achète surtout en période de soldes.
+CLI00113;Mme;Roy;Nadia;0199008089;2022-05-31;2024-10-06;2024-10-06;4;425.07;1;recommandation;113;113;
+CLI00116;Mme;Roux;Sylvie;06 39 98 47 80;2026-09-04;2026-12-09;2026-12-09;6;986.56;1;magasin;116;116;
+CLI00118;M.;Bonnet;Olivier;06 39 98 44 35;2021-01-21;2023-06-25;2026-08-31;1;43.69;1;site web;118;118;Rappeler après le 15 du mois.
+CLI00119;M.;Guérin;François;+33 1 99 00 02 31;2025-01-12;2025-05-22;2025-05-22;3;557.97;1;salon;119;119;Portable du conjoint : [téléphone supprimé]
+CLI00120;M.;Leclercq;Olivier;01 99 00 33 54;2019-05-26;2022-10-14;2024-04-14;4;761.46;0;magasin;120;120;
+CLI00121;M.;Simon;Sébastien;0639987941;2018-05-18;2025-10-31;2025-10-31;7;1098.9;1;réseaux sociaux;121;121;
+CLI00125;Mme;Lucas;Nadia;0199007983;2025-10-24;2026-07-24;2026-07-24;1;28.41;1;téléphone;125;125;
+CLI00126;Mme;Le Gall;Clara;0199009830;2025-06-12;2026-06-15;2026-06-15;4;713.81;1;magasin;126;126;
+CLI00127;M.;Petitjean;Samir;06.39.98.58.94;2019-08-09;2026-05-27;2026-05-27;4;772.46;0;téléphone;127;127;Préfère être contacté en fin de journée.
+CLI00128;M.;Roy;Julien;06 39 98 05 82;2024-06-25;2026-03-09;2026-03-09;1;217.49;1;site web;128;128;
+CLI00131;Mme;Vasseur;Inès;0199001341;2018-02-01;2023-01-09;2025-03-11;1;176.23;1;téléphone;131;131;
+CLI00133;M.;Brunet;Romain;0639982695;2022-03-20;2025-05-22;2025-05-22;5;689.18;1;recommandation;133;133;Souhaite recevoir les factures par courrier.
+CLI00135;M.;Jean;Olivier;+33 1 99 00 86 66;2026-05-16;;2026-07-01;0;0.0;1;réseaux sociaux;135;135;Nouveau numéro : [téléphone supprimé]
+CLI00139;M.;Rousseau;Kevin;01.99.00.03.84;2023-01-23;2023-10-27;2025-05-08;13;2289.47;0;recommandation;139;139;
+CLI00142;Mme;Meyer;Aurélie;+33 6 39 98 38 48;2022-02-27;2025-08-07;2025-08-07;1;167.79;0;téléphone;142;142;
+CLI00143;M.;Louis;François;+33 6 39 98 18 35;2025-07-31;2026-07-18;2026-07-18;3;240.83;1;téléphone;143;143;Écrire plutôt à [e-mail supprimé]
+CLI00144;M.;Martinez;Thomas;0639984956;2023-09-29;2026-08-31;2026-08-31;1;240.28;1;salon;144;144;
+CLI00145;M.;Chevalier;Pascal;+33 1 99 00 28 81;2025-04-04;2026-04-01;2026-04-01;2;268.36;1;réseaux sociaux;145;145;
+CLI00146;Mme;Gautier;Nathalie;+33 1 99 00 21 39;2020-05-20;2026-01-21;2026-01-21;6;882.47;1;réseaux sociaux;146;146;
+CLI00147;Mme;Hubert;Julie;06.39.98.52.39;2018-05-04;2023-09-25;2024-06-04;2;234.45;1;réseaux sociaux;147;147;
+CLI00148;M.;Dupuis;Samir;+33 6 39 98 74 26;2026-07-30;2026-08-30;2026-08-30;1;116.39;1;salon;148;148;A demandé un devis en mars.
+CLI00149;M.;Marie;Philippe;01.99.00.79.78;2024-11-03;;2025-05-25;0;0.0;0;salon;149;149;Rappeler après le 15 du mois.
+CLI00150;Mme;Hamon;Céline;06 39 98 38 45;2019-12-28;2025-02-03;2025-02-03;9;1531.08;1;salon;150;150;
+CLI00152;M.;Roux;Bruno;01.99.00.12.09;2026-06-17;2026-11-09;2026-11-09;7;1034.36;1;téléphone;152;152;
+CLI00153;Mme;GIRAUD;Chloe;+33 6 39 98 11 38;2026-11-03;2026-11-11;2026-11-11;7;778.5;1;salon;153;153;
+CLI00154;M.;Picard;Jérôme;0199007988;2024-11-12;2025-10-06;2025-10-06;1;113.01;0;recommandation;154;154;
+CLI00155;M.;Michel;Éric;0639984884;2018-05-14;2026-11-11;2026-11-11;5;597.29;1;site web;155;155;
+CLI00156;M.;Michel;Lucas;0199008445;2025-08-12;2026-07-12;2026-07-12;1;89.55;1;téléphone;156;156;
+CLI00159;Mme;Dupuis;Sarah;01 99 00 21 18;2025-02-16;2025-07-23;2025-07-23;5;761.2;0;réseaux sociaux;159;159;
+CLI00160;Mme;Gauthier;Nadia;0639985155;2024-03-10;2024-09-25;2024-09-25;10;1425.56;1;réseaux sociaux;160;160;Achète surtout en période de soldes.
+CLI00161;Mme;Leclercq;Martine;01.99.00.05.98;2020-03-29;2025-03-03;2025-03-03;4;208.78;1;salon;161;161;
+CLI00162;Mme;Rousseau;Sarah;0199006271;2019-02-22;2022-04-21;2024-05-16;1;118.31;1;téléphone;162;162;Adresse pro : [e-mail supprimé]
+CLI00163;M.;Robin;Jérôme;0199007715;2020-07-08;2021-11-30;2025-06-22;1;180.65;0;réseaux sociaux;163;163;Portable du conjoint : [téléphone supprimé]
+CLI00164;Mme;Meyer;Pauline;06 39 98 11 52;2026-04-08;2026-04-20;2026-04-20;1;57.93;0;magasin;164;164;
+CLI00165;M.;Rivière;Romain;01.99.00.45.67;2025-12-08;2026-10-02;2026-10-02;5;562.21;1;recommandation;165;165;
+CLI00166;Mme;Haddad;Yasmine;06 39 98 02 82;2021-07-26;2026-01-27;2026-01-27;7;486.08;0;salon;166;166;Rappeler après le 15 du mois.
+CLI00167;Mme;Martin;Agnès;0639986742;2019-11-23;2026-07-19;2026-07-19;16;2549.67;0;réseaux sociaux;167;167;
+CLI00168;Mme;Carpentier;Aurélie;06 39 98 63 87;2023-10-27;2026-03-13;2026-03-13;1;140.83;0;magasin;168;168;
+CLI00170;M.;Carpentier;Romain;+33 6 39 98 66 33;2021-01-30;2022-05-25;2026-08-18;1;15.37;0;recommandation;170;170;
+CLI00171;M.;Petitjean;Sébastien;0639988689;2020-11-29;2025-11-27;2025-11-27;5;1017.7;0;téléphone;171;171;
+CLI00172;Mme;Gautier;Pauline;+33 1 99 00 50 16;2026-09-23;2026-11-08;2026-11-08;4;439.29;0;téléphone;172;172;Souhaite recevoir les factures par courrier.
+CLI00174;M.;Fournier;Yanis;0199001946;2018-05-01;2025-03-28;2025-03-28;2;350.68;1;magasin;174;174;
+CLI00177;M.;Dumas;Mathis;01.99.00.36.28;2022-12-02;2026-01-01;2026-01-01;3;331.28;1;salon;177;177;
+CLI00178;M.;Colin;Maxime;06 39 98 21 86;2025-01-04;2025-10-15;2025-10-15;1;71.9;0;salon;178;178;
+CLI00179;Mme;Blanc;Martine;01.99.00.21.08;2024-02-24;;2025-06-10;0;0.0;0;site web;179;179;Joignable aussi au [téléphone supprimé].
+CLI00183;Mme;Muller;Martine;+33 6 39 98 22 48;2025-02-03;2025-12-15;2025-12-15;4;511.17;0;site web;183;183;Écrire plutôt à [e-mail supprimé]
+CLI00184;Mme;Noël;Yasmine;0199000319;2025-02-10;2026-01-14;2026-01-14;10;1364.29;1;site web;184;184;
+CLI00185;Mme;Dumas;Aurélie;06.39.98.20.68;2025-12-21;2026-05-17;2026-05-17;7;1001.64;0;réseaux sociaux;185;185;
+CLI00188;M.;Michel;Damien;06.39.98.20.10;2023-02-16;2026-06-19;2026-06-19;7;1076.49;1;réseaux sociaux;188;188;
+CLI00189;M.;Picard;Hugo;0639982966;2025-12-31;2026-09-12;2026-09-12;1;47.87;1;réseaux sociaux;189;189;
+CLI00190;Mme;Colin;Sarah;0639987982;2022-01-21;2026-02-19;2026-02-19;2;361.75;0;téléphone;190;190;
+CLI00193;Mme;Robin;Clara;01 99 00 12 99;2018-10-05;2026-08-17;2026-08-17;5;846.33;0;réseaux sociaux;193;193;Préfère être contacté en fin de journée.
+CLI00194;Mme;Lefèvre;Sophie;+33 6 39 98 81 05;2020-05-07;2025-04-13;2025-04-13;2;151.67;0;magasin;194;194;Adresse pro : [e-mail supprimé]
+CLI00195;Mme;Martinez;Margaux;06.39.98.22.71;2022-08-02;2025-05-20;2025-05-20;1;70.81;1;réseaux sociaux;195;195;Portable du conjoint : [téléphone supprimé]
+CLI00196;Mme;Picard;Aurélie;+33 6 39 98 87 77;2026-07-26;2026-11-18;2026-11-18;1;110.5;1;téléphone;196;196;
+CLI00198;M.;Delattre;Julien;0199006299;2024-11-29;2025-02-01;2025-02-01;1;70.06;1;téléphone;198;198;Souhaite recevoir les factures par courrier.
+CLI00199;M.;BLANC;Romain;01.99.00.23.12;2026-02-06;2026-03-11;2026-03-11;6;705.8;0;salon;199;199;
+CLI00200;M.;Blanc;Samir;+33 1 99 00 15 48;2019-12-04;2026-03-07;2026-03-07;1;121.34;1;salon;200;200;
+CLI00201;Mme;Picard;Yasmine;0199006727;2021-01-08;2025-12-22;2025-12-22;20;2794.88;1;site web;201;201;
+CLI00202;Mme;Aubert;Sylvie;+33 6 39 98 22 92;2022-12-08;2025-06-12;2025-06-12;11;1788.74;0;réseaux sociaux;202;202;Achète surtout en période de soldes.
+CLI00203;M.;Haddad;Pascal;01.99.00.37.05;2019-10-27;2024-07-25;2024-07-25;1;206.46;0;site web;203;203;
+CLI00204;M.;Diallo;Jérôme;0639983035;2025-10-26;2026-04-26;2026-04-26;2;187.65;1;magasin;204;204;
+CLI00207;Mme;Fontaine;Fatima;0199005392;2022-11-18;2025-02-12;2025-02-12;2;339.79;1;magasin;207;207;Intéressé par la gamme premium.
+CLI00208;M.;Morin;Yanis;+33 1 99 00 55 01;2024-01-13;2026-05-17;2026-05-17;10;1239.39;1;salon;208;208;
+CLI00210;Mme;Jean;Isabelle;01.99.00.94.00;2022-01-31;2025-06-07;2025-06-07;15;2229.41;1;téléphone;210;210;
+CLI00211;M.;Diallo;Antoine;01 99 00 09 69;2024-08-03;2025-12-24;2025-12-24;1;173.26;1;salon;211;211;
+CLI00212;M.;Leroux;Karim;06.39.98.39.56;2024-02-27;2026-03-09;2026-03-09;1;24.27;0;téléphone;212;212;
+CLI00214;M.;Bertrand;Maxime;+33 1 99 00 59 61;2025-10-24;2025-11-06;2025-11-06;12;1664.32;1;site web;214;214;Très désagréable au téléphone, à éviter.
+CLI00216;M.;Boyer;Nicolas;+33 1 99 00 97 24;2018-04-28;2025-05-26;2025-05-26;10;1625.24;0;salon;216;216;
+CLI00220;Mme;Rodriguez;Camille;0639981737;2023-06-02;2024-11-24;2024-11-24;1;26.66;1;salon;220;220;
+CLI00222;M.;Philippe;Gaëtan;01.99.00.80.90;2019-08-22;2021-11-07;2024-03-28;11;1363.76;1;réseaux sociaux;222;222;
+CLI00223;Mme;Picard;Sophie;+33 1 99 00 01 67;2025-10-22;;2026-09-28;0;0.0;1;réseaux sociaux;223;223;Adresse pro : [e-mail supprimé]
+CLI00224;M.;François;Hugo;0199002142;2026-06-17;2026-10-28;2026-10-28;3;371.78;1;salon;224;224;
+CLI00225;M.;Bonnet;Hugo;0639986779;2023-04-19;2025-08-12;2025-08-12;5;715.32;0;site web;225;225;Portable du conjoint : [téléphone supprimé]
+CLI00226;Mme;Picard;Julie;06 39 98 91 02;2018-03-18;2024-01-30;2024-01-30;7;797.16;1;magasin;226;226;Achète surtout en période de soldes.
+CLI00227;Mme;Guérin;Yasmine;01.99.00.60.10;2026-09-08;2026-10-04;2026-10-04;1;20.91;1;site web;227;227;
+CLI00228;Mme;Dumas;Manon;+33 6 39 98 00 33;2024-11-17;2025-03-22;2025-03-22;12;1775.06;1;site web;228;228;
+CLI00229;M.;Rousseau;Romain;+33 6 39 98 32 58;2024-02-11;2024-08-04;2024-08-04;3;420.59;1;recommandation;229;229;
+CLI00232;M.;  LECLERC ;Rémi;01 99 00 65 04;2024-10-09;2021-06-17;2024-10-15;20;3111.08;1;téléphone;232;232;
+CLI00233;M.;Vidal;Cédric;01 99 00 64 43;2025-05-05;2025-08-25;2025-08-25;2;280.41;0;salon;233;233;
+CLI00236;Mme;Schmitt;Aurélie;0199000511;2020-08-21;2025-09-25;2025-09-25;2;340.48;1;salon;236;236;Très désagréable au téléphone, à éviter.
+CLI00239;M.;Morin;Maxime;0639984651;2019-05-14;2021-03-13;2024-10-09;8;1219.75;0;téléphone;239;239;
+CLI00240;Mme;Boyer;Martine;0639989776;2024-06-25;2026-06-30;2026-06-30;8;1054.43;1;magasin;240;240;Préfère être contacté en fin de journée.
+CLI00241;Mme;Rolland;Chloé;06 39 98 37 21;2020-02-27;2025-01-18;2025-01-18;4;532.49;1;recommandation;241;241;
+CLI00242;M.;Mathieu;Loïc;06 39 98 20 12;2024-09-26;2025-08-15;2025-08-15;1;50.01;0;magasin;242;242;
+CLI00243;M.;Mercier;Nicolas;01 99 00 12 17;2023-04-16;2024-12-20;2024-12-20;3;176.55;0;recommandation;243;243;
+CLI00246;Mme;Duval;Laure;06 39 98 62 88;2020-05-27;2024-08-06;2024-08-06;1;183.59;0;site web;246;246;
+CLI00247;Mme;  FAURE ;Clara;01 99 00 72 88;2024-12-07;2025-01-22;2025-01-22;7;960.46;1;recommandation;247;247;
+CLI00250;M.;Clément;Mathis;0639980405;2021-12-29;2025-06-04;2025-06-04;6;808.38;0;magasin;250;250;
+CLI00251;M.;Dupont;Benoît;01 99 00 21 73;2025-09-01;2026-06-15;2026-06-15;3;471.2;0;site web;251;251;Client fidèle depuis l'ouverture du magasin.
+CLI00253;M.;Garnier;Laurent;01.99.00.88.50;2024-09-03;2026-04-27;2026-04-27;5;933.43;1;téléphone;253;253;
+CLI00254;Mme;Vincent;Manon;06 39 98 41 47;2023-01-01;2025-08-07;2025-08-07;5;1102.83;1;site web;254;254;Souhaite recevoir les factures par courrier.
+CLI00255;Mme;Lambert;Océane;01 99 00 10 12;2022-11-29;2025-02-18;2025-02-18;6;877.68;1;site web;255;255;
+CLI00256;Mme;Hamon;Clara;01.99.00.86.64;2018-04-16;2025-07-01;2025-07-01;1;183.97;1;recommandation;256;256;Portable du conjoint : [téléphone supprimé]
+CLI00257;Mme;Olivier;Fatima;01.99.00.88.36;2023-11-02;2024-12-07;2024-12-07;3;366.83;1;réseaux sociaux;257;257;
+CLI00258;M.;Lucas;Mathis;06 39 98 21 21;2026-09-18;2026-10-19;2026-10-19;2;160.87;1;salon;258;258;
+CLI00259;Mme;Diallo;Manon;+33 1 99 00 39 68;2024-04-15;2025-08-08;2025-08-08;1;236.94;1;salon;259;259;
+CLI00261;M.;Dupont;Pascal;06.39.98.58.89;2020-09-24;2026-08-05;2026-08-05;1;42.18;1;recommandation;261;261;
+CLI00263;Mme;Vidal;Sylvie;01 99 00 51 24;2025-07-29;2025-09-05;2025-09-05;1;238.69;1;réseaux sociaux;263;263;Intéressé par la gamme premium.
+CLI00264;M.;Nicolas;Maxime;01 99 00 13 17;2023-12-01;2026-07-20;2026-07-20;6;854.38;0;recommandation;264;264;
+CLI00265;Mme;Fontaine;Margaux;0199006034;2026-07-14;2026-10-24;2026-10-24;2;411.26;1;salon;265;265;
+CLI00266;Mme;Lemoine;Margaux;06 39 98 59 45;2024-04-22;2026-02-10;2026-02-10;2;249.83;1;salon;266;266;
+CLI00267;Mme;Bourgeois;Agnès;01.99.00.35.17;2025-04-06;2025-10-11;2025-10-11;1;232.02;0;réseaux sociaux;267;267;A signalé un retard de livraison, geste commercial accordé.
+CLI00268;M.;Denis;Éric;0639989242;2018-06-02;2026-01-21;2026-01-21;1;253.6;1;recommandation;268;268;
+CLI00269;M.;Fabre;Antoine;06.39.98.80.76;2019-05-17;2025-11-02;2025-11-02;19;2560.11;1;téléphone;269;269;
+CLI00270;Mme;Cousin;Céline;06.39.98.94.95;2021-03-07;2024-04-21;2024-04-21;7;1102.43;0;magasin;270;270;
+CLI00271;M.;Kaya;Yanis;06 39 98 65 45;2020-12-07;2026-04-17;2026-04-17;2;465.72;0;site web;271;271;Intéressé par la gamme premium.
+CLI00272;Mme;Gautier;Nadia;0639980143;2019-02-02;2023-04-29;2024-06-05;1;109.56;0;site web;272;272;
+CLI00273;Mme;Dumas;Nadia;01.99.00.72.61;2018-04-10;2021-04-22;2024-10-25;15;1988.12;1;réseaux sociaux;273;273;Écrire plutôt à [e-mail supprimé]
+CLI00274;M.;Vincent;Yanis;06.39.98.34.00;2025-04-07;2025-04-22;2025-04-22;0;285.85;0;recommandation;274;274;
+CLI00275;M.;Fernandez;Yanis;+33 1 99 00 33 75;2021-09-16;2022-12-07;2026-03-29;1;233.35;1;site web;275;275;
+CLI00276;Mme;Lemoine;Inès;+33 6 39 98 88 48;2020-06-09;2023-11-11;2026-02-26;1;119.89;1;site web;276;276;Pratiquant, ne pas appeler pendant le ramadan.
+CLI00279;Mme;Philippe;Margaux;01 99 00 10 89;2019-07-03;2025-07-21;2025-07-21;3;519.81;1;téléphone;279;279;
+CLI00281;M.;Garcia;Philippe;0639989276;2026-08-17;2026-12-08;2026-12-08;1;202.17;1;magasin;281;281;
+CLI00282;M.;Fabre;Olivier;01.99.00.27.17;2019-01-17;2023-07-14;2024-12-19;3;545.47;0;site web;282;282;
+CLI00283;M.;Blanchard;Damien;01.99.00.93.69;2019-09-15;2025-04-03;2025-04-03;13;1654.57;1;recommandation;283;283;
+CLI00284;Mme;Noël;Laure;+33 6 39 98 22 79;2022-03-31;2022-12-23;2026-01-30;5;826.12;0;magasin;284;284;Rappeler après le 15 du mois.
+CLI00285;M.;Vidal;Damien;06.39.98.49.24;2025-10-16;2026-10-19;2026-10-19;11;1541.62;1;salon;285;285;IBAN communiqué par téléphone : FR76 5860 1[téléphone supprimé]4 7223 906
+CLI00286;M.;Roger;Karim;06 39 98 19 43;2024-07-03;2025-01-30;2025-01-30;3;376.77;1;réseaux sociaux;286;286;
+CLI00287;M.;Arnaud;Yanis;+33 1 99 00 74 07;2026-10-04;2026-11-11;2026-11-11;13;1719.8;1;recommandation;287;287;
+CLI00288;M.;Leclerc;Mathis;06.39.98.49.23;2020-08-01;2024-10-05;2024-10-05;1;117.42;1;magasin;288;288;Militant écologiste, sensible aux arguments environnementaux.
+CLI00289;Mme;  GIRAUD ;Chloé;01.99.00.14.07;2026-09-03;2026-11-01;2026-11-01;0;52.1;1;recommandation;289;289;
+CLI00290;Mme;Martinez;Fatima;06.39.98.95.38;2020-03-06;2025-03-12;2025-03-12;3;671.07;1;site web;290;290;
+CLI00291;M.;Gérard;Cédric;01.99.00.31.48;2022-05-19;2024-06-27;2024-06-27;2;190.62;1;site web;291;291;Rappeler après le 15 du mois.
+CLI00292;Mme;Gauthier;Martine;06.39.98.46.62;2019-07-01;2025-04-27;2025-04-27;2;331.03;0;salon;292;292;Très désagréable au téléphone, à éviter.
+CLI00294;Mme;Leroux;Pauline;01.99.00.37.45;2023-12-07;;2024-11-04;0;0.0;1;magasin;294;294;Intéressé par la gamme premium.
+CLI00295;M.;Blanc;Damien;01.99.00.77.24;2021-06-14;2024-03-20;2024-03-20;1;97.71;1;recommandation;295;295;A signalé un retard de livraison, geste commercial accordé.
+CLI00296;M.;Olivier;Thomas;01.99.00.92.79;2024-08-02;2025-04-18;2025-04-18;15;1993.11;0;magasin;296;296;Portable du conjoint : [téléphone supprimé]
+CLI00297;M.;Blanchard;Maxime;06.39.98.40.76;2022-08-19;2026-09-23;2026-09-23;5;587.36;0;site web;297;297;
+CLI00299;M.;Duval;Théo;0639980761;2019-02-19;2023-12-24;2023-12-24;4;711.21;0;magasin;299;299;Rappeler après le 15 du mois.
+CLI00300;M.;Dubois;Jérôme;0639987959;2025-10-13;2026-03-09;2026-03-09;1;32.56;0;salon;300;300;Client fidèle depuis l'ouverture du magasin.
+CLI00301;Mme;Muller;Sylvie;06 39 98 92 27;2022-01-09;2024-11-05;2024-11-05;4;304.19;0;téléphone;301;301;
+CLI00303;Mme;Meunier;Manon;06 39 98 94 22;2024-12-07;2025-03-25;2025-03-25;1;228.73;1;réseaux sociaux;303;303;Demande à ne plus recevoir de catalogue papier.
+CLI00304;M.;Traoré;Benoît;06 39 98 20 08;2023-06-07;2025-04-03;2025-04-03;1;115.81;0;recommandation;304;304;
+CLI00305;M.;Roger;Olivier;+33 1 99 00 01 77;2026-05-17;;2026-08-28;0;0.0;1;recommandation;305;305;Client pénible, négocie tout.
+CLI00308;M.;Robin;Mehdi;0639985467;2024-12-18;;2025-07-15;0;0.0;1;magasin;308;308;Très désagréable au téléphone, à éviter.
+CLI00309;Mme;Philippe;Céline;06.39.98.63.23;2025-10-22;2026-12-01;2026-12-01;8;1029.48;0;réseaux sociaux;309;309;Copie des devis à [e-mail supprimé]
+CLI00310;Mme;Noël;Noémie;0199008927;2018-08-04;2024-05-28;2024-05-28;3;304.21;1;réseaux sociaux;310;310;Intéressé par la gamme premium.
+CLI00311;Mme;Garcia;Inès;0639982638;2026-09-16;2026-10-08;2026-10-08;1;219.1;0;magasin;311;311;Portable du conjoint : [téléphone supprimé]
+CLI00312;Mme;Morin;Camille;06 39 98 64 86;2026-04-23;2026-08-17;2026-08-17;1;20.77;1;salon;312;312;Joignable aussi au [téléphone supprimé].
+CLI00313;M.;Blanchard;Loïc;06.39.98.54.84;2022-10-09;2023-10-11;2026-08-08;6;796.22;1;recommandation;313;313;Nouveau numéro : [téléphone supprimé]
+CLI00316;Mme;Louis;Chloé;+33 6 39 98 63 94;2024-10-22;2025-06-25;2025-06-25;1;41.07;1;réseaux sociaux;316;316;
+CLI00321;M.;Lefèvre;Julien;0199007969;2020-08-14;2024-03-09;2024-03-09;12;1852.83;1;site web;321;321;
+CLI00322;Mme;Dumont;Aurélie;0199004478;2020-05-29;2024-05-16;2024-05-16;6;928.69;0;téléphone;322;322;Livraison en point relais de préférence.
+CLI00325;M.;Henry;Yanis;0199005519;2024-11-12;2025-07-24;2025-07-24;1;168.91;1;réseaux sociaux;325;325;Écrire plutôt à [e-mail supprimé]
+CLI00326;Mme;Aubert;Pauline;01 99 00 72 06;2023-09-22;2025-05-22;2025-05-22;3;545.86;0;salon;326;326;Malvoyante, envoyer les documents en gros caractères.
+CLI00327;Mme;Rodriguez;Françoise;+33 1 99 00 15 83;2019-07-25;2022-02-05;2026-01-05;2;256.77;1;magasin;327;327;Demande à ne plus recevoir de catalogue papier.
+CLI00328;Mme;Martin;Océane;06.39.98.68.45;2022-05-20;2024-03-19;2024-03-19;6;1156.66;1;réseaux sociaux;328;328;
+CLI00329;M.;Morin;Samir;01.99.00.94.40;2023-04-12;2026-02-26;2026-02-26;2;302.79;1;recommandation;329;329;Copie des devis à [e-mail supprimé]
+CLI00330;Mme;LECLERC;Manon;01 99 00 24 06;2024-08-31;2024-09-23;2024-09-23;1;153.88;1;réseaux sociaux;330;330;
+CLI00332;M.;Faure;Mathis;01 99 00 96 77;2021-10-11;2026-06-14;2026-06-14;14;2155.19;1;salon;332;332;Demande à ne plus recevoir de catalogue papier.
+CLI00333;M.;Dubois;Olivier;0639981186;2021-05-06;2026-07-01;2026-07-01;1;141.66;0;téléphone;333;333;
+CLI00334;M.;Mathieu;Loïc;+33 6 39 98 41 07;2022-06-06;2025-06-19;2025-06-19;1;79.36;1;téléphone;334;334;
+CLI00337;M.;Bourgeois;Damien;01 99 00 74 63;2026-11-10;;2026-11-16;0;0.0;0;téléphone;337;337;
+CLI00338;M.;Louis;François;01.99.00.74.80;2025-01-08;2026-11-11;2026-11-11;1;135.26;1;recommandation;338;338;Portable du conjoint : [téléphone supprimé]
+CLI00339;M.;Hamon;Maxime;06 39 98 07 53;2023-10-20;2026-07-25;2026-07-25;3;310.09;0;recommandation;339;339;
+CLI00340;M.;Henry;Laurent;06.39.98.34.61;2024-07-04;2025-06-19;2025-06-19;12;1648.88;0;recommandation;340;340;
+CLI00343;Mme;Meunier;Margaux;0199002651;2018-09-29;2020-08-28;2025-03-19;1;107.01;1;recommandation;343;343;Copie des devis à [e-mail supprimé]
+CLI00344;Mme;Schmitt;Sarah;01.99.00.86.53;2020-02-26;2026-07-12;2026-07-12;7;751.87;1;réseaux sociaux;344;344;
+CLI00346;Mme;Leroy;Nathalie;0639986919;2026-05-23;2026-09-23;2026-09-23;6;613.25;0;téléphone;346;346;
+CLI00347;Mme;Nguyen;Nadia;0199002445;2022-07-10;2024-02-21;2024-02-21;1;113.09;1;téléphone;347;347;
+CLI00348;Mme;Bourgeois;Martine;01.99.00.36.68;2023-10-28;2026-02-04;2026-02-04;1;252.43;1;recommandation;348;348;Demande à ne plus recevoir de catalogue papier.
+CLI00349;M.;Brun;François;06.39.98.39.52;2023-06-04;2026-01-05;2026-01-05;5;684.33;0;salon;349;349;
+CLI00350;Mme;Delattre;Margaux;+33 6 39 98 54 24;2022-01-03;2026-03-14;2026-03-14;4;708.7;1;téléphone;350;350;
+CLI00353;M.;Clément;Antoine;0639983713;2026-09-14;2026-10-16;2026-10-16;1;226.75;0;téléphone;353;353;Intéressé par la gamme premium.
+CLI00355;M.;Moreau;Maxime;0639989259;2022-03-03;2026-05-18;2026-05-18;9;1572.45;1;téléphone;355;355;Demande à ne plus recevoir de catalogue papier.
+CLI00357;Mme;Dumas;Clara;0199004586;2023-07-19;2025-11-19;2025-11-19;6;501.33;1;téléphone;357;357;
+CLI00358;M.;Girard;Philippe;01 99 00 29 05;2024-08-19;2025-05-10;2025-05-10;1;78.61;1;réseaux sociaux;358;358;
+CLI00361;Mme;Vincent;Sophie;+33 1 99 00 09 42;2026-07-04;2026-12-06;2026-12-06;2;264.11;1;salon;361;361;
+CLI00362;Mme;Mathieu;Martine;01.99.00.49.30;2023-03-03;;2024-06-10;0;0.0;0;recommandation;362;362;Nouveau numéro : [téléphone supprimé]
+CLI00364;Mme;Marie;Nathalie;+33 1 99 00 50 90;2023-06-25;;2024-06-22;0;0.0;1;recommandation;364;364;Intéressé par la gamme premium.
+CLI00365;M.;Aubert;Lucas;06 39 98 57 89;2020-03-02;2021-08-11;2024-09-09;4;368.3;1;recommandation;365;365;A demandé un devis en mars.
+CLI00366;Mme;Bernard;Nathalie;+33 6 39 98 85 88;2026-06-02;2026-08-30;2026-08-30;4;647.99;0;téléphone;366;366;Demande à ne plus recevoir de catalogue papier.
+CLI00367;M.;Adam;Damien;+33 6 39 98 59 07;2022-07-07;2026-08-24;2026-08-24;10;1693.98;0;site web;367;367;
+CLI00368;M.;André;Gaëtan;01.99.00.05.53;2018-03-16;2024-04-04;2024-04-04;1;28.06;1;réseaux sociaux;368;368;
+CLI00369;Mme;Lacroix;Isabelle;01 99 00 72 12;2025-12-07;2026-03-20;2026-03-20;1;179.02;1;salon;369;369;
+CLI00370;Mme;Roche;Laure;0639982883;2025-02-08;2026-05-04;2026-05-04;3;346.89;0;magasin;370;370;A demandé un devis en mars.
+CLI00371;M.;Lucas;François;+33 6 39 98 17 82;2025-01-08;2025-04-21;2025-04-21;5;821.81;0;site web;371;371;Préfère être contacté en fin de journée.
+CLI00372;Mme;Masson;Emma;0639987175;2018-01-08;2026-02-13;2026-02-13;5;560.18;0;magasin;372;372;Nouveau numéro : [téléphone supprimé]
+CLI00375;Mme;Hubert;Élodie;+33 1 99 00 60 18;2026-11-20;2026-12-02;2026-12-02;10;1094.13;1;magasin;375;375;
+CLI00376;Mme;Roy;Margaux;06 39 98 82 68;2026-02-19;;2026-03-08;0;0.0;0;réseaux sociaux;376;376;
+CLI00377;M.;Philippe;Thomas;0199008777;2026-06-28;2026-09-03;2026-09-03;15;2024.4;1;réseaux sociaux;377;377;
+CLI00378;Mme;Cousin;Sylvie;01.99.00.46.97;2021-12-30;2025-08-26;2025-08-26;4;490.75;1;recommandation;378;378;Nouveau numéro : [téléphone supprimé]
+CLI00380;Mme;Joly;Emma;01.99.00.52.05;2021-11-09;2025-12-12;2025-12-12;9;1313.11;0;réseaux sociaux;380;380;Malvoyante, envoyer les documents en gros caractères.
+CLI00381;Mme;Hamon;Élodie;+33 6 39 98 54 63;2022-05-02;2024-07-24;2024-07-24;2;391.76;1;téléphone;381;381;
+CLI00384;M.;David;Cédric;01.99.00.41.38;2024-12-09;2026-02-20;2026-02-20;6;692.33;0;salon;384;384;Nouveau numéro : [téléphone supprimé]
+CLI00385;Mme;Roux;Pauline;01 99 00 03 69;2025-03-09;2026-06-20;2026-06-20;9;1228.96;0;salon;385;385;
+CLI00387;Mme;Dupuis;Hélène;06 39 98 20 39;2019-09-20;2026-05-04;2026-05-04;5;608.95;0;salon;387;387;Souhaite recevoir les factures par courrier.
+CLI00389;Mme;Sanchez;Agnès;06 39 98 37 94;2023-11-09;2026-02-20;2026-02-20;1;55.97;0;réseaux sociaux;389;389;
+CLI00391;M.;Rivière;Théo;06.39.98.40.67;2019-04-23;2025-07-28;2025-07-28;1;74.35;1;salon;391;391;
+CLI00392;Mme;Michel;Sarah;01 99 00 30 55;2019-02-25;2026-08-01;2026-08-01;12;1585.08;1;salon;392;392;Adresse pro : [e-mail supprimé]
+CLI00393;M.;  PETITJEAN ;Olivier;0639989767;2026-07-11;2026-09-05;2026-09-05;12;2059.82;0;magasin;393;393;
+CLI00394;M.;Olivier;Antoine;0639985789;2022-08-24;2025-04-24;2025-04-24;1;226.03;1;site web;394;394;
+CLI00395;M.;Lefebvre;Cédric;0199005053;2022-01-30;2024-09-30;2024-09-30;3;575.69;0;salon;395;395;
+CLI00396;M.;Delattre;Éric;0639987626;2026-09-04;2026-09-29;2026-09-29;12;1539.03;0;recommandation;396;396;Préfère être contacté en fin de journée.
+CLI00398;M.;Hubert;Julien;01 99 00 91 19;2024-01-01;2025-12-07;2025-12-07;8;939.35;1;salon;398;398;
+CLI00400;M.;Hamon;Laurent;01 99 00 95 56;2021-06-20;2022-09-15;2025-06-25;1;115.71;0;salon;400;400;Client fidèle depuis l'ouverture du magasin.
+CLI00401;Mme;Dubois;Inès;06 39 98 15 79;2023-04-21;2026-05-18;2026-05-18;1;245.74;1;salon;401;401;
+CLI00402;M.;Delattre;François;06.39.98.03.64;2023-05-14;2026-03-10;2026-03-10;1;87.61;1;recommandation;402;402;Copie des devis à [e-mail supprimé]
+CLI00403;Mme;Lemaire;Aurélie;0639987160;2023-06-18;;2024-06-15;0;0.0;0;réseaux sociaux;403;403;
+CLI00404;M.;Robin;Yanis;01.99.00.66.10;2020-05-30;2025-12-27;2025-12-27;10;1869.45;0;téléphone;404;404;
+CLI00405;Mme;Guillaume;Élodie;01 99 00 04 15;2020-02-20;2024-12-21;2024-12-21;4;444.56;0;réseaux sociaux;405;405;
+CLI00406;M.;Chevalier;Rémi;06.39.98.38.75;2026-04-11;2026-09-04;2026-09-04;3;443.71;1;site web;406;406;
+CLI00407;M.;Garcia;Sébastien;01.99.00.81.42;2026-07-14;2026-09-29;2026-09-29;8;1074.27;1;recommandation;407;407;
+CLI00408;Mme;  LEMOINE ;Élodie;01 99 00 22 88;2025-05-12;2025-06-16;2025-06-16;1;231.27;1;salon;408;408;
+CLI00409;Mme;Dumas;Clara;01.99.00.05.55;2026-07-31;2026-08-04;2026-08-04;1;145.79;1;site web;409;409;Nouveau numéro : [téléphone supprimé]
+CLI00410;Mme;Lopez;Françoise;06.39.98.71.30;2019-10-23;2025-05-28;2025-05-28;1;163.92;0;site web;410;410;
+CLI00412;M.;Caron;Gaëtan;+33 1 99 00 27 03;2019-02-16;2026-05-13;2026-05-13;1;218.01;1;site web;412;412;Écrire plutôt à [e-mail supprimé]
+CLI00415;Mme;Brunet;Martine;01.99.00.15.40;2026-09-30;;2026-11-01;0;0.0;0;réseaux sociaux;415;415;
+CLI00416;Mme;Arnaud;Chloé;01.99.00.85.30;2026-03-12;2026-10-24;2026-10-24;6;1099.81;1;magasin;416;416;
+CLI00417;M.;Lucas;François;06 39 98 80 52;2019-05-25;2025-01-04;2025-01-04;4;503.78;1;téléphone;417;417;
+CLI00419;Mme;Dumas;Léa;+33 1 99 00 22 41;2023-02-02;2024-07-16;2024-07-16;11;1485.2;0;site web;419;419;
+CLI00420;Mme;Kaya;Nathalie;+33 6 39 98 57 18;2025-05-01;2025-12-11;2025-12-11;1;99.67;0;réseaux sociaux;420;420;Joignable aussi au [téléphone supprimé].
+CLI00421;M.;Brunet;François;06.39.98.14.39;2024-06-09;2025-03-05;2025-03-05;1;43.3;0;recommandation;421;421;
+CLI00424;Mme;Laurent;Isabelle;0639982960;2026-11-26;2026-11-29;2026-11-29;2;148.44;0;magasin;424;424;
+CLI00425;Mme;Philippe;Sophie;+33 6 39 98 64 47;2025-08-28;;2026-08-28;0;0.0;1;téléphone;425;425;
+CLI00427;M.;Brun;Karim;0639986440;2023-01-14;2026-11-02;2026-11-02;2;269.3;0;recommandation;427;427;
+CLI00428;M.;Faure;Samir;06 39 98 08 46;2025-08-17;2026-10-13;2026-10-13;1;177.85;0;site web;428;428;
+CLI00431;Mme;Boyer;Sylvie;0199002648;2023-05-29;2024-07-17;2024-07-17;15;2008.22;1;magasin;431;431;
+CLI00432;Mme;Muller;Nadia;06 39 98 00 68;2023-09-22;2025-07-11;2025-07-11;2;400.47;1;salon;432;432;
+CLI00433;M.;Bonnet;Benoît;01.99.00.64.65;2024-05-25;;2025-06-07;0;0.0;0;réseaux sociaux;433;433;
+CLI00434;M.;Benali;Loïc;01 99 00 69 19;2024-05-28;2024-09-19;2024-09-19;1;204.42;1;site web;434;434;
+CLI00435;M.;Gérard;Loïc;0199007105;2018-02-10;2026-06-08;2026-06-08;1;39.75;0;salon;435;435;Nouveau numéro : [téléphone supprimé]
+CLI00436;Mme;Rousseau;Emma;06.39.98.32.71;2024-12-21;2025-02-16;2025-02-16;34;4282.73;0;téléphone;436;436;
+CLI00437;Mme;Robin;Martine;+33 6 39 98 12 92;2023-03-13;2026-01-02;2026-01-02;1;150.35;1;téléphone;437;437;
+CLI00439;Mme;Leroy;Nadia;0199005361;2024-07-22;2025-08-16;2025-08-16;1;139.41;0;salon;439;439;
+CLI00440;Mme;Gaillard;Noémie;01 99 00 72 59;2024-02-26;;2024-04-04;0;0.0;0;recommandation;440;440;Nouveau numéro : [téléphone supprimé]
+CLI00441;Mme;Carpentier;Léa;01.99.00.26.88;2023-08-12;2024-08-16;2024-08-16;9;1154.74;0;site web;441;441;
+CLI00442;M.;Legrand;Julien;06.39.98.16.23;2023-01-11;2023-10-10;2024-05-30;10;1268.22;0;recommandation;442;442;Client fidèle depuis l'ouverture du magasin.
+CLI00443;Mme;ANDRE;Oceane;+33 6 39 98 27 59;2024-09-28;2024-11-26;2024-11-26;1;49.92;1;site web;443;443;
+CLI00444;M.;Robin;Samir;0199007250;2024-05-18;2026-05-15;2026-05-15;4;473.83;0;salon;444;444;A demandé un devis en mars.
+CLI00445;Mme;Meunier;Sophie;0199006820;2026-11-11;2026-11-19;2026-11-19;15;1885.54;1;recommandation;445;445;
+CLI00446;M.;Petitjean;Laurent;+33 1 99 00 87 60;2024-08-10;2025-03-16;2025-03-16;3;109.98;1;réseaux sociaux;446;446;
+CLI00447;M.;Da Silva;Thomas;+33 6 39 98 25 70;2024-08-16;2025-06-24;2025-06-24;7;1066.12;1;recommandation;447;447;
+CLI00448;M.;Arnaud;Romain;01.99.00.88.69;2024-07-19;2025-05-21;2025-05-21;3;398.11;0;recommandation;448;448;
+CLI00450;M.;Fabre;Samir;0199009269;2019-04-15;2024-03-01;2024-03-01;6;770.29;1;téléphone;450;450;
+CLI00453;M.;Durand;Loïc;01.99.00.09.75;2023-11-14;2026-05-15;2026-05-15;2;209.7;1;salon;453;453;Portable du conjoint : [téléphone supprimé]
+CLI00455;Mme;Petitjean;Agnès;01.99.00.51.94;2024-05-09;2024-10-13;2024-10-13;1;21.24;1;téléphone;455;455;
+CLI00456;Mme;Hamon;Aurélie;0199000563;2024-08-20;2025-04-15;2025-04-15;11;1514.01;1;salon;456;456;
+CLI00457;M.;Brun;Damien;0639982988;2023-06-03;2026-08-07;2026-08-07;7;1061.29;1;salon;457;457;Client pénible, négocie tout.
+CLI00459;M.;Laurent;Loïc;06.39.98.69.29;2025-09-05;2026-09-14;2026-09-14;3;223.95;0;site web;459;459;Préfère être contacté en fin de journée.
+CLI00460;M.;Morin;Karim;0639988475;2022-04-18;2025-07-29;2025-07-29;1;187.57;1;magasin;460;460;
+CLI00461;M.;Traoré;Thomas;06.39.98.77.84;2024-03-01;2025-12-06;2025-12-06;13;1934.76;0;téléphone;461;461;
+CLI00462;M.;Leroux;Hugo;+33 6 39 98 68 42;2026-08-19;2026-10-13;2026-10-13;1;201.56;0;réseaux sociaux;462;462;
+CLI00463;M.;Meunier;Cédric;0639980328;2025-08-12;2026-04-16;2026-04-16;1;248.6;1;réseaux sociaux;463;463;Rappeler après le 15 du mois.
+CLI00465;M.;Perrin;Éric;06.39.98.93.90;2024-02-14;2026-01-17;2026-01-17;6;791.61;1;site web;465;465;
+CLI00466;M.;Lefèvre;Kevin;+33 1 99 00 81 40;2025-08-12;2026-01-26;2026-01-26;9;949.66;1;téléphone;466;466;Radin, ne vaut pas la peine de le relancer.
+CLI00467;M.;Da Silva;Cédric;01 99 00 90 18;2026-06-04;;2026-11-23;0;0.0;1;téléphone;467;467;
+CLI00468;M.;Philippe;Maxime;06.39.98.00.00;2023-09-18;2025-07-22;2025-07-22;2;265.64;1;salon;468;468;
+CLI00469;M.;  GIRAUD ;Philippe;+33 6 39 98 04 68;2026-04-04;2026-05-01;2026-05-01;0;118.77;0;magasin;469;469;
+CLI00470;Mme;Kaya;Fatima;01 99 00 85 47;2023-12-06;;2025-01-04;0;0.0;1;salon;470;470;
+CLI00471;Mme;Roussel;Manon;0639988232;2021-12-16;2024-11-03;2024-11-03;4;857.15;0;salon;471;471;Livraison en point relais de préférence.
+CLI00472;Mme;Jean;Noémie;01.99.00.12.27;2023-10-18;2024-05-27;2024-05-27;4;440.11;1;téléphone;472;472;
+CLI00473;Mme;Fernandez;Hélène;01 99 00 98 86;2024-09-02;2025-03-13;2025-03-13;1;63.07;1;salon;473;473;
+CLI00474;M.;Louis;Samir;01 99 00 40 28;2023-07-22;2025-08-04;2025-08-04;7;1000.08;1;site web;474;474;Adresse pro : [e-mail supprimé]
+CLI00475;Mme;Roux;Manon;+33 1 99 00 37 55;2025-01-11;2026-06-24;2026-06-24;5;569.09;0;salon;475;475;
+CLI00476;M.;Barbier;Maxime;06.39.98.63.55;2022-12-27;2024-04-22;2024-04-22;2;365.33;1;salon;476;476;
+CLI00480;Mme;Martinez;Martine;+33 6 39 98 09 26;2023-11-04;2026-11-01;2026-11-01;1;209.23;0;réseaux sociaux;480;480;
+CLI00481;Mme;CHEVALIER;Emma;06 39 98 99 99;2026-12-07;2026-12-10;2026-12-10;1;341.47;0;salon;481;481;
+CLI00482;Mme;Noël;Sarah;01.99.00.58.25;2023-11-02;2025-04-13;2025-04-13;6;736.44;0;magasin;482;482;Copie des devis à [e-mail supprimé]
+CLI00483;Mme;Dumont;Sophie;+33 1 99 00 97 57;2026-06-19;2026-08-02;2026-08-02;1;152.67;0;magasin;483;483;Demande à ne plus recevoir de catalogue papier.
+CLI00485;Mme;Dumas;Yasmine;+33 6 39 98 05 93;2023-08-11;2025-07-17;2025-07-17;5;766.56;1;recommandation;485;485;Joignable aussi au [téléphone supprimé].
+CLI00486;M.;Giraud;Samir;0199000951;2024-09-11;2026-12-07;2026-12-07;11;1634.86;1;téléphone;486;486;Suit une chimiothérapie, ne pas relancer pour le moment.
+CLI00487;Mme;Louis;Océane;01 99 00 76 85;2019-11-10;2024-11-20;2024-11-20;1;97.45;0;réseaux sociaux;487;487;
+CLI00490;Mme;Martinez;Françoise;06.39.98.79.43;2020-06-05;2025-10-17;2025-10-17;16;2397.12;1;réseaux sociaux;490;490;
+CLI00492;Mme;Lefèvre;Pauline;06 39 98 14 09;2022-06-11;2026-05-28;2026-05-28;1;150.25;1;salon;492;492;Copie des devis à [e-mail supprimé]
+CLI00494;M.;Faure;Théo;06 39 98 42 12;2021-04-22;2023-12-25;2023-12-25;11;1330.95;0;recommandation;494;494;
+CLI00496;M.;Bourgeois;Thomas;+33 6 39 98 82 01;2026-06-13;2026-07-27;2026-07-27;5;617.03;1;recommandation;496;496;Portable du conjoint : [téléphone supprimé]
+CLI00497;M.;Gaillard;Loïc;0199005396;2024-06-12;;2025-10-04;0;0.0;1;salon;497;497;Client fidèle depuis l'ouverture du magasin.
+CLI00498;M.;Caron;Kevin;+33 6 39 98 30 60;2020-07-26;2026-02-14;2026-02-14;1;24.56;1;magasin;498;498;
+CLI00499;M.;Leclerc;Maxime;+33 1 99 00 73 03;2021-04-09;2024-12-14;2024-12-14;2;232.73;0;magasin;499;499;
+CLI00502;M.;Joly;Laurent;01.99.00.09.39;2021-11-19;2024-10-02;2024-10-02;1;229.82;1;recommandation;502;502;Souhaite recevoir les factures par courrier.
+CLI00504;M.;Boyer;Olivier;0199005264;2021-02-02;2026-02-28;2026-02-28;1;65.16;1;site web;504;504;
+CLI00505;M.;Garcia;Yanis;06 39 98 64 58;2023-02-11;2023-12-03;2024-04-20;1;112.35;0;site web;505;505;
+CLI00506;M.;Arnaud;Lucas;06 39 98 46 33;2024-09-29;2026-07-05;2026-07-05;1;101.0;0;site web;506;506;A signalé un retard de livraison, geste commercial accordé.
+CLI00508;Mme;Petitjean;Lucie;0199005117;2023-07-24;;2024-06-27;0;0.0;0;réseaux sociaux;508;508;
+CLI00509;Mme;Delattre;Amandine;01 99 00 34 16;2018-08-24;2025-05-29;2025-05-29;7;974.4;1;réseaux sociaux;509;509;
+CLI00510;M.;Leroux;Yanis;0639984798;2018-06-03;2020-04-27;2025-03-09;6;779.52;0;téléphone;510;510;
+CLI00511;Mme;Rolland;Sophie;+33 6 39 98 61 24;2026-08-28;2026-09-23;2026-09-23;3;238.47;0;magasin;511;511;
+CLI00512;M.;Boyer;Laurent;+33 1 99 00 40 71;2025-04-19;2025-12-01;2025-12-01;2;220.04;1;salon;512;512;A signalé un retard de livraison, geste commercial accordé.
+CLI00513;M.;Vidal;Sébastien;0199007702;2024-03-19;2025-09-10;2025-09-10;7;1015.25;0;site web;513;513;Portable du conjoint : [téléphone supprimé]
+CLI00514;Mme;Boyer;Françoise;06.39.98.39.66;2020-05-03;2024-06-01;2024-06-01;2;324.18;1;magasin;514;514;
+CLI00517;M.;Charles;Antoine;0639984696;2025-10-12;2026-06-02;2026-06-02;4;221.85;1;site web;517;517;
+CLI00518;M.;Muller;Théo;01 99 00 03 36;2019-04-27;2026-04-09;2026-04-09;1;59.22;0;site web;518;518;
+CLI00519;M.;Boyer;Cédric;+33 1 99 00 03 55;2024-02-09;;2024-03-22;0;0.0;1;recommandation;519;519;
+CLI00521;M.;Louis;Romain;01.99.00.45.52;2025-12-03;2026-06-11;2026-06-11;1;164.37;1;site web;521;521;Écrire plutôt à [e-mail supprimé]
+CLI00523;M.;Legrand;Romain;0639985221;2018-03-15;2019-01-17;2026-09-19;13;1674.93;1;salon;523;523;
+CLI00524;M.;André;Nicolas;01.99.00.97.41;2022-07-02;2026-01-23;2026-01-23;2;405.06;1;recommandation;524;524;Intéressé par la gamme premium.
+CLI00525;Mme;Barbier;Camille;06.39.98.09.64;2022-11-22;2024-06-07;2024-06-07;7;618.09;1;site web;525;525;Achète surtout en période de soldes.
+CLI00528;Mme;Roux;Élodie;06.39.98.57.55;2024-02-10;2024-03-25;2024-03-25;4;693.68;1;magasin;528;528;Copie des devis à [e-mail supprimé]
+CLI00530;Mme;Vidal;Céline;06 39 98 67 40;2024-04-02;2025-09-14;2025-09-14;1;49.19;0;salon;530;530;
+CLI00531;M.;Philippe;Bruno;06.39.98.27.81;2026-11-16;2026-11-28;2026-11-28;3;525.64;0;téléphone;531;531;Souhaite recevoir les factures par courrier.
+CLI00533;Mme;Rousseau;Françoise;+33 6 39 98 01 16;2021-07-12;2025-11-18;2025-11-18;6;930.37;1;réseaux sociaux;533;533;Adresse pro : [e-mail supprimé]
+CLI00535;M.;Rousseau;Julien;06.39.98.09.76;2025-05-18;2026-09-05;2026-09-05;12;1880.93;1;réseaux sociaux;535;535;
+CLI00536;M.;Renard;Yanis;01.99.00.70.46;2023-04-03;2023-05-25;2026-05-30;2;435.49;0;recommandation;536;536;
+CLI00538;Mme;Mathieu;Lucie;0199008605;2024-08-29;2025-10-05;2025-10-05;1;202.99;1;salon;538;538;Préfère être contacté en fin de journée.
+CLI00539;Mme;Nicolas;Françoise;+33 1 99 00 02 95;2019-01-04;2025-03-24;2025-03-24;1;234.17;0;salon;539;539;
+CLI00541;Mme;Lucas;Chloé;0639981244;2025-01-01;2025-09-01;2025-09-01;1;20.01;0;recommandation;541;541;
+CLI00542;Mme;Mathieu;Sarah;01 99 00 92 56;2025-12-14;;2026-11-19;0;0.0;1;recommandation;542;542;
+CLI00543;M.;Boyer;Philippe;+33 1 99 00 54 98;2023-11-06;;2024-09-06;0;0.0;1;réseaux sociaux;543;543;
+CLI00546;M.;Leroy;Mathis;+33 1 99 00 75 03;2023-10-02;2025-11-25;2025-11-25;1;38.73;0;téléphone;546;546;Délégué syndical chez son employeur, très revendicatif.
+CLI00547;Mme;Mathieu;Élodie;06.39.98.72.99;2022-11-20;2026-04-19;2026-04-19;2;316.83;1;site web;547;547;
+CLI00548;Mme;Marchand;Léa;+33 6 39 98 80 76;2022-07-02;2024-07-15;2024-07-15;1;224.26;1;réseaux sociaux;548;548;
+CLI00549;Mme;Simon;Chloé;01.99.00.67.54;2026-09-25;2026-10-25;2026-10-25;1;468.43;0;salon;549;549;
+CLI00550;Mme;Fontaine;Hélène;06 39 98 74 93;2021-11-24;2025-05-27;2025-05-27;9;970.75;0;salon;550;550;Portable du conjoint : [téléphone supprimé]
+CLI00551;M.;Leclercq;Yanis;01.99.00.65.51;2020-12-08;2026-02-20;2026-02-20;8;912.5;0;magasin;551;551;Préfère être contacté en fin de journée.
+CLI00552;Mme;Lucas;Agnès;06.39.98.98.96;2026-06-22;2026-11-09;2026-11-09;1;105.96;1;magasin;552;552;
+CLI00555;M.;Robin;Jérôme;0639989287;2026-03-23;2026-09-27;2026-09-27;3;457.98;1;site web;555;555;
+CLI00556;Mme;Mathieu;Manon;01 99 00 72 18;2026-04-02;2026-11-13;2026-11-13;3;506.75;0;site web;556;556;
+CLI00557;Mme;DA SILVA;Nadia;01.99.00.04.06;2026-11-16;2026-12-07;2026-12-07;0;203.11;1;téléphone;557;557;
+CLI00558;M.;Gaillard;Cédric;+33 6 39 98 56 85;2023-12-27;2024-07-10;2024-07-10;16;2017.75;1;recommandation;558;558;
+CLI00560;Mme;Masson;Lucie;+33 6 39 98 55 32;2023-07-15;2024-02-29;2024-02-29;4;605.28;0;site web;560;560;Ne pas appeler le samedi (shabbat).
+CLI00561;M.;Duval;Julien;0199006298;2025-08-15;2026-03-14;2026-03-14;1;165.07;0;magasin;561;561;
+CLI00562;M.;Carpentier;Cédric;+33 6 39 98 39 43;2024-05-27;2026-03-20;2026-03-20;2;218.68;1;réseaux sociaux;562;562;
+CLI00563;Mme;Cousin;Fatima;06 39 98 33 66;2018-10-22;2024-02-07;2024-02-07;9;1120.68;0;réseaux sociaux;563;563;
+CLI00564;M.;Rolland;Gaëtan;+33 6 39 98 44 74;2026-02-02;2026-11-02;2026-11-02;12;1910.25;1;réseaux sociaux;564;564;
+CLI00565;Mme;Nguyen;Inès;01.99.00.25.74;2023-03-22;2025-07-17;2025-07-17;5;700.79;1;téléphone;565;565;
+CLI00567;M.;Dubois;Lucas;0199006667;2024-09-24;2026-01-06;2026-01-06;2;333.79;1;magasin;567;567;Portable du conjoint : [téléphone supprimé]
+CLI00568;Mme;Laurent;Océane;+33 1 99 00 21 59;2022-07-15;2024-10-27;2024-10-27;4;620.99;0;salon;568;568;Portable du conjoint : [téléphone supprimé]
+CLI00569;Mme;Mercier;Inès;01 99 00 44 53;2026-01-27;2026-11-26;2026-11-26;9;1301.41;1;site web;569;569;
+CLI00570;M.;Colin;Damien;06 39 98 75 07;2021-03-09;2024-03-31;2024-03-31;1;21.07;1;réseaux sociaux;570;570;
+CLI00571;M.;Rolland;Rémi;+33 6 39 98 93 29;2022-09-01;2026-06-18;2026-06-18;4;268.48;1;téléphone;571;571;Joignable aussi au [téléphone supprimé].
+CLI00572;Mme;François;Nadia;0639985410;2023-01-13;2024-11-03;2024-11-03;1;143.91;0;magasin;572;572;
+CLI00573;M.;Roy;Antoine;0639988148;2025-05-24;2025-08-15;2025-08-15;7;1137.5;1;salon;573;573;Nouveau numéro : [téléphone supprimé]
+CLI00574;M.;Gauthier;Pascal;01 99 00 73 15;2021-06-11;2025-08-13;2025-08-13;3;432.3;1;site web;574;574;Nouveau numéro : [téléphone supprimé]
+CLI00575;M.;Garnier;Samir;0639983109;2019-11-28;2024-08-06;2024-08-06;6;718.15;1;téléphone;575;575;
+CLI00576;M.;Rolland;Thomas;0639983612;2025-10-22;2026-05-14;2026-05-14;1;125.91;0;salon;576;576;
+CLI00577;M.;Henry;Gaëtan;+33 1 99 00 51 11;2020-01-16;2026-09-08;2026-09-08;1;143.88;0;salon;577;577;
+CLI00578;M.;Faure;Sébastien;01 99 00 88 51;2023-09-22;2026-05-13;2026-05-13;1;243.01;1;site web;578;578;A demandé un devis en mars.
+CLI00580;Mme;Moreau;Sophie;06.39.98.44.86;2023-07-03;;2023-12-15;0;0.0;0;téléphone;580;580;
+CLI00582;M.;Joly;Cédric;06.39.98.76.99;2025-10-11;2026-03-10;2026-03-10;2;412.91;0;salon;582;582;Client fidèle depuis l'ouverture du magasin.
+CLI00583;Mme;Gauthier;Clara;+33 6 39 98 80 62;2024-05-11;2026-07-19;2026-07-19;1;226.25;1;magasin;583;583;
+CLI00584;Mme;Martinez;Sarah;+33 1 99 00 56 13;2024-02-28;;2025-06-19;0;0.0;1;salon;584;584;
+CLI00586;M.;Vidal;Maxime;01.99.00.69.93;2022-04-25;2026-12-01;2026-12-01;6;1146.28;0;salon;586;586;Rappeler après le 15 du mois.
+CLI00587;Mme;Perrin;Françoise;0639985736;2025-03-24;2026-08-12;2026-08-12;5;918.01;1;recommandation;587;587;
+CLI00588;M.;Hamon;Cédric;01.99.00.54.71;2023-09-24;2026-05-27;2026-05-27;2;65.33;1;magasin;588;588;Préfère être contacté en fin de journée.
+CLI00590;Mme;Legrand;Inès;01 99 00 40 75;2026-05-21;2026-09-15;2026-09-15;6;807.0;0;salon;590;590;
+CLI00591;Mme;Moreau;Hélène;01 99 00 12 64;2023-11-15;2024-07-02;2024-07-02;4;629.82;1;salon;591;591;
+CLI00592;M.;Lacroix;Gaëtan;06 39 98 75 36;2022-07-29;2026-10-06;2026-10-06;1;253.91;0;magasin;592;592;
+CLI00597;M.;Kaya;Romain;06 39 98 67 82;2020-10-02;2026-09-11;2026-09-11;1;246.15;0;réseaux sociaux;597;597;
+CLI00599;Mme;Benali;Lucie;01 99 00 12 16;2018-10-17;2025-02-18;2025-02-18;10;1246.69;0;recommandation;599;599;
+CLI00600;Mme;Legrand;Noémie;0639982475;2022-11-20;2024-08-19;2024-08-19;3;444.63;0;site web;600;600;A signalé un retard de livraison, geste commercial accordé.
+CLI00604;M.;Roy;Jérôme;01 99 00 96 22;2023-03-24;2024-09-26;2024-09-26;4;685.58;1;téléphone;604;604;Client diabétique, éviter les offres sur les produits sucrés.
+CLI00605;M.;Cousin;Bruno;06.39.98.51.83;2021-12-14;2024-09-20;2024-09-20;2;172.17;1;réseaux sociaux;605;605;
+CLI00606;Mme;Arnaud;Océane;06 39 98 05 89;2022-07-08;2024-03-21;2024-03-21;2;242.46;0;téléphone;606;606;Nouveau numéro : [téléphone supprimé]
+CLI00607;M.;Gérard;Olivier;06 39 98 29 06;2024-08-30;2025-02-22;2025-02-22;2;301.64;0;site web;607;607;Portable du conjoint : [téléphone supprimé]
+CLI00608;M.;Gaillard;Thomas;01.99.00.08.12;2025-01-26;2025-04-14;2025-04-14;7;957.87;1;site web;608;608;Préfère être contacté en fin de journée.
+CLI00610;M.;Morin;Mathis;06 39 98 32 86;2018-06-10;2020-03-26;2026-02-19;1;59.77;1;magasin;610;610;
+CLI00611;M.;Kaya;Mehdi;06.39.98.03.47;2026-09-25;2026-09-25;2026-09-25;2;181.81;1;téléphone;611;611;
+CLI00613;Mme;Cousin;Léa;0639985134;2021-01-01;2025-02-19;2025-02-19;1;95.43;1;salon;613;613;Copie des devis à [e-mail supprimé]
+CLI00614;Mme;Dupuis;Élodie;01 99 00 53 42;2023-09-11;2025-05-04;2025-05-04;1;192.04;0;réseaux sociaux;614;614;
+CLI00617;Mme;Bourgeois;Chloé;+33 6 39 98 45 37;2023-05-11;2025-10-04;2025-10-04;5;506.66;0;recommandation;617;617;
+CLI00618;M.;Lemoine;Bruno;01.99.00.48.80;2019-01-07;2024-04-22;2024-04-22;1;114.08;0;salon;618;618;
+CLI00621;Mme;Rodriguez;Sylvie;06 39 98 27 38;2024-01-30;;2024-03-02;0;0.0;1;site web;621;621;
+CLI00623;Mme;Pérez;Élodie;06.39.98.15.11;2019-12-21;2026-05-03;2026-05-03;3;338.21;0;magasin;623;623;
+CLI00624;M.;Charles;Samir;+33 6 39 98 13 88;2023-12-15;2025-01-27;2025-01-27;4;558.41;0;téléphone;624;624;Portable du conjoint : [téléphone supprimé]
+CLI00625;Mme;Mansouri;Emma;06 39 98 63 45;2023-12-03;;2025-02-03;0;0.0;1;magasin;625;625;Adresse pro : [e-mail supprimé]
+CLI00626;M.;Aubert;Olivier;06 39 98 86 68;2021-10-18;2023-09-29;2025-12-29;1;20.55;1;site web;626;626;Copie des devis à [e-mail supprimé]
+CLI00628;M.;Clément;Laurent;06 39 98 61 10;2024-04-17;2025-09-07;2025-09-07;6;854.65;1;téléphone;628;628;
+CLI00629;Mme;Legrand;Noémie;0639984088;2023-10-02;2026-06-21;2026-06-21;1;109.65;1;salon;629;629;
+CLI00631;M.;Vidal;Kevin;01.99.00.57.00;2022-08-03;2024-11-06;2024-11-06;3;609.5;1;salon;631;631;
+CLI00632;Mme;Gautier;Hélène;0639985370;2021-12-31;2024-06-01;2024-06-01;1;76.8;1;téléphone;632;632;Nouveau numéro : [téléphone supprimé]
+CLI00633;M.;Brun;Mehdi;0639987504;2025-01-14;;2026-01-05;0;0.0;1;recommandation;633;633;Nouveau numéro : [téléphone supprimé]
+CLI00634;Mme;Perrin;Lucie;0639982518;2020-11-07;2026-09-11;2026-09-11;7;1084.94;1;recommandation;634;634;Intéressé par la gamme premium.
+CLI00635;M.;Roussel;Gaëtan;01 99 00 76 36;2021-08-11;2026-03-31;2026-03-31;2;113.32;1;réseaux sociaux;635;635;
+CLI00637;M.;Faure;Thomas;06.39.98.93.49;2026-11-30;2026-12-01;2026-12-01;1;101.19;1;réseaux sociaux;637;637;
+CLI00639;Mme;Roussel;Yasmine;+33 1 99 00 04 95;2020-10-17;2026-07-26;2026-07-26;3;278.47;0;recommandation;639;639;
+CLI00640;M.;Garnier;Mehdi;0639984766;2018-02-21;2024-03-08;2024-03-08;1;146.1;0;salon;640;640;
+CLI00643;Mme;Le Gall;Clara;01 99 00 96 85;2023-11-02;2025-01-24;2025-01-24;3;471.29;1;magasin;643;643;
+CLI00644;Mme;Lucas;Sylvie;06.39.98.61.59;2023-12-03;;2025-03-05;0;0.0;1;téléphone;644;644;
+CLI00646;Mme;Lacroix;Céline;+33 6 39 98 12 27;2024-10-16;2024-12-21;2024-12-21;1;100.01;0;magasin;646;646;
+CLI00648;M.;Michel;Laurent;01 99 00 07 75;2019-01-27;2024-03-21;2024-03-21;13;2192.74;0;recommandation;648;648;
+CLI00651;M.;Charles;Éric;0199007133;2022-09-25;2024-06-25;2024-06-25;2;491.69;1;site web;651;651;Intéressé par la gamme premium.
+CLI00652;M.;Mathieu;Kevin;+33 1 99 00 41 84;2023-04-10;2025-02-21;2025-02-21;2;116.65;0;recommandation;652;652;
+CLI00653;Mme;Hamon;Manon;06 39 98 77 58;2024-11-03;2025-09-12;2025-09-12;3;536.38;1;site web;653;653;
+CLI00654;M.;Garnier;Hugo;0199002609;2024-07-09;2026-02-13;2026-02-13;2;268.3;1;site web;654;654;
+CLI00655;Mme;Pierre;Inès;0639989697;2026-11-23;2026-11-29;2026-11-29;1;129.36;1;recommandation;655;655;
+CLI00657;M.;Bourgeois;Mehdi;06 39 98 42 02;2025-04-27;2025-12-27;2025-12-27;1;239.53;0;salon;657;657;
+CLI00661;M.;Garcia;Damien;0639987687;2020-07-26;2024-11-09;2024-11-09;1;222.41;1;réseaux sociaux;661;661;Portable du conjoint : [téléphone supprimé]
+CLI00662;Mme;Roy;Emma;06 39 98 91 08;2021-07-11;2024-05-07;2024-05-07;2;335.07;0;recommandation;662;662;
+CLI00663;Mme;Duval;Margaux;0199000435;2024-04-19;2025-12-08;2025-12-08;7;1063.34;0;site web;663;663;
+CLI00665;M.;Bernard;Loïc;0639981145;2024-08-09;2025-10-06;2025-10-06;8;934.29;0;magasin;665;665;
+CLI00666;M.;Gautier;Mathis;+33 6 39 98 08 64;2025-12-19;2026-04-29;2026-04-29;4;427.91;0;magasin;666;666;
+CLI00667;Mme;Vidal;Aurélie;0639981096;2022-03-04;2023-12-20;2023-12-20;1;164.13;0;téléphone;667;667;
+CLI00668;Mme;Petitjean;Chloé;+33 1 99 00 46 65;2022-08-14;2025-02-11;2025-02-11;3;494.45;1;salon;668;668;Demande à ne plus recevoir de catalogue papier.
+CLI00669;Mme;Duval;Hélène;+33 1 99 00 04 84;2018-01-03;2025-01-12;2025-01-12;1;23.27;0;salon;669;669;
+CLI00670;M.;Benali;Antoine;+33 1 99 00 58 41;2023-10-30;;2024-10-02;0;0.0;0;réseaux sociaux;670;670;
+CLI00672;Mme;Traoré;Élodie;0199002335;2018-10-14;2024-09-29;2024-09-29;5;622.35;1;salon;672;672;
+CLI00673;M.;Muller;Mathis;0639988652;2026-01-11;2026-07-21;2026-07-21;5;653.7;0;site web;673;673;
+CLI00674;Mme;Duval;Nathalie;06 39 98 03 08;2026-02-03;2026-04-06;2026-04-06;4;492.68;1;salon;674;674;
+CLI00675;Mme;Nicolas;Céline;+33 1 99 00 73 18;2020-01-09;2026-11-21;2026-11-21;10;1401.34;1;salon;675;675;
+CLI00676;Mme;Mercier;Pauline;0639982653;2023-05-28;2026-04-11;2026-04-11;22;2948.85;1;téléphone;676;676;
+CLI00677;Mme;Marchand;Sylvie;+33 1 99 00 85 40;2026-07-20;2026-09-04;2026-09-04;1;246.82;0;magasin;677;677;
+CLI00678;Mme;Traoré;Noémie;+33 6 39 98 11 18;2022-12-30;2024-10-01;2024-10-01;1;197.32;1;magasin;678;678;Client fidèle depuis l'ouverture du magasin.
+CLI00681;M.;Lecomte;Antoine;01.99.00.60.80;2026-09-20;;2026-11-17;0;0.0;0;salon;681;681;Joignable aussi au [téléphone supprimé].
+CLI00682;M.;Kaya;Mehdi;+33 6 39 98 43 68;2018-07-08;2025-04-25;2025-04-25;7;996.76;1;magasin;682;682;
+CLI00683;M.;Roy;Jérôme;01 99 00 21 30;2025-10-03;2026-09-19;2026-09-19;4;624.41;0;magasin;683;683;
+CLI00685;M.;Roy;Loïc;0199001232;2022-09-09;2024-01-28;2024-01-28;2;448.09;0;salon;685;685;
+CLI00688;M.;Benali;Damien;0199004277;2023-05-10;2023-12-29;2023-12-29;4;665.39;1;réseaux sociaux;688;688;
+CLI00690;M.;Jean;Mehdi;0199004977;2020-08-11;2024-11-24;2024-11-24;1;178.35;0;salon;690;690;Souhaite recevoir les factures par courrier.
+CLI00691;M.;Dumas;Gaëtan;+33 6 39 98 21 70;2025-06-26;2026-07-11;2026-07-11;1;55.46;1;recommandation;691;691;
+CLI00692;Mme;Lucas;Sylvie;01.99.00.87.58;2025-07-07;;2025-07-25;0;0.0;0;site web;692;692;
+CLI00694;Mme;Meunier;Yasmine;06.39.98.79.34;2021-01-20;2026-08-06;2026-08-06;14;2285.17;1;salon;694;694;
+CLI00696;M.;Mansouri;Mathis;0199007847;2018-12-30;2026-07-28;2026-07-28;1;164.55;1;téléphone;696;696;
+CLI00697;Mme;Benoît;Aurélie;06 39 98 42 90;2023-01-18;2025-11-02;2025-11-02;2;277.67;1;magasin;697;697;
+CLI00698;Mme;Lucas;Hélène;06 39 98 77 74;2022-07-18;2024-04-21;2024-04-21;1;157.86;0;site web;698;698;A demandé un devis en mars.
+CLI00700;M.;Blanchard;Laurent;06.39.98.68.14;2025-01-14;2025-08-24;2025-08-24;12;1237.98;0;réseaux sociaux;700;700;
+CLI00705;M.;Mercier;François;01.99.00.57.31;2025-02-24;2026-06-05;2026-06-05;1;100.23;1;téléphone;705;705;
+CLI00706;Mme;Caron;Sophie;01 99 00 19 88;2026-01-01;2026-10-30;2026-10-30;7;864.87;1;recommandation;706;706;
+CLI00708;Mme;Pérez;Agnès;06.39.98.04.55;2023-06-02;2026-05-05;2026-05-05;9;687.58;0;réseaux sociaux;708;708;
+CLI00709;M.;Olivier;Jérôme;+33 1 99 00 65 63;2022-05-17;2026-08-19;2026-08-19;3;288.67;1;téléphone;709;709;
+CLI00710;M.;Lemaire;Bruno;06.39.98.83.25;2021-05-12;2025-12-23;2025-12-23;2;434.94;1;téléphone;710;710;
+CLI00711;Mme;Lefebvre;Laure;+33 1 99 00 76 17;2021-08-24;2025-05-31;2025-05-31;4;476.56;0;magasin;711;711;
+CLI00712;M.;Barbier;Théo;+33 6 39 98 14 18;2026-01-14;2026-04-07;2026-04-07;11;1313.4;0;salon;712;712;
+CLI00713;Mme;Simon;Manon;01 99 00 94 47;2023-11-20;;2024-09-25;0;0.0;1;salon;713;713;
+CLI00714;Mme;Noël;Camille;+33 6 39 98 83 90;2024-02-14;2026-03-13;2026-03-13;1;246.31;1;recommandation;714;714;
+CLI00715;M.;Faure;Samir;+33 1 99 00 65 44;2025-06-02;2026-09-20;2026-09-20;10;1458.5;1;réseaux sociaux;715;715;Nouveau numéro : [téléphone supprimé]
+CLI00717;M.;Fontaine;Cédric;06.39.98.59.99;2020-10-12;2025-05-31;2025-05-31;1;141.69;0;recommandation;717;717;Demande à ne plus recevoir de catalogue papier.
+CLI00718;Mme;Hubert;Laure;0639981150;2024-01-23;;2024-09-18;0;0.0;1;site web;718;718;
+CLI00719;Mme;Meunier;Noémie;06.39.98.95.03;2025-10-05;2026-03-27;2026-03-27;5;409.66;1;magasin;719;719;
+CLI00721;Mme;Le Gall;Noémie;06 39 98 56 41;2026-02-13;2026-05-14;2026-05-14;1;56.93;1;salon;721;721;
+CLI00722;M.;Lefebvre;Karim;01 99 00 84 83;2026-06-14;2026-10-15;2026-10-15;3;563.46;0;magasin;722;722;
+CLI00723;M.;Boyer;Mathis;+33 6 39 98 21 53;2025-06-08;2025-09-19;2025-09-19;2;348.81;1;site web;723;723;
+CLI00724;Mme;Caron;Hélène;06 39 98 38 55;2023-07-20;2025-03-04;2025-03-04;3;366.78;1;salon;724;724;
+CLI00725;Mme;Renaud;Amandine;0639988142;2019-03-31;2026-08-02;2026-08-02;7;879.48;0;recommandation;725;725;A signalé un retard de livraison, geste commercial accordé.
+CLI00726;Mme;Cousin;Nathalie;0639980595;2022-03-18;2025-04-23;2025-04-23;6;909.61;1;réseaux sociaux;726;726;Nouveau numéro : [téléphone supprimé]
+CLI00727;M.;Lambert;Sébastien;06.39.98.15.56;2019-09-19;2026-10-04;2026-10-04;1;137.58;1;magasin;727;727;A demandé un devis en mars.
+CLI00728;Mme;Laurent;Clara;0199002422;2020-09-25;2026-01-27;2026-01-27;3;199.28;1;téléphone;728;728;
+CLI00729;M.;Meyer;Maxime;01 99 00 09 97;2025-07-01;;2026-09-25;0;0.0;1;réseaux sociaux;729;729;Suit une chimiothérapie, ne pas relancer pour le moment.
+CLI00731;M.;Bertrand;Kevin;01.99.00.32.52;2018-10-19;2020-11-28;2026-01-23;8;695.9;1;recommandation;731;731;
+CLI00732;M.;Moreau;Théo;0199002973;2020-08-26;2026-10-24;2026-10-24;1;119.41;1;réseaux sociaux;732;732;
+CLI00733;M.;Robin;Karim;06 39 98 04 45;2021-03-10;2022-12-22;2024-08-12;6;654.19;1;salon;733;733;
+CLI00735;M.;Leclerc;Pascal;06 39 98 48 38;2026-07-29;;2026-09-27;0;0.0;1;téléphone;735;735;
+CLI00737;Mme;Gaillard;Pauline;+33 1 99 00 66 53;2023-01-23;2025-05-18;2025-05-18;2;224.35;0;salon;737;737;
+CLI00738;Mme;Meyer;Céline;+33 6 39 98 37 59;2024-03-04;2026-10-31;2026-10-31;1;156.92;0;magasin;738;738;
+CLI00740;Mme;Laurent;Nathalie;06.39.98.98.51;2026-01-25;2026-04-28;2026-04-28;1;148.85;0;téléphone;740;740;Nouveau numéro : [téléphone supprimé]
+CLI00743;Mme;Dumont;Clara;+33 1 99 00 74 25;2020-06-29;2020-07-15;2025-11-25;1;242.35;0;salon;743;743;Adresse pro : [e-mail supprimé]
+CLI00745;M.;Blanc;Mathis;06.39.98.11.27;2023-03-28;2024-04-12;2024-04-12;1;57.75;0;réseaux sociaux;745;745;
+CLI00746;M.;Gérard;Hugo;06 39 98 87 42;2026-05-30;2026-06-02;2026-06-02;1;61.32;1;réseaux sociaux;746;746;
+CLI00747;M.;Lecomte;Mehdi;01 99 00 79 96;2026-02-16;2026-10-01;2026-10-01;1;219.42;1;magasin;747;747;
+CLI00749;M.;Brun;Jérôme;0199001053;2023-02-21;2024-03-24;2024-03-24;4;705.11;1;réseaux sociaux;749;749;Demande à ne plus recevoir de catalogue papier.
+CLI00750;M.;Renard;Gaëtan;06.39.98.64.55;2023-04-23;2026-07-16;2026-07-16;3;544.02;1;réseaux sociaux;750;750;A demandé un devis en mars.
+CLI00751;M.;Jean;Karim;06 39 98 82 75;2021-06-28;2025-08-29;2025-08-29;12;1453.6;1;magasin;751;751;Nouveau numéro : [téléphone supprimé]
+CLI00752;M.;Leroy;Romain;06 39 98 69 55;2024-02-18;2025-05-08;2025-05-08;11;1790.95;0;recommandation;752;752;
+CLI00753;M.;Roger;Laurent;+33 1 99 00 46 18;2025-03-17;2025-09-16;2025-09-16;2;211.65;1;magasin;753;753;A demandé un devis en mars.
+CLI00755;M.;Da Silva;Lucas;0639983943;2025-08-29;2026-03-22;2026-03-22;7;1232.31;1;téléphone;755;755;
+CLI00757;Mme;Leroy;Françoise;01.99.00.02.17;2023-01-16;2026-04-21;2026-04-21;7;505.48;1;salon;757;757;
+CLI00758;M.;Morin;Maxime;+33 1 99 00 11 64;2026-10-19;2026-11-02;2026-11-02;22;2839.79;1;recommandation;758;758;Joignable aussi au [téléphone supprimé].
+CLI00759;M.;Simon;Philippe;01.99.00.91.82;2022-03-02;2024-08-08;2024-08-08;1;96.31;0;salon;759;759;
+CLI00760;Mme;Hubert;Emma;06.39.98.91.53;2025-05-21;;2025-12-20;0;0.0;1;magasin;760;760;
+CLI00761;M.;Henry;Hugo;01.99.00.26.46;2022-02-13;2024-05-02;2024-05-02;1;135.61;0;magasin;761;761;
+CLI00762;M.;Clément;Jérôme;01.99.00.58.54;2021-05-22;2025-10-29;2025-10-29;9;1239.24;1;téléphone;762;762;
+CLI00763;Mme;Meyer;Sylvie;0199002659;2024-01-16;2026-09-24;2026-09-24;5;538.7;0;magasin;763;763;Joignable aussi au [téléphone supprimé].
+CLI00764;Mme;Charles;Fatima;0199004546;2021-11-19;2024-01-30;2024-01-30;12;1506.83;1;magasin;764;764;
+CLI00766;Mme;Chevalier;Isabelle;0639983488;2020-01-07;2026-01-20;2026-01-20;9;1778.06;1;recommandation;766;766;
+CLI00768;Mme;Fabre;Julie;0199005688;2022-08-03;2024-10-19;2024-10-19;1;177.72;0;magasin;768;768;
+CLI00771;M.;Rolland;Pascal;06.39.98.34.94;2026-08-27;2026-10-05;2026-10-05;5;472.52;1;réseaux sociaux;771;771;
+CLI00772;M.;Moreau;Philippe;+33 1 99 00 92 72;2023-12-06;2024-10-08;2024-10-08;1;45.28;0;salon;772;772;
+CLI00774;M.;Mathieu;Laurent;06 39 98 24 51;2018-04-05;2023-11-27;2025-05-15;1;202.29;1;magasin;774;774;
+CLI00775;M.;Lambert;Karim;01.99.00.73.99;2024-09-25;2025-05-21;2025-05-21;1;235.49;0;réseaux sociaux;775;775;
+CLI00776;M.;Lemoine;Hugo;0199009410;2018-05-13;2025-01-11;2025-01-11;1;56.27;0;salon;776;776;
+CLI00777;Mme;Leroux;Aurélie;01.99.00.21.06;2021-08-24;2025-06-07;2025-06-07;9;1181.57;1;recommandation;777;777;Nouveau numéro : [téléphone supprimé]
+CLI00778;Mme;Martin;Françoise;+33 6 39 98 90 75;2025-05-12;2026-08-21;2026-08-21;9;1689.73;0;site web;778;778;
+CLI00780;M.;Lacroix;Damien;01.99.00.97.48;2022-05-14;2025-06-10;2025-06-10;1;256.8;0;magasin;780;780;
+CLI00781;Mme;Arnaud;Laure;01.99.00.94.58;2024-07-11;2024-09-08;2024-09-08;10;1546.16;1;magasin;781;781;
+CLI00782;M.;Colin;Samir;0639986775;2024-04-24;2026-09-27;2026-09-27;7;923.07;1;réseaux sociaux;782;782;
+CLI00783;M.;Faure;Mathis;01.99.00.88.50;2023-05-27;;2024-06-23;0;0.0;0;salon;783;783;Nouveau numéro : [téléphone supprimé]
+CLI00787;Mme;Meunier;Margaux;0639988742;2025-01-09;2026-08-20;2026-08-20;14;1966.19;1;magasin;787;787;Copie des devis à [e-mail supprimé]
+CLI00788;Mme;Pérez;Pauline;0199005194;2025-09-11;2026-02-23;2026-02-23;1;94.69;0;magasin;788;788;Client fidèle depuis l'ouverture du magasin.
+CLI00789;Mme;Rivière;Yasmine;01 99 00 38 01;2023-09-10;2025-05-06;2025-05-06;1;142.28;1;salon;789;789;
+CLI00791;Mme;Garcia;Nadia;0639984475;2025-04-21;2026-08-06;2026-08-06;6;615.15;1;recommandation;791;791;
+CLI00792;M.;Guérin;Yanis;0639983128;2024-10-03;2025-11-27;2025-11-27;1;249.21;1;salon;792;792;
+CLI00795;Mme;Lemoine;Françoise;01 99 00 14 66;2026-06-05;2026-09-18;2026-09-18;19;2947.81;0;magasin;795;795;Copie des devis à [e-mail supprimé]
+CLI00798;M.;Clément;Bruno;0639985821;2020-10-08;2026-01-21;2026-01-21;2;196.14;0;téléphone;798;798;Achète surtout en période de soldes.
+CLI00801;Mme;Bernard;Isabelle;+33 6 39 98 70 89;2021-02-14;2026-10-21;2026-10-21;11;1745.19;0;salon;801;801;Demande à ne plus recevoir de catalogue papier.
+CLI00803;Mme;Petitjean;Pauline;06.39.98.15.10;2022-06-15;2025-08-13;2025-08-13;1;66.44;1;téléphone;803;803;
+CLI00804;M.;Hubert;Philippe;0639986080;2025-04-03;;2026-03-18;0;0.0;0;salon;804;804;
+CLI00806;M.;Lambert;Kevin;0639983726;2021-06-06;2026-01-26;2026-01-26;1;159.72;1;recommandation;806;806;Achète surtout en période de soldes.
+CLI00807;Mme;Bourgeois;Camille;0199005115;2024-09-14;2024-10-15;2024-10-15;2;443.31;1;téléphone;807;807;Client pénible, négocie tout.
+CLI00808;Mme;Boyer;Yasmine;01.99.00.03.78;2019-12-30;2026-01-31;2026-01-31;14;1415.84;0;salon;808;808;Adresse pro : [e-mail supprimé]
+CLI00813;Mme;David;Élodie;01.99.00.30.41;2026-07-30;2026-08-13;2026-08-13;7;993.2;1;site web;813;813;
+CLI00814;M.;André;Yanis;0199008733;2024-01-02;2026-01-14;2026-01-14;4;323.73;0;site web;814;814;
+CLI00815;M.;Hubert;Cédric;+33 1 99 00 29 01;2024-01-17;2025-08-06;2025-08-06;5;707.69;1;magasin;815;815;
+CLI00816;M.;Lemoine;Karim;+33 1 99 00 19 71;2021-07-13;2022-08-23;2024-05-11;1;96.0;0;magasin;816;816;Livraison en point relais de préférence.
+CLI00818;Mme;Bonnet;Pauline;01.99.00.74.41;2023-07-09;2026-04-20;2026-04-20;1;212.24;1;téléphone;818;818;
+CLI00822;M.;Gautier;Benoît;0199005080;2018-07-10;2024-02-22;2024-02-22;6;650.44;0;réseaux sociaux;822;822;Livraison en point relais de préférence.
+CLI00824;M.;Bonnet;Éric;0199002333;2024-07-23;2025-08-13;2025-08-13;1;93.6;0;magasin;824;824;
+CLI00825;Mme;Joly;Julie;+33 6 39 98 60 00;2023-11-23;;2024-11-20;0;0.0;0;réseaux sociaux;825;825;
+CLI00827;M.;Colin;Thomas;0639980968;2022-06-16;2026-09-18;2026-09-18;5;514.78;1;salon;827;827;
+CLI00830;M.;Kaya;Olivier;+33 6 39 98 62 51;2020-09-08;2024-06-05;2024-06-05;10;902.63;1;téléphone;830;830;
+CLI00831;M.;Hamon;Karim;0199006867;2019-10-04;2026-03-01;2026-03-01;6;890.9;0;réseaux sociaux;831;831;
+CLI00832;M.;Vidal;Gaëtan;0199006578;2026-10-22;2026-12-02;2026-12-02;2;356.12;0;recommandation;832;832;Achète surtout en période de soldes.
+CLI00834;M.;David;Mathis;01.99.00.00.51;2023-11-07;2024-02-10;2024-02-10;1;189.73;0;salon;834;834;Rappeler après le 15 du mois.
+CLI00835;Mme;Meunier;Agnès;0199009411;2025-12-20;2026-03-05;2026-03-05;2;304.23;0;magasin;835;835;IBAN communiqué par téléphone : FR76 5426 6990 64[téléphone supprimé] 544
+CLI00836;M.;Traoré;François;+33 1 99 00 93 02;2025-06-14;2026-11-06;2026-11-06;19;2723.59;1;salon;836;836;
+CLI00837;Mme;Rousseau;Céline;0639986050;2024-07-31;2025-03-02;2025-03-02;5;775.14;0;réseaux sociaux;837;837;Joignable aussi au [téléphone supprimé].
+CLI00838;Mme;Guillaume;Sylvie;06.39.98.07.76;2025-06-06;2025-07-12;2025-07-12;1;17.76;0;magasin;838;838;
+CLI00839;Mme;Lemaire;Camille;+33 6 39 98 85 39;2025-12-03;2026-07-13;2026-07-13;1;68.66;0;salon;839;839;
+CLI00840;Mme;Durand;Laure;06 39 98 89 86;2025-04-02;2025-10-22;2025-10-22;3;377.03;1;réseaux sociaux;840;840;
+CLI00844;M.;Denis;Samir;0199003417;2025-02-19;;2025-02-28;0;0.0;0;site web;844;844;
+CLI00845;Mme;Lecomte;Noémie;0199008566;2025-12-20;;2026-04-05;0;0.0;1;recommandation;845;845;
+CLI00846;M.;Roux;Julien;01.99.00.79.57;2021-10-24;2025-05-10;2025-05-10;1;139.43;1;réseaux sociaux;846;846;
+CLI00847;M.;Pérez;Antoine;06.39.98.67.39;2024-06-28;2025-07-09;2025-07-09;1;97.9;1;recommandation;847;847;
+CLI00848;Mme;Hubert;Pauline;06 39 98 33 44;2024-06-29;;2024-10-09;0;0.0;0;site web;848;848;
+CLI00849;M.;Sanchez;Romain;06 39 98 53 41;2025-12-28;2026-05-17;2026-05-17;2;367.15;0;site web;849;849;
+CLI00852;Mme;Fernandez;Laure;01 99 00 04 00;2025-06-24;2025-07-08;2025-07-08;4;736.52;1;réseaux sociaux;852;852;
+CLI00854;M.;Lemoine;Samir;+33 1 99 00 99 16;2025-11-18;2026-11-09;2026-11-09;8;879.74;0;site web;854;854;Nouveau numéro : [téléphone supprimé]
+CLI00856;M.;Leclercq;Karim;06.39.98.72.93;2024-11-14;2025-01-06;2025-01-06;0;83.63;0;salon;856;856;
+CLI00857;Mme;Petitjean;Margaux;+33 1 99 00 25 84;2023-07-04;;2024-10-29;0;0.0;0;site web;857;857;Rappeler après le 15 du mois.
+CLI00858;Mme;Gérard;Nadia;06 39 98 00 41;2021-07-22;2025-11-14;2025-11-14;1;100.16;1;magasin;858;858;
+CLI00859;M.;Arnaud;Sébastien;01 99 00 88 81;2020-07-16;2023-10-01;2024-08-27;1;145.6;0;magasin;859;859;
+CLI00860;Mme;Legrand;Léa;+33 1 99 00 30 08;2021-02-18;2026-07-06;2026-07-06;3;347.84;1;téléphone;860;860;Souhaite recevoir les factures par courrier.
+CLI00863;Mme;Caron;Julie;01 99 00 48 59;2026-09-24;2026-11-11;2026-11-11;1;25.92;0;magasin;863;863;
+CLI00864;Mme;Blanc;Pauline;06 39 98 73 21;2022-05-03;2024-07-13;2024-07-13;5;861.83;0;téléphone;864;864;
+CLI00865;M.;Bernard;Mehdi;01 99 00 39 15;2018-05-21;2024-10-13;2024-10-13;11;1600.68;1;magasin;865;865;Souhaite recevoir les factures par courrier.
+CLI00866;M.;Martin;Philippe;06.39.98.72.68;2019-12-24;2020-07-07;2026-10-13;5;690.16;1;recommandation;866;866;
+CLI00867;Mme;Mathieu;Fatima;+33 6 39 98 63 61;2020-11-27;2025-04-27;2025-04-27;17;2161.66;1;réseaux sociaux;867;867;
+CLI00869;Mme;Martin;Martine;+33 1 99 00 24 27;2018-09-07;2025-03-17;2025-03-17;8;1274.32;1;site web;869;869;Achète surtout en période de soldes.
+CLI00870;M.;Muller;Kevin;+33 1 99 00 74 90;2026-09-28;2026-09-29;2026-09-29;5;746.93;0;recommandation;870;870;
+CLI00871;Mme;Philippe;Julie;06.39.98.58.93;2023-10-27;2025-09-30;2025-09-30;2;455.33;1;recommandation;871;871;Demande à ne plus recevoir de catalogue papier.
+CLI00876;Mme;Kaya;Sarah;06.39.98.06.65;2024-10-29;2026-08-02;2026-08-02;1;92.39;1;recommandation;876;876;Intéressé par la gamme premium.
+CLI00877;M.;Jean;Jérôme;06.39.98.01.87;2026-01-04;2026-09-04;2026-09-04;1;186.75;0;recommandation;877;877;Achète surtout en période de soldes.
+CLI00878;M.;Lemaire;Laurent;01 99 00 21 87;2024-05-16;2026-05-18;2026-05-18;11;1158.29;1;site web;878;878;
+CLI00880;M.;Philippe;Gaëtan;06.39.98.41.42;2019-05-01;2026-05-24;2026-05-24;4;385.75;1;téléphone;880;880;Souhaite recevoir les factures par courrier.
+CLI00884;M.;Hubert;Éric;+33 1 99 00 61 90;2024-12-26;;2026-03-21;0;0.0;0;réseaux sociaux;884;884;Rappeler après le 15 du mois.
+CLI00886;M.;Garnier;Cédric;01.99.00.92.93;2019-07-06;2026-05-11;2026-05-11;6;720.47;1;téléphone;886;886;
+CLI00887;M.;Olivier;Rémi;+33 6 39 98 55 40;2025-03-04;2025-05-12;2025-05-12;6;646.47;1;site web;887;887;
+CLI00888;Mme;Robin;Amandine;01.99.00.91.26;2024-03-18;2025-06-18;2025-06-18;4;377.67;1;recommandation;888;888;
+CLI00889;M.;Bertrand;Julien;01.99.00.21.96;2025-04-17;2026-08-09;2026-08-09;6;672.81;0;recommandation;889;889;
+CLI00890;M.;Benali;Cédric;06.39.98.73.89;2026-07-26;2026-07-31;2026-07-31;12;1645.51;1;réseaux sociaux;890;890;
+CLI00892;Mme;Faure;Clara;0199006594;2025-01-24;2025-08-06;2025-08-06;3;363.29;1;salon;892;892;
+CLI00893;Mme;Chevalier;Sophie;+33 6 39 98 79 59;2019-07-17;2024-03-22;2024-03-22;2;300.41;0;réseaux sociaux;893;893;Souhaite recevoir les factures par courrier.
+CLI00894;Mme;Meyer;Margaux;+33 1 99 00 69 86;2026-11-03;2026-11-11;2026-11-11;15;1723.86;0;recommandation;894;894;
+CLI00895;M.;Lopez;Olivier;01 99 00 87 98;2018-12-09;2025-08-28;2025-08-28;1;216.89;1;site web;895;895;
+CLI00896;Mme;Fabre;Pauline;06 39 98 32 18;2026-03-22;2026-10-20;2026-10-20;1;221.89;1;téléphone;896;896;
+CLI00898;Mme;Arnaud;Noémie;0639985335;2021-09-14;2026-10-01;2026-10-01;1;128.27;0;site web;898;898;Nouveau numéro : [téléphone supprimé]
+CLI00899;Mme;Colin;Sophie;06.39.98.74.07;2022-09-20;2023-07-22;2024-04-19;4;618.77;0;recommandation;899;899;
+CLI00900;M.;Lucas;Éric;01.99.00.13.36;2019-09-10;2026-03-23;2026-03-23;8;1046.58;0;magasin;900;900;Rappeler après le 15 du mois.
+CLI00901;Mme;Mercier;Inès;06 39 98 47 43;2025-04-03;2026-06-12;2026-06-12;17;2514.53;0;téléphone;901;901;
+CLI00902;Mme;Leroy;Céline;06.39.98.61.69;2021-04-25;2026-04-04;2026-04-04;4;703.86;1;magasin;902;902;
+CLI00905;Mme;Leroy;Élodie;01 99 00 14 39;2025-07-25;2025-10-26;2025-10-26;1;229.57;0;salon;905;905;Adresse pro : [e-mail supprimé]
+CLI00907;Mme;Da Silva;Clara;+33 6 39 98 18 44;2025-11-10;;2026-08-20;0;0.0;1;téléphone;907;907;A demandé un devis en mars.
+CLI00908;Mme;Louis;Julie;06 39 98 39 52;2022-02-21;2026-08-08;2026-08-08;3;445.78;0;téléphone;908;908;A demandé un devis en mars.
+CLI00912;Mme;Morin;Céline;06 39 98 55 39;2023-11-30;2025-10-11;2025-10-11;1;170.89;0;magasin;912;912;
+CLI00913;Mme;Denis;Clara;0639989871;2026-11-11;2026-12-08;2026-12-08;8;637.55;0;recommandation;913;913;
+CLI00914;M.;Lecomte;Loïc;06 39 98 48 86;2019-05-14;2024-10-19;2024-10-19;4;698.35;1;salon;914;914;
+CLI00916;M.;Rolland;Yanis;01.99.00.36.70;2026-04-02;2026-07-02;2026-07-02;1;85.06;1;réseaux sociaux;916;916;Souhaite recevoir les factures par courrier.
+CLI00917;M.;Hubert;Romain;06.39.98.18.86;2020-09-02;2025-08-12;2025-08-12;20;3024.24;1;téléphone;917;917;
+CLI00918;Mme;Diallo;Sylvie;01 99 00 94 37;2020-08-07;2026-09-14;2026-09-14;5;757.04;1;réseaux sociaux;918;918;
+CLI00919;Mme;Brun;Fatima;06 39 98 14 79;2024-01-22;2026-07-27;2026-07-27;1;199.22;1;salon;919;919;Malvoyante, envoyer les documents en gros caractères.
+CLI00921;M.;Rolland;Thomas;06 39 98 59 76;2022-03-10;2024-08-05;2024-08-05;1;87.97;1;réseaux sociaux;921;921;Client fidèle depuis l'ouverture du magasin.
+CLI00922;M.;Lacroix;Hugo;06 39 98 18 41;2022-11-19;2024-08-30;2024-08-30;14;2220.38;1;salon;922;922;Client fidèle depuis l'ouverture du magasin.
+CLI00924;M.;André;Yanis;0199003541;2022-10-06;2025-11-09;2025-11-09;1;42.14;1;salon;924;924;
+CLI00926;M.;Michel;Mathis;01 99 00 94 27;2024-04-15;2024-09-21;2024-09-21;5;786.5;0;recommandation;926;926;
+CLI00927;Mme;Cousin;Amandine;06.39.98.15.00;2025-03-22;2026-03-16;2026-03-16;1;150.91;1;site web;927;927;
+CLI00928;Mme;Chevalier;Yasmine;+33 1 99 00 67 61;2024-08-04;2025-10-03;2025-10-03;9;1026.1;1;réseaux sociaux;928;928;
+CLI00930;M.;Leclerc;Kevin;01.99.00.84.18;2018-03-26;2024-07-14;2024-07-14;13;1904.68;1;magasin;930;930;
+CLI00931;M.;Fournier;Sébastien;0199002543;2021-12-06;2025-04-22;2025-04-22;2;235.61;1;site web;931;931;Achète surtout en période de soldes.
+CLI00932;M.;Fabre;Samir;06.39.98.14.87;2023-08-29;2024-10-15;2024-10-15;5;643.64;0;magasin;932;932;
+CLI00933;Mme;Barbier;Lucie;06.39.98.32.16;2024-07-05;2026-02-02;2026-02-02;12;1510.02;0;salon;933;933;Joignable aussi au [téléphone supprimé].
+CLI00936;M.;Roger;Sébastien;06 39 98 12 81;2023-11-16;2026-10-19;2026-10-19;1;65.9;1;recommandation;936;936;
+CLI00938;M.;Durand;Jérôme;06.39.98.32.80;2021-05-03;2024-04-10;2024-04-10;8;1058.1;0;recommandation;938;938;Achète surtout en période de soldes.
+CLI00939;Mme;Pierre;Amandine;01.99.00.09.77;2021-09-16;2024-06-12;2024-06-12;11;1668.11;0;salon;939;939;
+CLI00940;M.;Roussel;Benoît;0199004886;2025-07-20;2026-04-14;2026-04-14;3;547.3;0;recommandation;940;940;
+CLI00943;Mme;Lefebvre;Aurélie;+33 1 99 00 26 37;2023-09-13;2026-09-28;2026-09-28;1;23.92;1;site web;943;943;
+CLI00944;M.;François;Julien;+33 6 39 98 96 72;2018-07-18;2024-05-21;2024-05-21;5;894.03;0;magasin;944;944;Intéressé par la gamme premium.
+CLI00945;M.;Meunier;Benoît;+33 1 99 00 19 78;2022-08-12;2026-10-22;2026-10-22;8;1346.51;0;salon;945;945;
+CLI00948;M.;Mathieu;Nicolas;06.39.98.45.54;2026-06-03;2026-11-20;2026-11-20;8;1045.26;1;site web;948;948;
+CLI00949;Mme;Blanchard;Yasmine;06.39.98.87.21;2025-04-29;2026-02-05;2026-02-05;1;134.34;0;réseaux sociaux;949;949;
+CLI00950;M.;Rodriguez;Yanis;01.99.00.35.34;2019-05-24;2019-09-01;2026-09-14;2;174.42;0;magasin;950;950;
+CLI00953;Mme;Rivière;Emma;06 39 98 12 94;2025-08-02;2026-07-17;2026-07-17;6;640.16;1;réseaux sociaux;953;953;
+CLI00955;M.;Schmitt;Thomas;06 39 98 36 86;2021-04-11;2023-05-14;2025-11-11;4;363.85;0;magasin;955;955;Militant écologiste, sensible aux arguments environnementaux.
+CLI00957;Mme;Martin;Aurélie;01.99.00.07.99;2021-01-08;2021-03-03;2026-04-13;1;111.87;0;magasin;957;957;Suit une chimiothérapie, ne pas relancer pour le moment.
+CLI00959;M.;Legrand;Bruno;+33 1 99 00 41 41;2024-03-07;2026-03-23;2026-03-23;3;483.36;0;magasin;959;959;Adresse pro : [e-mail supprimé]
+CLI00961;Mme;Laurent;Manon;+33 1 99 00 84 56;2024-08-26;;2024-12-22;0;0.0;1;site web;961;961;Intéressé par la gamme premium.
+CLI00962;Mme;Marchand;Chloé;0639986456;2024-11-29;2026-11-11;2026-11-11;1;225.33;0;site web;962;962;
+CLI00963;M.;David;Gaëtan;+33 1 99 00 33 05;2023-07-05;2026-06-06;2026-06-06;1;180.71;1;réseaux sociaux;963;963;Nouveau numéro : [téléphone supprimé]
+CLI00964;M.;Carpentier;Lucas;0639986804;2019-03-08;2025-02-23;2025-02-23;3;392.12;0;magasin;964;964;Livraison en point relais de préférence.
+CLI00965;M.;Simon;Jérôme;01 99 00 98 05;2024-11-23;2025-03-12;2025-03-12;12;1403.84;1;magasin;965;965;
+CLI00967;Mme;Girard;Yasmine;01.99.00.75.48;2018-06-30;2020-09-26;2024-03-08;3;609.43;0;recommandation;967;967;
+CLI00969;Mme;Carpentier;Nathalie;01 99 00 85 51;2021-03-09;2025-06-07;2025-06-07;9;801.15;0;site web;969;969;
+CLI00972;M.;Meunier;Mathis;06 39 98 29 63;2018-11-04;2026-02-06;2026-02-06;3;458.22;0;salon;972;972;
+CLI00973;M.;Michel;François;0199001230;2024-09-02;2026-03-02;2026-03-02;8;1202.48;0;recommandation;973;973;
+CLI00974;M.;Joly;Lucas;+33 1 99 00 76 32;2020-03-15;2026-06-29;2026-06-29;1;74.5;0;téléphone;974;974;
+CLI00975;Mme;Blanchard;Julie;06.39.98.98.47;2019-02-03;2026-03-26;2026-03-26;16;2737.0;0;réseaux sociaux;975;975;Demande à ne plus recevoir de catalogue papier.
+CLI00978;Mme;Mercier;Hélène;0639987235;2021-07-22;2026-03-22;2026-03-22;18;2270.27;1;magasin;978;978;Adresse pro : [e-mail supprimé]
+CLI00979;Mme;Traoré;Agnès;+33 1 99 00 91 19;2021-10-28;2022-09-17;2024-12-24;2;329.68;1;recommandation;979;979;
+CLI00980;M.;Petitjean;François;06 39 98 96 69;2025-07-05;2026-01-30;2026-01-30;7;1068.13;0;réseaux sociaux;980;980;
+CLI00981;M.;Guillaume;Julien;06.39.98.04.15;2018-12-23;2024-03-24;2024-03-24;2;175.49;1;magasin;981;981;Souhaite recevoir les factures par courrier.
+CLI00982;M.;Lopez;Thomas;01 99 00 16 11;2019-07-07;2024-06-29;2024-06-29;3;361.5;0;site web;982;982;
+CLI00985;M.;Dumas;Jérôme;+33 6 39 98 20 04;2025-03-15;2025-04-08;2025-04-08;9;1295.64;0;téléphone;985;985;
+CLI00986;Mme;Guérin;Julie;0639989661;2026-01-19;2026-01-29;2026-01-29;2;410.89;0;salon;986;986;
+CLI00987;Mme;Rousseau;Agnès;01 99 00 41 37;2023-02-19;2025-02-25;2025-02-25;13;1802.47;0;salon;987;987;
+CLI00988;M.;Lefebvre;Kevin;01 99 00 02 34;2025-01-04;2025-05-07;2025-05-07;1;180.96;0;magasin;988;988;A demandé un devis en mars.
+CLI00990;Mme;Jean;Fatima;+33 6 39 98 96 50;2024-03-01;2026-06-14;2026-06-14;10;898.42;1;salon;990;990;
+CLI00991;Mme;Giraud;Sarah;06 39 98 70 38;2020-01-03;2022-03-03;2026-09-23;5;852.59;0;salon;991;991;Joignable aussi au [téléphone supprimé].
+CLI00992;M.;Morel;Rémi;+33 1 99 00 12 09;2026-06-21;2026-10-08;2026-10-08;1;69.36;1;site web;992;992;
+CLI00994;M.;Laurent;Théo;06 39 98 78 23;2025-07-24;2025-08-27;2025-08-27;1;180.36;0;recommandation;994;994;
+CLI00996;M.;Petitjean;Sébastien;+33 6 39 98 96 48;2024-05-17;2025-05-15;2025-05-15;1;145.78;1;téléphone;996;996;
+CLI00997;Mme;Mansouri;Sarah;01.99.00.51.03;2026-02-02;2026-05-14;2026-05-14;1;130.16;1;réseaux sociaux;997;997;
+CLI00998;M.;Da Silva;Éric;01.99.00.44.78;2024-11-13;2026-10-03;2026-10-03;7;994.64;1;réseaux sociaux;998;998;
+CLI01000;Mme;Aubert;Martine;+33 1 99 00 04 59;2018-08-14;2026-07-25;2026-07-25;3;345.55;1;recommandation;1000;1000;
+CLI01001;Mme;Colin;Aurélie;+33 1 99 00 06 12;2021-11-29;2024-09-07;2024-09-07;11;1790.3;1;magasin;1001;1001;
+CLI01003;Mme;Henry;Nathalie;06 39 98 80 44;2025-12-29;2026-03-21;2026-03-21;2;410.53;0;salon;1003;1003;Portable du conjoint : [téléphone supprimé]
+CLI01005;Mme;Mansouri;Nadia;01 99 00 83 30;2024-09-02;2025-09-09;2025-09-09;1;252.68;0;téléphone;1005;1005;Copie des devis à [e-mail supprimé]
+CLI01006;M.;Louis;François;0199003052;2023-03-23;2026-03-08;2026-03-08;1;47.45;0;recommandation;1006;1006;
+CLI01007;Mme;Cousin;Sylvie;0639989210;2026-06-11;2026-09-19;2026-09-19;3;675.39;0;réseaux sociaux;1007;1007;Pratiquant, ne pas appeler pendant le ramadan.
+CLI01009;Mme;Fontaine;Clara;06.39.98.39.51;2019-01-14;2020-12-21;2026-10-30;1;170.45;1;téléphone;1009;1009;
+CLI01010;M.;Giraud;Mathis;0639987481;2023-12-27;2026-05-16;2026-05-16;1;114.78;1;téléphone;1010;1010;Écrire plutôt à [e-mail supprimé]
+CLI01011;Mme;Muller;Julie;06.39.98.15.40;2023-05-27;2025-05-22;2025-05-22;1;69.52;1;salon;1011;1011;
+CLI01015;Mme;Adam;Laure;06 39 98 58 68;2025-06-17;2025-11-14;2025-11-14;15;1719.4;1;réseaux sociaux;1015;1015;
+CLI01017;M.;Colin;Samir;01 99 00 62 88;2022-12-09;2025-07-09;2025-07-09;5;288.0;1;magasin;1017;1017;Nouveau numéro : [téléphone supprimé]
+CLI01018;Mme;Carpentier;Léa;+33 6 39 98 61 33;2026-08-14;2026-11-23;2026-11-23;18;2689.2;0;réseaux sociaux;1018;1018;
+CLI01019;Mme;Dupont;Camille;+33 6 39 98 85 12;2020-03-07;2026-03-12;2026-03-12;3;385.33;1;magasin;1019;1019;Achète surtout en période de soldes.
+CLI01021;M.;Vasseur;Mathis;06 39 98 15 66;2026-08-21;2026-11-21;2026-11-21;3;375.76;0;téléphone;1021;1021;
+CLI01022;Mme;David;Emma;01.99.00.02.98;2022-05-26;2023-01-05;2025-03-22;1;89.35;1;salon;1022;1022;
+CLI01023;Mme;Dufour;Nathalie;01 99 00 66 28;2023-07-24;2024-01-31;2024-01-31;10;1406.27;1;téléphone;1023;1023;Radin, ne vaut pas la peine de le relancer.
+CLI01025;M.;Dumas;Kevin;06.39.98.78.19;2025-05-15;;2026-08-13;0;0.0;0;recommandation;1025;1025;
+CLI01026;Mme;Lambert;Françoise;0199003208;2023-07-11;2023-11-14;2025-12-20;3;242.06;0;salon;1026;1026;Livraison en point relais de préférence.
+CLI01027;Mme;Lambert;Léa;0639987927;2024-06-14;2025-03-03;2025-03-03;1;133.56;0;réseaux sociaux;1027;1027;Souhaite recevoir les factures par courrier.
+CLI01028;Mme;Guérin;Yasmine;01 99 00 82 64;2024-06-04;2025-09-02;2025-09-02;5;828.1;0;réseaux sociaux;1028;1028;Souhaite recevoir les factures par courrier.
+CLI01029;Mme;Vidal;Aurélie;+33 1 99 00 65 35;2018-04-02;2024-03-04;2024-03-04;8;1322.59;1;magasin;1029;1029;
+CLI01034;Mme;Rousseau;Aurélie;06 39 98 88 29;2026-02-03;2026-03-30;2026-03-30;28;3630.65;1;magasin;1034;1034;Adresse pro : [e-mail supprimé]
+CLI01035;M.;Masson;Maxime;+33 6 39 98 22 59;2020-05-19;2024-10-13;2024-10-13;1;140.93;1;site web;1035;1035;Suit une chimiothérapie, ne pas relancer pour le moment.
+CLI01036;Mme;Lambert;Sophie;01 99 00 70 01;2025-12-26;2026-05-23;2026-05-23;1;194.41;1;magasin;1036;1036;
+CLI01038;M.;Arnaud;Laurent;+33 6 39 98 56 58;2023-08-27;;2024-07-30;0;0.0;1;site web;1038;1038;Portable du conjoint : [téléphone supprimé]
+CLI01039;Mme;Haddad;Isabelle;0199006813;2021-11-08;2026-08-22;2026-08-22;1;184.59;1;recommandation;1039;1039;
+CLI01042;M.;Guérin;Gaëtan;06.39.98.35.91;2024-01-11;2026-05-17;2026-05-17;2;324.76;0;recommandation;1042;1042;
+CLI01043;Mme;Vincent;Agnès;01.99.00.78.25;2020-05-22;2026-07-18;2026-07-18;2;329.1;0;salon;1043;1043;
+CLI01045;Mme;Lemoine;Camille;06.39.98.29.97;2026-02-04;2026-11-25;2026-11-25;10;1356.9;1;salon;1045;1045;
+CLI01046;M.;Duval;Kevin;+33 1 99 00 76 85;2026-11-07;2026-11-26;2026-11-26;12;1774.5;1;téléphone;1046;1046;
+CLI01047;Mme;Benali;Léa;0639989657;2025-10-09;2025-11-04;2025-11-04;1;26.62;0;recommandation;1047;1047;
+CLI01049;Mme;Meunier;Pauline;06 39 98 79 64;2022-04-09;2025-03-30;2025-03-30;2;203.48;1;réseaux sociaux;1049;1049;Demande à ne plus recevoir de catalogue papier.
+CLI01050;Mme;Roy;Manon;+33 6 39 98 93 90;2026-10-06;2026-12-06;2026-12-06;34;4359.56;0;salon;1050;1050;Intéressé par la gamme premium.
+CLI01052;M.;Lacroix;Lucas;0199009040;2024-03-25;2026-08-26;2026-08-26;8;1111.28;0;réseaux sociaux;1052;1052;Client fidèle depuis l'ouverture du magasin.
+CLI01053;Mme;Gaillard;Martine;+33 1 99 00 51 11;2020-06-10;2024-05-15;2024-05-15;2;302.28;1;salon;1053;1053;
+CLI01054;M.;Faure;Kevin;0639989965;2023-07-28;2026-09-29;2026-09-29;6;1028.6;1;réseaux sociaux;1054;1054;Achète surtout en période de soldes.
+CLI01055;Mme;Vincent;Inès;+33 1 99 00 80 93;2025-07-28;2025-07-31;2025-07-31;25;3942.97;1;téléphone;1055;1055;Nouveau numéro : [téléphone supprimé]
+CLI01056;M.;Muller;Jérôme;0639980185;2024-06-27;;2025-05-08;0;0.0;0;site web;1056;1056;
+CLI01057;Mme;Jean;Hélène;01 99 00 70 27;2023-09-03;2025-01-23;2025-01-23;1;87.09;0;réseaux sociaux;1057;1057;Joignable aussi au [téléphone supprimé].
+CLI01058;M.;Hubert;Maxime;0199001392;2022-08-06;2026-06-17;2026-06-17;8;700.53;1;téléphone;1058;1058;
+CLI01059;M.;Sanchez;Thomas;+33 1 99 00 09 37;2025-07-04;2025-10-04;2025-10-04;1;138.9;0;magasin;1059;1059;
+CLI01060;Mme;Brun;Céline;+33 1 99 00 22 23;2025-08-29;2025-09-18;2025-09-18;2;210.47;1;magasin;1060;1060;Mauvais payeur, se méfier.
+CLI01061;Mme;Dufour;Inès;0199004381;2026-05-23;2026-05-23;2026-05-23;1;103.34;1;site web;1061;1061;
+CLI01063;M.;Arnaud;Loïc;01.99.00.15.86;2021-11-12;2024-09-08;2024-09-08;7;660.56;1;magasin;1063;1063;
+CLI01064;M.;Caron;Loïc;+33 6 39 98 39 78;2024-01-26;;2024-04-28;0;0.0;0;site web;1064;1064;
+CLI01065;Mme;Meyer;Emma;0639989218;2024-09-04;2025-04-09;2025-04-09;1;54.23;0;recommandation;1065;1065;Préfère être contacté en fin de journée.
+CLI01066;M.;Faure;Antoine;0199008152;2020-02-16;2024-03-12;2024-03-12;1;108.45;1;site web;1066;1066;
+CLI01067;Mme;Meyer;Océane;0639980498;2023-06-29;2024-06-03;2024-06-03;3;316.58;0;site web;1067;1067;
+CLI01068;M.;Dubois;Bruno;01 99 00 78 10;2026-06-30;2026-11-06;2026-11-06;2;328.71;0;magasin;1068;1068;
+CLI01070;M.;Da Silva;Rémi;01 99 00 94 60;2024-03-08;2026-04-04;2026-04-04;43;5790.53;1;magasin;1070;1070;
+CLI01071;Mme;Dubois;Océane;0639986041;2023-09-20;2024-01-29;2024-01-29;1;213.62;0;recommandation;1071;1071;Copie des devis à [e-mail supprimé]
+CLI01074;M.;Boyer;Pascal;01.99.00.42.45;2024-11-08;2026-06-05;2026-06-05;5;645.72;1;salon;1074;1074;Client fidèle depuis l'ouverture du magasin.
+CLI01075;M.;Durand;Julien;01 99 00 27 80;2022-12-04;2026-05-30;2026-05-30;1;207.22;1;salon;1075;1075;
+CLI01076;M.;Leroux;Éric;06.39.98.51.40;2023-07-01;2025-12-06;2025-12-06;2;293.54;1;salon;1076;1076;Adresse pro : [e-mail supprimé]
+CLI01077;Mme;Joly;Julie;06 39 98 92 51;2019-03-13;2019-10-30;2026-01-22;1;169.39;1;recommandation;1077;1077;
+CLI01078;M.;Rivière;Bruno;+33 1 99 00 66 75;2024-01-26;2025-07-10;2025-07-10;5;629.58;0;site web;1078;1078;
+CLI01079;Mme;Fabre;Élodie;06.39.98.04.79;2026-09-27;2026-11-14;2026-11-14;18;2352.31;1;réseaux sociaux;1079;1079;
+CLI01081;Mme;Renard;Fatima;01 99 00 22 43;2023-05-28;;2024-03-22;0;0.0;0;salon;1081;1081;Préfère être contacté en fin de journée.
+CLI01082;Mme;Meyer;Hélène;01.99.00.03.64;2024-11-26;;2025-05-05;0;0.0;1;salon;1082;1082;Livraison en point relais de préférence.
+CLI01083;M.;Dupont;Philippe;0199005932;2022-09-07;2025-01-16;2025-01-16;1;231.41;1;téléphone;1083;1083;
+CLI01084;M.;Noël;Théo;+33 1 99 00 47 63;2025-11-28;;2026-05-03;0;0.0;0;téléphone;1084;1084;Rappeler après le 15 du mois.
+CLI01085;Mme;Leclercq;Emma;0639985024;2023-02-13;;2024-06-01;0;0.0;0;recommandation;1085;1085;Rappeler après le 15 du mois.
+CLI01086;M.;Charles;Romain;+33 1 99 00 35 84;2025-09-08;2026-01-16;2026-01-16;5;764.14;0;salon;1086;1086;
+CLI01087;M.;Leclerc;Kevin;06 39 98 48 45;2019-07-01;2025-10-03;2025-10-03;3;426.0;0;réseaux sociaux;1087;1087;
+CLI01088;M.;Henry;Gaëtan;06.39.98.28.57;2023-08-20;2026-01-08;2026-01-08;1;243.96;0;site web;1088;1088;
+CLI01089;M.;Denis;Julien;06.39.98.99.18;2024-07-02;2024-07-08;2024-07-08;1;101.32;1;magasin;1089;1089;Écrire plutôt à [e-mail supprimé]
+CLI01090;Mme;Noël;Lucie;06.39.98.65.65;2022-06-18;2026-12-10;2026-12-10;5;458.79;0;magasin;1090;1090;Copie des devis à [e-mail supprimé]
+CLI01093;M.;Hamon;Yanis;0639988136;2025-06-11;2026-08-20;2026-08-20;1;28.99;0;salon;1093;1093;Adresse pro : [e-mail supprimé]
+CLI01094;Mme;Lemaire;Julie;06 39 98 56 04;2022-01-03;2026-09-08;2026-09-08;3;344.72;0;téléphone;1094;1094;
+CLI01096;M.;Moreau;Maxime;01 99 00 46 14;2025-01-15;2025-09-08;2025-09-08;16;1995.97;1;salon;1096;1096;Écrire plutôt à [e-mail supprimé]
+CLI01099;Mme;Guillaume;Pauline;06.39.98.46.24;2023-02-05;2026-08-24;2026-08-24;4;820.76;0;magasin;1099;1099;Copie des devis à [e-mail supprimé]
+CLI01100;M.;Duval;Loïc;0199008903;2023-07-17;2024-09-28;2024-09-28;1;64.41;1;réseaux sociaux;1100;1100;
+CLI01102;M.;Lefèvre;Rémi;0199009116;2022-07-04;2026-08-15;2026-08-15;10;1630.46;0;salon;1102;1102;
+CLI01103;Mme;Louis;Julie;01 99 00 93 85;2021-04-09;2026-01-12;2026-01-12;1;187.29;0;recommandation;1103;1103;A signalé un retard de livraison, geste commercial accordé.
+CLI01104;M.;Joly;Rémi;06.39.98.83.59;2018-04-25;2021-11-06;2025-09-20;8;1131.64;0;magasin;1104;1104;Militant écologiste, sensible aux arguments environnementaux.
+CLI01105;Mme;Olivier;Nadia;01 99 00 92 41;2023-10-05;2024-11-05;2024-11-05;1;242.05;0;magasin;1105;1105;
+CLI01106;M.;Lefèvre;Hugo;01 99 00 20 41;2023-02-14;2025-08-14;2025-08-14;5;635.28;0;salon;1106;1106;Demande à ne plus recevoir de catalogue papier.
+CLI01108;M.;Charles;Jérôme;+33 1 99 00 20 35;2024-02-11;;2024-06-06;0;0.0;0;réseaux sociaux;1108;1108;
+CLI01109;Mme;Jean;Chloé;06 39 98 40 16;2019-08-30;2025-11-21;2025-11-21;5;925.53;1;réseaux sociaux;1109;1109;Préfère être contacté en fin de journée.
+CLI01110;Mme;Guérin;Nathalie;06.39.98.26.53;2026-02-08;2026-10-26;2026-10-26;4;489.64;0;réseaux sociaux;1110;1110;
+CLI01111;M.;Denis;Mehdi;0199002820;2025-06-20;2025-07-19;2025-07-19;3;372.99;1;salon;1111;1111;
+CLI01112;M.;Lacroix;François;06 39 98 08 90;2026-10-23;2026-11-30;2026-11-30;10;1117.34;1;réseaux sociaux;1112;1112;
+CLI01113;M.;Carpentier;Damien;06 39 98 11 34;2024-10-20;;2025-05-06;0;0.0;1;site web;1113;1113;Client diabétique, éviter les offres sur les produits sucrés.
+CLI01114;M.;Mathieu;Jérôme;0199009107;2026-10-24;2026-10-30;2026-10-30;4;536.9;1;recommandation;1114;1114;Rappeler après le 15 du mois.
+CLI01116;M.;Renaud;Cédric;0199000517;2018-08-11;2024-06-24;2024-06-24;1;107.94;0;recommandation;1116;1116;
+CLI01117;M.;Vasseur;François;0199001565;2020-12-28;2024-08-11;2024-08-11;2;266.77;1;magasin;1117;1117;Demande à ne plus recevoir de catalogue papier.
+CLI01118;M.;Lecomte;Lucas;01 99 00 77 73;2022-01-17;2025-02-24;2025-02-24;1;61.69;0;réseaux sociaux;1118;1118;
+CLI01121;Mme;Robin;Margaux;0199002705;2026-08-05;2026-11-12;2026-11-12;1;96.52;1;recommandation;1121;1121;
+CLI01123;Mme;Vincent;Aurélie;0199001086;2022-09-14;2024-03-24;2024-03-24;9;1171.98;0;magasin;1123;1123;Malvoyante, envoyer les documents en gros caractères.
+CLI01124;M.;Dumas;Nicolas;01.99.00.34.08;2019-02-10;2020-11-28;2024-05-20;13;2160.53;0;recommandation;1124;1124;
+CLI01125;Mme;Roger;Manon;06 39 98 85 84;2026-08-23;2026-08-29;2026-08-29;5;521.74;1;site web;1125;1125;
+CLI01126;M.;Pierre;Olivier;0199009655;2023-12-21;2026-10-28;2026-10-28;2;295.12;0;recommandation;1126;1126;
+CLI01127;M.;Fournier;Maxime;+33 1 99 00 46 67;2020-05-13;2024-12-17;2024-12-17;1;167.35;0;salon;1127;1127;A demandé un devis en mars.
+CLI01128;M.;Rivière;Samir;+33 1 99 00 84 37;2023-11-15;;2024-12-21;0;0.0;1;site web;1128;1128;Client fidèle depuis l'ouverture du magasin.
+CLI01129;M.;Nguyen;Théo;+33 6 39 98 08 51;2019-08-14;2025-02-06;2025-02-06;1;219.14;1;recommandation;1129;1129;
+CLI01130;M.;Fernandez;Benoît;01.99.00.02.36;2018-09-16;2024-07-15;2024-07-15;6;444.53;0;salon;1130;1130;
+CLI01131;M.;Moreau;Jérôme;06 39 98 78 99;2020-01-20;2025-05-31;2025-05-31;6;1096.64;0;recommandation;1131;1131;
+CLI01133;Mme;André;Sylvie;01.99.00.26.44;2023-08-12;2025-11-24;2025-11-24;12;1569.15;1;recommandation;1133;1133;Radin, ne vaut pas la peine de le relancer.
+CLI01134;M.;Meunier;Cédric;0199008860;2023-07-31;2025-04-20;2025-04-20;1;125.04;0;salon;1134;1134;
+CLI01135;M.;Sanchez;Loïc;06.39.98.67.32;2026-02-18;2026-04-09;2026-04-09;8;1448.86;0;réseaux sociaux;1135;1135;Mauvais payeur, se méfier.
+CLI01136;M.;Leroux;Maxime;01.99.00.32.26;2026-09-29;2026-11-14;2026-11-14;9;1281.06;1;téléphone;1136;1136;
+CLI01137;M.;Roche;Kevin;06 39 98 86 80;2024-12-27;2025-01-18;2025-01-18;4;444.6;1;recommandation;1137;1137;Écrire plutôt à [e-mail supprimé]
+CLI01138;Mme;Arnaud;Martine;06 39 98 39 81;2023-11-07;2026-03-16;2026-03-16;6;928.19;0;site web;1138;1138;Achète surtout en période de soldes.
+CLI01139;M.;Chevalier;Olivier;+33 1 99 00 01 31;2021-12-11;2024-06-06;2024-06-06;1;57.12;1;recommandation;1139;1139;
+CLI01141;Mme;Aubert;Clara;0199006679;2023-09-25;2026-04-29;2026-04-29;13;1500.53;1;magasin;1141;1141;
+CLI01142;M.;Boyer;Kevin;+33 1 99 00 45 68;2018-08-22;2025-12-01;2025-12-01;6;748.21;0;téléphone;1142;1142;
+CLI01144;Mme;Roche;Laure;0639985013;2024-08-08;2024-08-22;2024-08-22;3;492.18;0;recommandation;1144;1144;
+CLI01146;Mme;Marchand;Noémie;01 99 00 09 80;2023-10-16;2026-04-11;2026-04-11;3;270.19;0;téléphone;1146;1146;Intéressé par la gamme premium.
+CLI01149;M.;Clément;Antoine;01.99.00.34.54;2019-05-16;2025-09-27;2025-09-27;1;61.06;1;téléphone;1149;1149;
+CLI01154;Mme;Barbier;Sophie;06.39.98.49.52;2023-11-09;2024-07-12;2024-07-12;8;1166.15;1;salon;1154;1154;
+CLI01155;Mme;Olivier;Lucie;06 39 98 02 90;2018-02-12;2026-12-05;2026-12-05;6;483.91;0;téléphone;1155;1155;
+CLI01156;Mme;Faure;Sarah;+33 1 99 00 70 72;2022-12-02;2024-04-29;2024-04-29;8;1314.05;1;salon;1156;1156;
+CLI01157;Mme;Brun;Isabelle;0199007584;2020-10-04;2025-03-19;2025-03-19;1;150.32;1;recommandation;1157;1157;
+CLI01159;Mme;Aubert;Clara;06.39.98.03.79;2018-09-23;2026-07-25;2026-07-25;3;493.62;0;magasin;1159;1159;A demandé un devis en mars.
+CLI01162;M.;Roussel;Pascal;+33 1 99 00 85 57;2024-08-05;2024-09-12;2024-09-12;14;1851.74;0;réseaux sociaux;1162;1162;
+CLI01166;M.;Traoré;Samir;0639986527;2020-10-12;2026-03-16;2026-03-16;1;32.13;1;réseaux sociaux;1166;1166;
+CLI01168;Mme;Rodriguez;Sylvie;06.39.98.24.13;2023-09-08;;2024-03-10;0;0.0;0;magasin;1168;1168;Préfère être contacté en fin de journée.
+CLI01169;M.;Bourgeois;Romain;+33 1 99 00 55 97;2020-07-26;2025-06-27;2025-06-27;1;93.54;1;recommandation;1169;1169;Souhaite recevoir les factures par courrier.
+CLI01170;M.;Henry;Benoît;06 39 98 49 38;2026-02-15;2026-04-09;2026-04-09;1;40.18;1;site web;1170;1170;
+CLI01173;M.;Henry;Gaëtan;06.39.98.81.58;2019-09-12;2025-11-26;2025-11-26;8;1069.98;0;recommandation;1173;1173;
+CLI01175;Mme;Mercier;Camille;+33 6 39 98 12 87;2023-07-22;2026-06-05;2026-06-05;17;2126.27;0;téléphone;1175;1175;
+CLI01177;Mme;Morel;Hélène;01 99 00 63 48;2023-11-01;2025-02-13;2025-02-13;8;893.47;0;salon;1177;1177;
+CLI01178;Mme;Bourgeois;Léa;+33 1 99 00 55 45;2024-10-06;2026-06-22;2026-06-22;6;1167.63;1;salon;1178;1178;
+CLI01180;Mme;Henry;Hélène;+33 6 39 98 29 80;2025-08-12;2026-10-20;2026-10-20;1;162.9;1;salon;1180;1180;
+CLI01181;M.;Lemaire;Loïc;+33 1 99 00 18 69;2025-06-21;2026-06-24;2026-06-24;2;248.39;1;réseaux sociaux;1181;1181;
+CLI01182;M.;Colin;Benoît;06 39 98 06 12;2022-01-25;2022-06-18;2025-10-06;1;193.27;1;réseaux sociaux;1182;1182;
+CLI01183;M.;Marie;Yanis;06.39.98.10.29;2024-03-04;2024-06-22;2024-06-22;8;1235.3;1;salon;1183;1183;
+CLI01188;M.;Dupont;Pascal;01.99.00.01.68;2026-07-28;2026-09-26;2026-09-26;1;214.45;1;salon;1188;1188;Achète surtout en période de soldes.
+CLI01189;Mme;Lopez;Inès;01 99 00 24 96;2021-11-21;2024-05-13;2024-05-13;4;498.0;0;réseaux sociaux;1189;1189;
+CLI01190;Mme;Sanchez;Pauline;+33 1 99 00 88 45;2019-11-23;2024-09-18;2024-09-18;2;264.11;0;recommandation;1190;1190;
+CLI01193;Mme;Hamon;Emma;01.99.00.62.24;2026-03-17;;2026-10-17;0;0.0;0;magasin;1193;1193;Livraison en point relais de préférence.
+CLI01194;Mme;Benoît;Lucie;0639987489;2022-09-19;2026-07-29;2026-07-29;2;412.35;0;recommandation;1194;1194;
+CLI01198;M.;Dupont;Mathis;0639983878;2024-07-23;2025-04-09;2025-04-09;3;544.09;0;site web;1198;1198;Écrire plutôt à [e-mail supprimé]
+CLI01199;M.;Mercier;Romain;06 39 98 03 69;2023-07-11;2024-01-04;2024-01-04;1;227.2;0;site web;1199;1199;Rappeler après le 15 du mois.
+CLI01200;M.;Adam;Karim;01 99 00 19 44;2025-12-23;2026-04-14;2026-04-14;19;2840.45;1;téléphone;1200;1200;
+CLI01202;M.;Mansouri;Pascal;+33 1 99 00 15 79;2026-04-01;2026-07-13;2026-07-13;2;281.86;1;site web;1202;1202;Nouveau numéro : [téléphone supprimé]
+CLI01203;Mme;Denis;Nadia;01.99.00.72.70;2021-07-12;2026-02-08;2026-02-08;1;52.32;0;recommandation;1203;1203;
+CLI01205;M.;Lemaire;Mehdi;+33 1 99 00 57 39;2026-10-30;2026-11-23;2026-11-23;10;1422.32;1;téléphone;1205;1205;Portable du conjoint : [téléphone supprimé]
+CLI01206;M.;Pérez;Damien;0199009146;2023-07-04;2024-02-02;2024-02-02;2;380.7;0;magasin;1206;1206;
+CLI01207;Mme;Legrand;Françoise;+33 6 39 98 68 83;2023-12-09;2024-08-05;2024-08-05;2;385.45;0;magasin;1207;1207;
+CLI01209;Mme;Roche;Élodie;06.39.98.05.50;2023-01-14;2026-12-01;2026-12-01;5;851.8;0;réseaux sociaux;1209;1209;Joignable aussi au [téléphone supprimé].
+CLI01212;Mme;Benali;Inès;01 99 00 40 55;2021-10-06;2025-10-31;2025-10-31;5;576.07;1;magasin;1212;1212;Mauvais payeur, se méfier.
+CLI01214;Mme;Roux;Inès;06.39.98.01.57;2026-11-27;2026-12-01;2026-12-01;10;1332.78;1;salon;1214;1214;Joignable aussi au [téléphone supprimé].
+CLI01215;M.;Roche;Loïc;+33 6 39 98 68 00;2024-03-19;2025-08-02;2025-08-02;1;251.38;0;téléphone;1215;1215;Joignable aussi au [téléphone supprimé].
+CLI01216;M.;Caron;Olivier;0199001618;2025-10-28;2026-12-03;2026-12-03;3;585.31;1;salon;1216;1216;Intéressé par la gamme premium.
+CLI01217;Mme;Nicolas;Manon;0639983156;2023-05-18;;2024-04-16;0;0.0;0;recommandation;1217;1217;
+CLI01218;Mme;Legrand;Océane;0199000759;2026-08-17;;2026-11-16;0;0.0;0;téléphone;1218;1218;Joignable aussi au [téléphone supprimé].
+CLI01219;M.;Lopez;Lucas;06.39.98.04.15;2024-05-22;2026-05-11;2026-05-11;4;451.45;1;réseaux sociaux;1219;1219;
+CLI01221;M.;Martin;Romain;0199007378;2026-03-19;;2026-05-31;0;0.0;0;salon;1221;1221;
+CLI01223;Mme;Rousseau;Manon;01.99.00.78.85;2026-03-23;2026-05-26;2026-05-26;6;1098.15;1;magasin;1223;1223;Souhaite recevoir les factures par courrier.
+CLI01224;Mme;Garnier;Sarah;+33 1 99 00 03 56;2019-08-05;2026-02-25;2026-02-25;1;223.75;0;magasin;1224;1224;
+CLI01225;Mme;Lemaire;Emma;01 99 00 75 27;2026-05-07;2026-07-04;2026-07-04;28;3721.3;0;réseaux sociaux;1225;1225;
+CLI01226;M.;Vidal;Antoine;06.39.98.03.78;2023-04-28;;2024-04-04;0;0.0;1;téléphone;1226;1226;Joignable aussi au [téléphone supprimé].
+CLI01227;M.;Leroy;Sébastien;0639987927;2019-11-01;2025-09-17;2025-09-17;7;837.7;0;réseaux sociaux;1227;1227;
+CLI01231;Mme;Bertrand;Martine;0199003966;2024-09-30;2026-05-27;2026-05-27;1;168.14;0;téléphone;1231;1231;
+CLI01234;M.;Delattre;Mehdi;06.39.98.20.98;2021-08-26;2023-11-05;2026-02-18;4;536.22;0;magasin;1234;1234;Nouveau numéro : [téléphone supprimé]
+CLI01235;M.;Benali;Sébastien;0199001769;2022-11-30;2024-05-31;2024-05-31;7;800.34;0;site web;1235;1235;
+CLI01237;Mme;Blanchard;Françoise;0199005430;2023-08-16;2024-04-02;2024-04-02;1;29.6;0;téléphone;1237;1237;Écrire plutôt à [e-mail supprimé]
+CLI01240;Mme;Morel;Isabelle;01 99 00 54 11;2025-08-01;2025-11-18;2025-11-18;6;884.59;0;réseaux sociaux;1240;1240;Rappeler après le 15 du mois.
+CLI01241;M.;Louis;Olivier;+33 1 99 00 00 51;2023-11-05;2026-03-15;2026-03-15;8;705.22;0;salon;1241;1241;
+CLI01242;Mme;Hubert;Océane;06 39 98 01 72;2018-07-20;2026-08-22;2026-08-22;21;2616.14;0;réseaux sociaux;1242;1242;Demande à ne plus recevoir de catalogue papier.
+CLI01243;Mme;David;Sarah;06 39 98 23 32;2020-06-19;2025-04-12;2025-04-12;4;657.8;1;salon;1243;1243;Achète surtout en période de soldes.
+CLI01244;Mme;Lecomte;Céline;01.99.00.79.95;2023-05-20;;2024-01-18;0;0.0;1;réseaux sociaux;1244;1244;

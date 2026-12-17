@@ -1,0 +1,39 @@
+id_statistique;periode;tranche_age;canal_acquisition;nb_clients;nb_achats;montant_total_eur
+1;avant-2023-12-14;0-14;site web;2;9;1261.59
+2;avant-2023-12-14;0-14;téléphone;1;7;537.5
+3;avant-2023-12-14;15-24;magasin;5;26;3604.48
+4;avant-2023-12-14;15-24;recommandation;2;2;437.45
+5;avant-2023-12-14;15-24;réseaux sociaux;4;30;3999.28
+6;avant-2023-12-14;15-24;salon;6;27;3298.14
+7;avant-2023-12-14;15-24;site web;6;16;2118.58
+8;avant-2023-12-14;15-24;téléphone;6;50;6365.33
+9;avant-2023-12-14;25-34;magasin;8;26;3963.04
+10;avant-2023-12-14;25-34;recommandation;14;48;6674.28
+11;avant-2023-12-14;25-34;réseaux sociaux;9;45;6259.31
+12;avant-2023-12-14;25-34;salon;15;57;7433.73
+13;avant-2023-12-14;25-34;site web;9;25;3739.45
+14;avant-2023-12-14;25-34;téléphone;11;36;4896.12
+15;avant-2023-12-14;35-44;magasin;10;24;3493.5
+16;avant-2023-12-14;35-44;recommandation;11;34;4103.18
+17;avant-2023-12-14;35-44;réseaux sociaux;9;44;6248.2
+18;avant-2023-12-14;35-44;salon;6;23;2904.9
+19;avant-2023-12-14;35-44;site web;5;12;1343.93
+20;avant-2023-12-14;35-44;téléphone;9;28;4340.31
+21;avant-2023-12-14;45-54;magasin;10;9;985.06
+22;avant-2023-12-14;45-54;recommandation;10;48;6644.54
+23;avant-2023-12-14;45-54;réseaux sociaux;13;51;7079.62
+24;avant-2023-12-14;45-54;salon;10;43;5743.19
+25;avant-2023-12-14;45-54;site web;7;16;2211.79
+26;avant-2023-12-14;45-54;téléphone;6;24;3096.79
+27;avant-2023-12-14;55-64;magasin;11;27;3154.55
+28;avant-2023-12-14;55-64;recommandation;9;34;4230.35
+29;avant-2023-12-14;55-64;réseaux sociaux;9;58;6787.31
+30;avant-2023-12-14;55-64;salon;10;38;5163.38
+31;avant-2023-12-14;55-64;site web;8;17;2427.62
+32;avant-2023-12-14;55-64;téléphone;12;33;4207.82
+33;avant-2023-12-14;65+;magasin;13;27;4678.44
+34;avant-2023-12-14;65+;recommandation;15;57;6847.43
+35;avant-2023-12-14;65+;réseaux sociaux;13;51;6995.11
+36;avant-2023-12-14;65+;salon;14;51;6441.76
+37;avant-2023-12-14;65+;site web;15;42;6610.77
+38;avant-2023-12-14;65+;téléphone;24;89;12073.51

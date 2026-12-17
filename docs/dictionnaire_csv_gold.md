@@ -134,4 +134,18 @@ La clé primaire composite déclarée est `(id_grand_prix, id_pilote, id_lap)`. 
 
 ## Tables applicatives (sans CSV Gold)
 
-Il n'existe pas de `users.csv` ni de `login_logs.csv` dans Gold. Les tables `DTOS.GOLD.USERS` et `DTOS.GOLD.LOGIN_LOGS` sont créées par `sql/snowflake_init.sql`. Le script définit un compte initial ; les autres comptes sont gérés séparément dans Snowflake. `MDP_USER` contient un hash bcrypt vérifié par l'application, jamais un mot de passe en clair. Les tentatives de connexion sont enregistrées par l'application dans `LOGIN_LOGS`.
+Il n'existe pas de `login_logs.csv` dans Gold. `LOGIN_LOGS` est créée par `sql/snowflake_init.sql` et alimentée par l'application. `USERS` existe aussi dans Snowflake ; `scripts/tri_rgpd.py` peut produire `utilisateurs.csv` pour conserver la relation locale CRM/utilisateur. Ce fichier ne contient pas de mot de passe utilisable : il ne doit pas écraser les comptes applicatifs de Snowflake sans génération des hashes bcrypt.
+
+## Exports CRM/RGPD locaux
+
+`scripts/tri_rgpd.py` peut produire les exports suivants dans `data/03_gold/` :
+
+| Fichier | Contenu |
+| :--- | :--- |
+| `crm_clients_nettoye.csv` | Fiches CRM après P1 à P4 |
+| `utilisateurs.csv` | Comptes locaux dérivés des e-mails CRM |
+| `journal_connexions_nettoye.csv` | Journal après P5 |
+| `clients_analyse.csv` | Table pseudonymisée P6 |
+| `statistiques_anonymes.csv` | Agrégats anonymes P4 |
+
+Ces exports ne remplacent pas les fichiers Gold F1. Ils doivent être chargés dans des tables distinctes ou transférés au groupe selon le schéma Snowflake retenu.

@@ -57,7 +57,8 @@ Ce document décrit les notebooks et le chargeur présents dans `scripts/`, en f
 ### `load_snowflake.py`
 
 - Lit les accès à Snowflake depuis `.streamlit/secrets.toml`. Si ce fichier est absent, tente de lire les variables `SNOWFLAKE_*` dans `.streamlit/.env` et génère le fichier secrets.
-- Charge les neuf CSV Gold dans les tables correspondantes : `PAYS`, `REGLEMENTATIONS`, `STATUS`, `CIRCUITS`, `PILOTES`, `ECURIES`, `SAISONS`, `GRAND_PRIX` et `RESULTATS_LAPS`.
+- Charge les neuf CSV Gold F1 dans les tables correspondantes : `PAYS`, `REGLEMENTATIONS`, `STATUS`, `CIRCUITS`, `PILOTES`, `ECURIES`, `SAISONS`, `GRAND_PRIX` et `RESULTATS_LAPS`.
+- Charge aussi `CLIENTS_ANALYSE` et `STATISTIQUES_ANONYMES` si leurs CSV RGPD sont présents dans `data/03_gold`.
 - Remplace les données déjà présentes dans chaque table cible lors du chargement. Ne charge ni `USERS`, ni `LOGIN_LOGS`, ni les tables CRM/RGPD : elles sont créées ou alimentées séparément par les procédures RGPD.
 - Convertit les valeurs vides en valeurs nulles et ajoute le préfixe horaire requis aux temps au tour avant leur écriture dans Snowflake.
 

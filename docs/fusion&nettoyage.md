@@ -55,6 +55,8 @@ Les fichiers actuels comptent respectivement 640 262 lignes et 589 Grands Prix. 
 
 `scripts/load_snowflake.py` charge neuf exports Gold dans Snowflake. Il remplace les données déjà présentes dans les tables correspondantes, convertit les champs vides en valeurs nulles et adapte `lap_time` au type Snowflake `TIME`. Il ne charge ni `USERS` ni `LOGIN_LOGS`. Ces deux tables sont créées par `sql/snowflake_init.sql` ; le script contient un compte initial pour `USERS`, tandis que les tentatives de connexion sont ajoutées à `LOGIN_LOGS` par l'application. Les mots de passe sont stockés sous forme de hash bcrypt.
 
+Les sorties CRM/RGPD sont produites localement par `scripts/tri_rgpd.py` dans `data/03_gold/`. Elles comprennent les clients nettoyés, les utilisateurs, le journal nettoyé, `clients_analyse` pseudonymisée et les statistiques anonymes P4.
+
 ## 4. Utilisation dans Streamlit
 
 `app.py` lit six tables via la connexion Snowflake `DTOS.GOLD` : `CIRCUITS`, `GRAND_PRIX`, `STATUS`, `RESULTATS_LAPS`, `ECURIES` et `PILOTES`. L'authentification et l'onglet Admin lisent `USERS` ; l'authentification écrit chaque tentative dans `LOGIN_LOGS`, que l'onglet Admin consulte et filtre par statut. Ces tables applicatives ne font pas partie des neuf CSV Gold. La fonction de chargement CSV historique reste dans `app.py`, mais n'est pas utilisée. `onglets/ecuries.py` peut lire `data/03_gold/pilotes.csv` localement si le DataFrame des pilotes reçu par l'onglet est vide.

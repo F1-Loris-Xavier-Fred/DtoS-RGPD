@@ -24,11 +24,19 @@ fichiers_tables = [
     ("RESULTATS_LAPS", "data/03_gold/resultats_laps.csv"),
 ]
 
+fichiers_tables += [
+    ("CLIENTS_ANALYSE", "data/03_gold/clients_analyse.csv"),
+    ("STATISTIQUES_ANONYMES", "data/03_gold/statistiques_anonymes.csv"),
+]
+
 # Les tables CRM/RGPD ne sont pas chargées depuis les exports Gold F1.
 # Elles sont créées par sql/snowflake_init.sql et alimentées par les procédures P2-P6.
 
 try:
     for nom_table, chemin_csv in fichiers_tables:
+        if not Path(chemin_csv).exists():
+            print(f"Fichier {chemin_csv} absent : table {nom_table} ignorée.")
+            continue
         df = pd.read_csv(chemin_csv, keep_default_na=False)
         df = df.replace("", None)
         df.columns = [c.upper() for c in df.columns]

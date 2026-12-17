@@ -185,7 +185,23 @@ Après création des tables et configuration des accès :
 python scripts/load_snowflake.py
 ```
 
-Le chargeur remplace le contenu des tables correspondant aux CSV Gold. Il ne charge ni `USERS`, ni `LOGIN_LOGS`, ni les tables CRM/RGPD : ces tables sont créées ou alimentées séparément.
+Le chargeur remplace le contenu des tables F1 correspondant aux CSV Gold. Il charge aussi `CLIENTS_ANALYSE` et `STATISTIQUES_ANONYMES` si leurs exports locaux sont présents. `USERS`, `LOGIN_LOGS` et les autres tables CRM sont créés ou alimentés séparément.
+
+### 3bis. Exécuter les procédures RGPD localement
+
+```powershell
+$env:SEL_PSEUDO="secret-local-ne-pas-versionner"
+python scripts/tri_rgpd.py --base donnees/projet.db --date 2026-12-14
+```
+
+Le script crée la base locale si nécessaire, applique P1 à P6 et produit dans `data/03_gold/` :
+
+- `crm_clients_nettoye.csv`
+- `journal_connexions_nettoye.csv`
+- `clients_analyse.csv`
+- `statistiques_anonymes.csv`
+
+Ces CSV sont les exports à transférer vers Snowflake ou GitHub, selon la destination prévue.
 
 ### 4. Créer les comptes applicatifs et lancer Streamlit
 

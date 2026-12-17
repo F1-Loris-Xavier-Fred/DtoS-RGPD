@@ -169,3 +169,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 /onglets/graph copy.py
+
+# Bases locales RGPD
+data/*.db
+data/*.sqlite
+data/*.sqlite3

@@ -47,43 +47,48 @@ Objectif : intégrer les exigences et le dossier RGPD directement dans notre str
 
 ### Procédures P1 à P6
 
-- [ ] P1 — `p1_doublons` : identifier les doublons sans utiliser seulement le nom.
-- [ ] P2 — `p2_minimisation` : calculer les tranches d'âge et remplacer les consentements invalides.
-- [ ] P2 — supprimer `date_naissance` après transformation.
-- [ ] P3 — `p3_commentaires` : construire les motifs e-mail, téléphone et IBAN.
-- [ ] P3 — construire une liste de mots sensibles et excessifs à partir des commentaires lus.
-- [ ] P3 — tester les masquages et suppressions sur des échantillons.
-- [ ] P4 — utiliser `date_dernier_contact`, pas `date_dernier_achat`.
-- [ ] P4 — supprimer les fiches inactives depuis plus de trois ans.
-- [ ] P4 — vérifier que `statistiques_anonymes` ne contient aucun identifiant individuel.
-- [ ] P5 — supprimer les événements de plus d'un an.
-- [ ] P5 — masquer les données identifiantes saisies dans le journal.
-- [ ] P6 — générer un HMAC-SHA256 avec `SEL_PSEUDO`.
-- [ ] P6 — conserver uniquement les colonnes de `clients_analyse`.
-- [ ] P6 — vérifier qu'il n'y a aucune FK vers `clients`.
-- [ ] Tester chaque procédure sur une base neuve.
-- [ ] Relancer le script une deuxième fois : P1 à P5 doivent modifier 0 ligne.
+- [x] P1 — programmer `p1_doublons` : identifier les doublons par e-mail puis nom/prénom/date de naissance.
+- [x] P2 — programmer `p2_minimisation` : calculer les tranches d'âge et remplacer les consentements invalides.
+- [x] P2 — supprimer `date_naissance` après transformation.
+- [x] P3 — programmer `p3_commentaires` : motifs e-mail, téléphone et IBAN.
+- [ ] P3 — construire une liste validée de mots sensibles et excessifs.
+- [ ] P3 — valider les masquages et suppressions sur des échantillons réels.
+- [x] P4 — programmer `date_dernier_contact`, pas `date_dernier_achat`.
+- [x] P4 — supprimer les fiches inactives depuis plus de trois ans.
+- [x] P4 — produire `statistiques_anonymes` sans identifiant individuel.
+- [x] P5 — supprimer les événements de plus d'un an.
+- [x] P5 — masquer les e-mails et téléphones saisis dans le journal.
+- [x] P6 — générer un HMAC-SHA256 avec `SEL_PSEUDO`.
+- [x] P6 — conserver uniquement les colonnes de `clients_analyse`.
+- [x] P6 — aucune FK vers `clients`.
+- [x] Tester chaque procédure sur une base locale neuve.
+- [x] Relancer le script une deuxième fois : P1 à P5 ont modifié 0 ligne.
+- [ ] Valider les résultats sur une base fournie à l'équipe.
+- [ ] Mesurer les faux positifs et les faux négatifs P1-P5 sur des échantillons.
+- [ ] Finaliser la liste des mots P3 après lecture manuelle d'au moins 50 commentaires.
 
 ### Registre des traitements
 
-- [ ] Terminer l'inventaire colonne par colonne dans `modeles_rendu/02_registre_traitements.md`.
-- [ ] Renseigner les traitements T1 à T4 avec leurs finalités.
-- [ ] Rédiger une fiche complète par traitement : base légale, données, destinataires, hébergement, durée, sécurité.
+- [x] Terminer l'inventaire des colonnes principales dans `modeles_rendu/02_registre_traitements.md`.
+- [x] Renseigner les traitements T1 à T4 avec leurs finalités.
+- [x] Préparer les quatre fiches du registre avec données, durée, sécurité et hébergement à confirmer.
 - [ ] Faire rédiger au moins une fiche par membre.
 - [ ] Faire relire les fiches par un membre qui ne les a pas écrites.
-- [ ] Signaler que `clients_analyse` reste pseudonymisée, pas anonymisée.
+- [x] Signaler que `clients_analyse` reste pseudonymisée, pas anonymisée.
 
 ### Preuves et validation
 
-- [ ] Compléter `modeles_rendu/03_procedures_tri.md`.
-- [ ] Produire la sortie du premier passage.
-- [ ] Produire la sortie du second passage.
+- [x] Compléter les résultats vérifiables dans `modeles_rendu/03_procedures_tri.md`.
+- [x] Produire la sortie du premier passage.
+- [x] Produire la sortie du second passage.
 - [ ] Exécuter l'échantillon avant/après pour P1 à P6.
 - [ ] Mesurer les faux positifs et les oublis.
-- [ ] Conserver la preuve dans `journal_tri`.
+- [ ] Vérifier que les exports privés ne contiennent pas de données identifiantes inutiles avant leur transfert.
+- [x] Conserver la preuve dans `modeles_rendu/03_procedures_tri.md`.
 - [ ] Justifier la fréquence de chaque procédure.
-- [ ] Compléter `modeles_rendu/04_note_veille.md`.
-- [ ] Compléter `modeles_rendu/05_audit_croise.md`.
+- [x] Compléter les éléments vérifiables dans `modeles_rendu/04_note_veille.md`.
+- [x] Compléter l'audit local dans `modeles_rendu/05_audit_croise.md`.
+- [ ] Finaliser l'audit croisé avec le dépôt du groupe reçu.
 
 ## 1. Structure réelle du projet V2
 - **Dossiers principaux en place :**
