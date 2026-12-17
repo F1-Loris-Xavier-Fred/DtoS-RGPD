@@ -14,9 +14,11 @@ Objectif : intégrer les exigences et le dossier RGPD directement dans notre str
 - [x] Corriger le MPD DBML dans `docs/code_dbdiagram.md`.
 - [x] Ajouter les tables CRM/RGPD au script SQL `sql/snowflake_init.sql`.
 - [ ] Exécuter le script SQL mis à jour dans Snowflake.
-- [ ] Charger les données CRM dans les tables Snowflake correspondantes.
-- [ ] Verifier les contraintes et les clés étrangères sur une base vide.
-- [ ] Ajouter le secret `SEL_PSEUDO` dans `.env` ou `st.secrets`, sans le commiter.
+- [ ] Charger les tables F1 (PAYS, CIRCUITS, etc.) avec `scripts/load_snowflake.py`.
+- [ ] Créer les comptes administrateurs dans `DTOS.GOLD.USERS` via Snowflake.
+- [ ] Importer les CSV RGPD (`clients_analyse.csv`, `statistiques_anonymes.csv`, etc.) dans Snowflake.
+- [ ] Vérifier les contraintes de clés étrangères dans Snowflake après import.
+- [ ] Sécuriser les accès aux tables P6 et statistiques : restreindre les accès aux rôles autorisés uniquement.
 
 ### Documentation Merise
 
