@@ -1,162 +1,111 @@
-# Tables CRM/RGPD — V2
+# Corrections DBML V2
 
-Convention : `(PK)` clé primaire, `(FK)` clé étrangère, `nullable` valeur facultative.
+Remplacer `clients`, `utilisateurs` et `connexions` par ces definitions.
 
-## Zone privée — accès limité
+```dbml
+Table clients {
+  id_client varchar(10) [pk]
+  civilite varchar(30) [note: 'Monsieur, Madame ou NULL']
+  nom_client varchar(250) [not null]
+  prenom_client varchar(250) [not null]
+  email varchar(254) [unique, not null]
+  telephone varchar(20)
+  date_creation date [not null]
+  date_dernier_achat date
+  date_dernier_contact date
+  id_adresse int
+  commentaire_conseiller text
+  id_utilisateur int [not null, unique, ref: - utilisateurs.id_utilisateur]
+}
 
-### Référentiels
+Table utilisateurs {
+  id_utilisateur int [pk, increment]
+  mail_connexion varchar(254) [unique, not null]
+  mdp_user_hash varchar(255) [not null]
+  role_user varchar(50) [not null]
+}
 
-civilites
-    id_civilite (PK)
-    libelle (unique)
-    actif
+Table connexions {
+  id_evenement int [pk, increment]
+  horodatage timestamp [not null]
+  identifiant_saisi varchar(254) [not null]
+  adresse_ip varchar(45)
+  resultat varchar(50)
+  navigateur varchar(255)
+}
+```
 
-canaux_acquisition
-    id_canal (PK)
-    libelle (unique)
-    actif
+`clients_analyse` reste inchangee. Email client = mail de connexion. Pas de FK
+pour `connexions`. P2 derive `tranche_age`, puis supprime `date_naissance`.
 
-### Adresses actuelles
+## Adresse
 
-villes
-    id_ville (PK)
-    nom_ville
+Garder `code_postal` dans `villes`; deplacer `id_ville` dans `rues`.
+FK en `int`; `rues.nom_rue` non unique.
 
-rues
-    id_rue (PK)
-    nom_rue
-    id_ville (FK)
+```dbml
+Table villes {
+  id_ville int [pk, increment]
+  nom_ville varchar(100) [not null]
+  code_postal varchar(5) [not null]
+}
 
-adresses
-    id_adresse (PK)
-    numero
-    code_postal (texte)
-    id_rue (FK)
+Table rues {
+  id_rue int [pk, increment]
+  nom_rue varchar(150) [not null]
+  id_ville int [not null]
+}
 
-### Données clients
+Table adresses {
+  id_adresse int [pk, increment]
+  num_adresse varchar(20)
+  id_rue int [not null]
+}
 
-clients
-    id_client (PK)
-    nom
-    prenom
-    tranche_age
-    date_creation
-    date_dernier_achat (nullable)
-    date_dernier_contact (nullable)
-    nb_achats
-    montant_total_eur
-    consentement_newsletter (booleen, vide = False)
-    id_adresse (FK, nullable)
-    id_civilite (FK, nullable)
-    id_canal (FK)
+Ref: rues.id_ville > villes.id_ville
+Ref: adresses.id_rue > rues.id_rue
+Ref: clients.id_adresse >? adresses.id_adresse
+```
 
-coordonnees_clients
-    id_coordonnee (PK)
-    type_coord (valeur controlee : EMAIL ou TELEPHONE)
-    valeur
-    principale
-    id_client (FK)
+Adresse client facultative. Un code postal par ville.
 
-commentaires_clients
-    id_commentaire (PK)
-    contenu_nettoye
-    date_commentaire (nullable pour les commentaires importes sans date)
-    id_client (FK)
-    id_user (FK, nullable pour les commentaires importes sans auteur)
+## Commentaires
 
-### Ventes detaillees — a creer lorsque les donnees existent
+Garder `commentaire_conseiller` dans `clients` ; ne pas creer `commentaires_clients`.
 
-ventes
-    id_vente (PK)
-    date_vente
-    statut
-    montant_ht
-    montant_tva
-    montant_ttc
-    id_client (FK, nullable si vente non rattachee a un client identifie)
+## `clients_analyse`
 
-lignes_vente
-    id_ligne_vente (PK)
-    quantite
-    prix_unitaire_ht
-    taux_tva
-    remise (nullable)
-    id_vente (FK)
-    id_produit (FK, nullable si aucun catalogue produit n'existe)
+Champs de `crm_clients.csv` : `id_client` devient un HMAC de l'e-mail ;
+`tranche_age` est calculee depuis `date_naissance`.
 
-produits (uniquement si un catalogue produit est gere)
-    id_produit (PK)
-    reference_interne (unique)
-    designation
-    actif
+```dbml
+Table clients_analyse {
+  id_client varchar(64) [pk, note: 'HMAC-SHA256 de clients.email, sans FK']
+  tranche_age varchar(30) [not null]
+  nb_achats int
+  montant_total_eur float
+  consentement_newsletter boolean [not null]
+  canal_acquisition varchar(50)
+}
+```
 
-### Comptes et journalisation
+## References F1
 
-users
-    id_user (PK)
-    nom_user (unique)
-    mdp_user_hash
-    role_user
-    id_client (FK, nullable, unique)
+Remplacer les references par celles-ci :
+```dbml
+Ref: resultats_laps.id_statu > status.id_statu
+Ref: pilotes.id_pays > pays.id_pays
+Ref: ecuries.id_pays > pays.id_pays
+Ref: circuits.id_pays > pays.id_pays
+Ref: saisons.id_reglementation >? reglementations.id_reglementation
+Ref: grand_prix.id_saison > saisons.id_saison
+Ref: grand_prix.id_circuit > circuits.id_circuit
+Ref: resultats_laps.id_grand_prix > grand_prix.id_grand_prix
+Ref: resultats_laps.id_pilote > pilotes.id_pilote
+Ref: resultats_laps.id_ecurie > ecuries.id_ecurie
+```
 
-connexion
-    id_evenement (PK)
-    horodatage
-    identifiant_saisi
-    adresse_ip
-    resultat
-    navigateur
+Garder `id_reglementation` nullable (SQL V1).
 
-## Zone d'analyse — pseudonymisee, acces applicatif limite
-
-clients_analyse
-    id_client_pseudo (PK, HMAC)
-    tranche_age
-    nb_achats
-    montant_total_eur
-    id_canal (FK vers le referentiel, si necessaire a l'analyse)
-
-Cette table est reconstruite par P6 et ne contient pas de nom, d'adresse,
-d'e-mail, de telephone ni de commentaire. Elle reste une table de donnees
-personnelles pseudonymisees, pas une table publique. Ne pas ajouter de FK
-directe vers clients.
-
-## Zone publique — optionnelle, uniquement pour des statistiques anonymes
-
-statistiques_anonymes
-    id_statistique (PK)
-    periode (nullable)
-    tranche_age (nullable)
-    id_canal (FK, nullable)
-    nb_clients
-    nb_achats
-    montant_total_eur
-
-Ne conserver ici que des agregats sans identifiant individuel et supprimer
-ou regrouper les petits effectifs qui pourraient permettre une reidentification.
-
-## Regles de conception retenues
-
-- Un client a une adresse actuelle ; les adresses peuvent etre partagees.
-- Un client peut avoir plusieurs coordonnees ; au plus une principale par type.
-- Les consentements stockent uniquement l'etat courant ; une valeur vide du CSV
-  est convertie en False.
-- Les achats restent des agregats tant que les transactions detaillees ne sont
-  pas disponibles ; ne pas creer de fausses lignes d'achats.
-- Les ventes et leurs lignes ne sont ajoutees que lorsqu'une source fournit les
-  transactions detaillees.
-- Aucune `reference_externe` n'est ajoutee sans systeme source externe identifie.
-  Si une integration apparait, ajouter la reference avec l'identifiant du systeme
-  source et definir une unicite combinee entre les deux.
-- Si les ventes detaillees sont chargees, calculer les indicateurs d'achat du
-  client depuis les ventes plutot que de maintenir des totaux contradictoires.
-- Si les ventes detaillees sont chargees, calculer les indicateurs d'achat du
-  client depuis les ventes plutot que de maintenir des totaux contradictoires.
-- Les commentaires sont historises et nettoyes selon P3. Ne pas inventer de
-  date ou d'auteur pour les commentaires importes.
-- Un client et un compte utilisateur sont lies en 1-1 optionnel via
-  `users.id_client`. Les comptes du personnel peuvent ne pas etre lies a un client.
-- Le journal de connexions reste prive et est conserve un an selon le brief.
-- En V2, migrer `LOGIN_LOGS` vers `tentatives_connexion` ou le remplacer pour eviter
-  deux journaux enregistrant les memes tentatives.
-- La date de naissance n'est pas conservee : utiliser une tranche d'age.
+Ne pas ajouter `civilites`, `canaux_acquisition`, `coordonnees_clients` ni de
+table de ventes sans source. P4 : statistiques globales anonymisees, non publiques.
