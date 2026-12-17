@@ -1,11 +1,73 @@
-# Corrections DBML V2
+// MPD cible : date_naissance existe dans le CSV et est supprimée par P2.
+// tranche_age est conservée uniquement dans clients_analyse.
 
-## Remplacer
+Table pays {
+  id_pays varchar(2) [pk]
+  nom_pays varchar(255) [not null]
+}
 
-**Probleme :** `serial` n'est pas le type de cle etrangere a reutiliser dans
-cette base. Remplacer les definitions suivantes.
+Table circuits {
+  id_circuit int [pk]
+  ref_circuit varchar(255) [unique, not null]
+  nom_circuit varchar(255) [not null]
+  id_pays varchar(2) [not null]
+}
 
-```dbml
+Table pilotes {
+  id_pilote int [pk]
+  nom_pilote varchar(255) [not null]
+  prenom_pilote varchar(255) [not null]
+  id_pays varchar(2) [not null]
+}
+
+Table ecuries {
+  id_ecurie int [pk]
+  ref_ecurie varchar(255) [unique, not null]
+  nom_ecurie varchar(255) [not null]
+  code_couleur varchar(9) [not null]
+  id_pays varchar(2) [not null]
+}
+
+Table saisons {
+  id_saison int [pk]
+  id_reglementation int
+}
+
+Table reglementations {
+  id_reglementation int [pk]
+  nom_ere varchar(255) [not null]
+  caracteristiques varchar(255) [not null]
+  annee_deb_regle int [not null]
+  annee_fin_regle int
+}
+
+Table grand_prix {
+  id_grand_prix int [pk]
+  id_circuit int [not null]
+  id_saison int [not null]
+  nom_grand_prix varchar(255) [not null]
+  date_grand_prix date [not null]
+}
+
+Table resultats_laps {
+  id_grand_prix int [not null]
+  id_pilote int [not null]
+  id_lap int [not null]
+  id_ecurie int [not null]
+  id_statu int [not null]
+  lap_time time
+  lap_length float
+
+  Indexes {
+    (id_grand_prix, id_pilote, id_lap) [pk]
+  }
+}
+
+Table status {
+  id_statu int [pk]
+  libelle_statu varchar(255) [not null]
+}
+
 Table utilisateurs {
   id_utilisateur int [pk, increment]
   mail_user varchar(254) [unique, not null]
@@ -21,25 +83,7 @@ Table connexions {
   resultat varchar(50)
   navigateur varchar(255)
 }
-```
 
-**Probleme :** `horodatage` est encore `[unique]`. Deux tentatives peuvent avoir
-le meme horodatage.
-
-## Clients
-
-- `email` existe deja dans `utilisateurs.mail_user` : ne pas le dupliquer.
-- Ne pas ajouter `email` dans `clients`.
-- Garder `commentaire_conseiller text`.
-- Garder `id_utilisateur int [not null, unique]`.
-
-## Adresses
-
-**Probleme :** les cles `rues.id_ville` et `adresses.id_rue` sont des cles
-etrangeres typées `serial`. `adresses` contient aussi `id_ville` alors qu'il
-doit appartenir a `rues`.
-
-```dbml
 Table villes {
   id_ville int [pk, increment]
   nom_ville varchar(100) [not null]
@@ -58,52 +102,62 @@ Table rues {
 
 Table adresses {
   id_adresse int [pk, increment]
-  num_adresse varchar(20)
+  num_adresse varchar(20) [not null]
   id_rue int [not null]
 }
-```
 
-Retirer `id_ville` de `adresses`. Garder l'unicite `(nom_ville, code_postal)`.
+Table clients {
+  id_client varchar(10) [pk]
+  civilite varchar(30)
+  nom_client varchar(250) [not null]
+  prenom_client varchar(250) [not null]
+  date_naissance date
+  telephone varchar(20)
+  date_creation date [not null]
+  date_dernier_achat date
+  date_dernier_contact date
+  nb_achats int [not null, default: 0]
+  montant_total_eur decimal(12,2) [not null, default: 0]
+  consentement_newsletter boolean [not null, default: false]
+  canal_acquisition varchar(50)
+  id_adresse int [not null]
+  id_utilisateur int [unique, not null]
+  commentaire_conseiller text
+}
 
-## Clients analyse
-
-**Probleme :** `id_client varchar(10)` contient encore un identifiant brut.
-Remplacer la table par une pseudonymisation sans FK vers `clients`.
-
-```dbml
 Table clients_analyse {
-  id_client varchar(64) [pk, note: 'HMAC-SHA256 de utilisateurs.mail_user']
+  id_client varchar(64) [pk, note: 'HMAC-SHA256 complet de utilisateurs.mail_user']
   tranche_age varchar(30) [not null]
   nb_achats int
-  montant_total_eur float
+  montant_total_eur decimal(12,2)
   consentement_newsletter boolean [not null]
   canal_acquisition varchar(50)
 }
-```
 
-- Supprimer toute reference entre `clients_analyse` et `clients`.
-- Ne pas conserver l'identifiant brut ni l'e-mail.
+Table statistiques_anonymes {
+  id_statistique int [pk, increment]
+  periode varchar(20)
+  tranche_age varchar(30)
+  canal_acquisition varchar(50)
+  nb_clients int [not null]
+  nb_achats int [not null]
+  montant_total_eur decimal(12,2) [not null]
+}
 
-## References
-
-**Probleme :** les premieres references pointent dans le mauvais sens. Dans
-DBML, la colonne enfant precede `>` ou `<?` et pointe vers la cle primaire
-parente.
-
-```dbml
-Ref: resultats_laps.id_statu > status.id_statu
+Ref: circuits.id_pays > pays.id_pays
 Ref: pilotes.id_pays > pays.id_pays
 Ref: ecuries.id_pays > pays.id_pays
-Ref: circuits.id_pays > pays.id_pays
+
 Ref: saisons.id_reglementation >? reglementations.id_reglementation
 Ref: grand_prix.id_saison > saisons.id_saison
 Ref: grand_prix.id_circuit > circuits.id_circuit
+
 Ref: resultats_laps.id_grand_prix > grand_prix.id_grand_prix
 Ref: resultats_laps.id_pilote > pilotes.id_pilote
 Ref: resultats_laps.id_ecurie > ecuries.id_ecurie
+Ref: resultats_laps.id_statu > status.id_statu
 
 Ref: rues.id_ville > villes.id_ville
 Ref: adresses.id_rue > rues.id_rue
-Ref: clients.id_adresse >? adresses.id_adresse
-Ref: utilisateurs.id_utilisateur - clients.id_utilisateur
-```
+Ref: clients.id_adresse > adresses.id_adresse
+Ref: utilisateurs.id_utilisateur -? clients.id_utilisateur
