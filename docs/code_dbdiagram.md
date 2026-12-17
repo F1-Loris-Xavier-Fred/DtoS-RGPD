@@ -1,6 +1,3 @@
-// MPD cible : date_naissance existe dans le CSV et est supprimée par P2.
-// tranche_age est conservée uniquement dans clients_analyse.
-
 Table pays {
   id_pays varchar(2) [pk]
   nom_pays varchar(255) [not null]
@@ -43,8 +40,8 @@ Table reglementations {
 
 Table grand_prix {
   id_grand_prix int [pk]
-  id_circuit int [not null]
   id_saison int [not null]
+  id_circuit int [not null]
   nom_grand_prix varchar(255) [not null]
   date_grand_prix date [not null]
 }
@@ -70,13 +67,13 @@ Table status {
 
 Table utilisateurs {
   id_utilisateur int [pk, increment]
-  mail_user varchar(254) [unique, not null]
+  mail_user varchar(255) [unique, not null]
   mdp_user_hash varchar(255) [not null]
-  role_user varchar(50) [not null]
+  role_user varchar(255) [not null]
 }
 
 Table connexions {
-  id_evenement int [pk, increment]
+  id_evenement varchar(10) [pk]
   horodatage timestamp [not null]
   identifiant_saisi varchar(254) [not null]
   adresse_ip varchar(45)
@@ -96,13 +93,13 @@ Table villes {
 
 Table rues {
   id_rue int [pk, increment]
-  nom_rue varchar(150) [not null]
+  nom_rue varchar(250) [not null]
   id_ville int [not null]
 }
 
 Table adresses {
   id_adresse int [pk, increment]
-  num_adresse varchar(20) [not null]
+  num_adresse varchar(10) [not null]
   id_rue int [not null]
 }
 
@@ -121,13 +118,14 @@ Table clients {
   consentement_newsletter boolean [not null, default: false]
   canal_acquisition varchar(50)
   id_adresse int [not null]
-  id_utilisateur int [unique, not null]
+  id_utilisateur int [not null, unique]
   commentaire_conseiller text
 }
 
 Table clients_analyse {
-  id_client varchar(64) [pk, note: 'HMAC-SHA256 complet de utilisateurs.mail_user']
+  id_client varchar(64) [pk, note: 'HMAC-SHA256 de utilisateurs.mail_user, sans FK']
   tranche_age varchar(30) [not null]
+  date_dernier_contact date
   nb_achats int
   montant_total_eur decimal(12,2)
   consentement_newsletter boolean [not null]
@@ -144,20 +142,17 @@ Table statistiques_anonymes {
   montant_total_eur decimal(12,2) [not null]
 }
 
-Ref: circuits.id_pays > pays.id_pays
-Ref: pilotes.id_pays > pays.id_pays
-Ref: ecuries.id_pays > pays.id_pays
-
-Ref: saisons.id_reglementation >? reglementations.id_reglementation
-Ref: grand_prix.id_saison > saisons.id_saison
-Ref: grand_prix.id_circuit > circuits.id_circuit
-
-Ref: resultats_laps.id_grand_prix > grand_prix.id_grand_prix
-Ref: resultats_laps.id_pilote > pilotes.id_pilote
-Ref: resultats_laps.id_ecurie > ecuries.id_ecurie
-Ref: resultats_laps.id_statu > status.id_statu
-
-Ref: rues.id_ville > villes.id_ville
-Ref: adresses.id_rue > rues.id_rue
-Ref: clients.id_adresse > adresses.id_adresse
-Ref: utilisateurs.id_utilisateur -? clients.id_utilisateur
+Ref: resultats_laps.id_statu > status.id_statu [update: no action, delete: no action]
+Ref: pilotes.id_pays > pays.id_pays [update: no action, delete: no action]
+Ref: ecuries.id_pays > pays.id_pays [update: no action, delete: no action]
+Ref: circuits.id_pays > pays.id_pays [update: no action, delete: no action]
+Ref: saisons.id_reglementation >? reglementations.id_reglementation [update: no action, delete: no action]
+Ref: grand_prix.id_saison > saisons.id_saison [update: no action, delete: no action]
+Ref: grand_prix.id_circuit > circuits.id_circuit [update: no action, delete: no action]
+Ref: resultats_laps.id_grand_prix > grand_prix.id_grand_prix [update: no action, delete: no action]
+Ref: resultats_laps.id_pilote > pilotes.id_pilote [update: no action, delete: no action]
+Ref: resultats_laps.id_ecurie > ecuries.id_ecurie [update: no action, delete: no action]
+Ref: clients.id_adresse > adresses.id_adresse [update: no action, delete: no action]
+Ref: adresses.id_rue > rues.id_rue [update: no action, delete: no action]
+Ref: rues.id_ville > villes.id_ville [update: no action, delete: no action]
+Ref: utilisateurs.id_utilisateur -? clients.id_utilisateur [update: no action, delete: no action]

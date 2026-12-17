@@ -220,6 +220,7 @@ erDiagram
     CLIENT_ANALYSE {
         identifiant id_client_pseudo
         attribut tranche_age
+        attribut date_dernier_contact
         attribut nb_achats
         attribut montant_total_eur
         attribut consentement_newsletter

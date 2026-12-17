@@ -16,7 +16,9 @@ Objectif : intégrer les exigences et le dossier RGPD directement dans notre str
 - **Documentation :** Compléter directement les fichiers situés dans `modeles_rendu/` (`01_documentation_base.md`, `02_registre_traitements.md`, etc.).
 
 ## 3. Base de données et Snowflake V2
-- **Structure :** Le script d'initialisation `sql/snowflake_init.sql` crée les tables nécessaires (dont `USERS` et la table de logs/connexions).
+- **Structure :** `sql/snowflake_init.sql` crée les tables F1, utilisateurs, connexions, adresse, CRM, analyse pseudonymisée et statistiques anonymes.
+- **Nouvelles tables CRM/RGPD :** `VILLES`, `RUES`, `ADRESSES`, `CLIENTS`, `CLIENTS_ANALYSE`, `STATISTIQUES_ANONYMES`.
+- **MPD :** `docs/code_dbdiagram.md` contient les définitions DBML corrigées.
 - **Rappel de conception (Merise) :**
   
 > **Merise :**
@@ -24,10 +26,10 @@ Objectif : intégrer les exigences et le dossier RGPD directement dans notre str
   > - **MRD / MLD** → Schéma des **tables** reliées par des flèches avec les **clés primaires (PK) et étrangères (FK)** *(le MLD est le schéma visuel, le MRD est la version texte)*.
   > - **MPD** → Le même schéma avec les **types de données** (`INT`, `VARCHAR`...), qui sert à générer le **fichier SQL** de création de la BDD.
   > 
-- **Sécurité & Logs :** La journalisation des connexions est gérée dans `onglets/auth.py` et s'appuie sur Snowflake (table `LOGIN_LOGS` / `CONNEXION`). Aucun mot de passe en clair ni information excessive dans les logs.
+- **Sécurité & Logs :** La journalisation est gérée dans `onglets/auth.py` avec `LOGIN_LOGS`. Il n'y a aucune FK vers `USERS`; les identifiants sont conservés indépendamment de l'existence du compte.
 
 ## 4. Implémentation des procédures RGPD (P1 à P6)
-- **Script :** Le script `scripts/tri_rgpd.py` contient la structure des procédures P1 à P6 à compléter (doublons, minimisation, durées de conservation, pseudonymisation, etc.).
+- **Script :** `scripts/tri_rgpd.py` est conservé dans sa version initiale, avec les fonctions P1 à P6 à compléter par l'équipe.
 - **Exécution :** Lancer le script en passant la date de référence et le secret HMAC (via variable d'environnement, jamais stocké dans le code). Le script doit être rejouable (idempotent).
 
 ## 5. Application Streamlit et Sécurité

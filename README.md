@@ -72,6 +72,10 @@ Les archives sont extraites et préparées dans `data/02_silver/`. Les notebooks
 | **`resultats_laps`** | Table de faits tour par tour (`id_grand_prix`, `id_pilote`, `id_lap`, `id_ecurie`, `id_statu`, `lap_time`, `lap_length`) |
 | **`users`** | Comptes et rôles de connexion ; table Snowflake sans CSV Gold, avec un compte initial défini dans le SQL |
 | **`login_logs`** | Journal des tentatives de connexion (date, identifiant, statut, motif) ; table Snowflake sans CSV Gold |
+| **`villes`**, **`rues`**, **`adresses`** | Structure postale des clients |
+| **`clients`** | Données CRM privées et temporaires avant les procédures RGPD |
+| **`clients_analyse`** | Table pseudonymisée P6, sans lien direct vers `clients` |
+| **`statistiques_anonymes`** | Agrégats P4 sans identifiant individuel |
 
 > **Cohérence des saisons :** les `id_saison` de `saisons.csv` correspondent aux années (1950–2026), comme dans `grand_prix.csv`. La saison 2026 n'est rattachée à aucune réglementation : elle reste consultable, mais hors des cinq ères étudiées (1997–2025).
 
@@ -181,7 +185,7 @@ Après création des tables et configuration des accès :
 python scripts/load_snowflake.py
 ```
 
-Le chargeur remplace le contenu des tables correspondant aux CSV Gold. Il ne charge ni `USERS` ni `LOGIN_LOGS`.
+Le chargeur remplace le contenu des tables correspondant aux CSV Gold. Il ne charge ni `USERS`, ni `LOGIN_LOGS`, ni les tables CRM/RGPD : ces tables sont créées ou alimentées séparément.
 
 ### 4. Créer les comptes applicatifs et lancer Streamlit
 

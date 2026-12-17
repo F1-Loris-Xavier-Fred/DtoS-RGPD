@@ -104,6 +104,83 @@ L'export contient plusieurs statuts. L'application active filtre les statuts don
 
 ## Table d'accès applicatif
 
+## Tables CRM et RGPD
+
+### `VILLES`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_VILLE` | `INT AUTOINCREMENT` | PK | Identifiant ville |
+| `NOM_VILLE` | `VARCHAR(100)` | NOT NULL | Nom de la ville |
+| `CODE_POSTAL` | `VARCHAR(5)` | NOT NULL | Code postal conservé sous forme texte |
+
+L'unicité porte sur `(NOM_VILLE, CODE_POSTAL)`.
+
+### `RUES`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_RUE` | `INT AUTOINCREMENT` | PK | Identifiant rue |
+| `NOM_RUE` | `VARCHAR(250)` | NOT NULL | Nom de la rue |
+| `ID_VILLE` | `INT` | NOT NULL, FK vers `VILLES.ID_VILLE` | Ville de la rue |
+
+### `ADRESSES`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_ADRESSE` | `INT AUTOINCREMENT` | PK | Identifiant adresse |
+| `NUM_ADRESSE` | `VARCHAR(10)` | NOT NULL | Numéro ou repère d'adresse |
+| `ID_RUE` | `INT` | NOT NULL, FK vers `RUES.ID_RUE` | Rue de l'adresse |
+
+### `CLIENTS`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_CLIENT` | `VARCHAR(10)` | PK | Identifiant brut CRM |
+| `CIVILITE` | `VARCHAR(30)` | Nullable | Civilité du client |
+| `NOM_CLIENT` | `VARCHAR(250)` | NOT NULL | Nom |
+| `PRENOM_CLIENT` | `VARCHAR(250)` | NOT NULL | Prénom |
+| `DATE_NAISSANCE` | `DATE` | Nullable | Donnée source temporaire, supprimée après P2 |
+| `TELEPHONE` | `VARCHAR(20)` | Nullable | Téléphone |
+| `DATE_CREATION` | `DATE` | NOT NULL | Date de création de la fiche |
+| `DATE_DERNIER_ACHAT` | `DATE` | Nullable | Dernier achat |
+| `DATE_DERNIER_CONTACT` | `DATE` | Nullable | Dernier contact émanant du client |
+| `NB_ACHATS` | `INT` | NOT NULL | Nombre d'achats |
+| `MONTANT_TOTAL_EUR` | `NUMBER(12,2)` | NOT NULL | Montant total |
+| `CONSENTEMENT_NEWSLETTER` | `BOOLEAN` | NOT NULL | Consentement nettoyé |
+| `CANAL_ACQUISITION` | `VARCHAR(50)` | Nullable | Canal d'acquisition |
+| `ID_ADRESSE` | `INT` | NOT NULL, FK vers `ADRESSES.ID_ADRESSE` | Adresse du client |
+| `ID_USER` | `INT` | UNIQUE, NOT NULL, FK vers `USERS.ID_USER` | Compte utilisateur |
+| `COMMENTAIRE_CONSEILLER` | `TEXT` | Nullable | Commentaire nettoyé |
+
+### `CLIENTS_ANALYSE`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_CLIENT` | `VARCHAR(64)` | PK | HMAC-SHA256 de l'e-mail, sans FK vers `CLIENTS` |
+| `TRANCHE_AGE` | `VARCHAR(30)` | NOT NULL | Tranche calculée après P2 |
+| `DATE_DERNIER_CONTACT` | `DATE` | Nullable | Dernier contact du client |
+| `NB_ACHATS` | `INT` | Nullable | Nombre d'achats |
+| `MONTANT_TOTAL_EUR` | `NUMBER(12,2)` | Nullable | Montant total |
+| `CONSENTEMENT_NEWSLETTER` | `BOOLEAN` | NOT NULL | Consentement valide |
+| `CANAL_ACQUISITION` | `VARCHAR(50)` | Nullable | Canal d'acquisition |
+
+Cette table est pseudonymisée : elle ne contient ni nom, ni téléphone, ni adresse.
+
+### `STATISTIQUES_ANONYMES`
+
+| Colonne | Type | Contraintes | Description |
+| :--- | :--- | :--- | :--- |
+| `ID_STATISTIQUE` | `INT AUTOINCREMENT` | PK | Identifiant d'un agrégat |
+| `PERIODE` | `VARCHAR(20)` | Nullable | Période de l'agrégat |
+| `TRANCHE_AGE` | `VARCHAR(30)` | Nullable | Tranche d'âge agrégée |
+| `CANAL_ACQUISITION` | `VARCHAR(50)` | Nullable | Canal agrégé |
+| `NB_CLIENTS` | `INT` | NOT NULL | Nombre de clients |
+| `NB_ACHATS` | `INT` | NOT NULL | Nombre d'achats |
+| `MONTANT_TOTAL_EUR` | `NUMBER(12,2)` | NOT NULL | Montant agrégé |
+
+Cette table ne contient aucun identifiant individuel.
+
 ### `USERS` — pas de CSV Gold
 
 | Colonne | Type | Contraintes | Description |
