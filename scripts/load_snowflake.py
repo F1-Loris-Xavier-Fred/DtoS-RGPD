@@ -24,6 +24,9 @@ fichiers_tables = [
     ("RESULTATS_LAPS", "data/03_gold/resultats_laps.csv"),
 ]
 
+# Les tables CRM/RGPD ne sont pas chargées depuis les exports Gold F1.
+# Elles sont créées par sql/snowflake_init.sql et alimentées par les procédures P2-P6.
+
 try:
     for nom_table, chemin_csv in fichiers_tables:
         df = pd.read_csv(chemin_csv, keep_default_na=False)

@@ -110,21 +110,10 @@ erDiagram
     %% Donnees privees CRM et RGPD
     VILLE ||--o{ RUE : comprend
     RUE ||--o{ ADRESSE : situe
-    ADRESSE o|--o{ CLIENT : est_adressee
-    CIVILITE o|--o{ CLIENT : caracterise
-    CANAL_ACQUISITION ||--o{ CLIENT : acquisition
-    CLIENT ||--o{ COORDONNEE_CLIENT : possede
-    CLIENT ||--o{ COMMENTAIRE_CLIENT : concerne
-    UTILISATEUR o|--o{ COMMENTAIRE_CLIENT : redige
-    CLIENT o|--o| UTILISATEUR : possede_un_compte
-    %% Ventes detaillees, si les donnees transactionnelles existent
-    CLIENT o|--o{ VENTE : effectue
-    VENTE ||--|{ LIGNE_VENTE : contient
-    PRODUIT o|--o{ LIGNE_VENTE : concerne
+    ADRESSE ||--o{ CLIENT : est_adressee
+    UTILISATEUR o|--|| CLIENT : possede_un_compte
 
     %% Sorties d'analyse separees des donnees privees
-    CANAL_ACQUISITION o|--o{ CLIENT_ANALYSE : categorise
-    CANAL_ACQUISITION o|--o{ STATISTIQUE_ANONYME : ventile
 
     PAYS {
         identifiant id_pays
@@ -179,21 +168,10 @@ erDiagram
         attribut lap_length
     }
 
-    CIVILITE {
-        identifiant id_civilite
-        attribut libelle
-        attribut actif
-    }
-
-    CANAL_ACQUISITION {
-        identifiant id_canal
-        attribut libelle
-        attribut actif
-    }
-
     VILLE {
         identifiant id_ville
         attribut nom_ville
+        attribut code_postal
     }
 
     RUE {
@@ -204,38 +182,28 @@ erDiagram
     ADRESSE {
         identifiant id_adresse
         attribut numero
-        attribut code_postal
     }
 
     CLIENT {
         identifiant id_client
         attribut nom
         attribut prenom
-        attribut tranche_age
+        attribut civilite
+        attribut telephone
+        attribut date_naissance
         attribut date_creation
         attribut date_dernier_achat
         attribut date_dernier_contact
         attribut nb_achats
         attribut montant_total_eur
         attribut consentement_newsletter
-    }
-
-    COORDONNEE_CLIENT {
-        identifiant id_coordonnee
-        attribut type_coord
-        attribut valeur
-        attribut principale
-    }
-
-    COMMENTAIRE_CLIENT {
-        identifiant id_commentaire
-        attribut contenu_nettoye
-        attribut date_commentaire
+        attribut canal_acquisition
+        attribut commentaire_conseiller
     }
 
     UTILISATEUR {
         identifiant id_user
-        attribut nom_user
+        attribut mail_user
         attribut mdp_user_hash
         attribut role_user
     }
@@ -249,41 +217,21 @@ erDiagram
         attribut navigateur
     }
 
-    VENTE {
-        identifiant id_vente
-        attribut date_vente
-        attribut statut
-        attribut montant_ht
-        attribut montant_tva
-        attribut montant_ttc
-    }
-
-    LIGNE_VENTE {
-        identifiant id_ligne_vente
-        attribut quantite
-        attribut prix_unitaire_ht
-        attribut taux_tva
-        attribut remise
-    }
-
-    PRODUIT {
-        identifiant id_produit
-        attribut reference_interne
-        attribut designation
-        attribut actif
-    }
-
     CLIENT_ANALYSE {
         identifiant id_client_pseudo
         attribut tranche_age
+        attribut date_dernier_contact
         attribut nb_achats
         attribut montant_total_eur
+        attribut consentement_newsletter
+        attribut canal_acquisition
     }
 
     STATISTIQUE_ANONYME {
         identifiant id_statistique
         attribut periode
         attribut tranche_age
+        attribut canal_acquisition
         attribut nb_clients
         attribut nb_achats
         attribut montant_total_eur
@@ -298,12 +246,18 @@ erDiagram
   l'identifiant saisi independamment de l'existence d'un compte correspondant.
 - Un resultat de tour est identifie par le Grand Prix, le pilote et le numero
   de tour, comme dans la cle composee du modele physique existant.
-- Une adresse peut etre partagee par plusieurs clients ; chaque client a au plus
-  une adresse actuelle.
-- Un client peut avoir plusieurs coordonnees et commentaires. L'auteur d'un
-  commentaire peut etre inconnu pour les imports historiques.
+- Une adresse peut etre partagee par plusieurs clients ; chaque client a une
+  adresse obligatoire.
+- Le commentaire du conseiller est directement conserve dans `CLIENT`.
+- `CIVILITE` et `CANAL_ACQUISITION` sont des valeurs directement stockees dans
+  `CLIENT` et `CLIENT_ANALYSE`, pas des entites separees.
+- `UTILISATEUR` et `CLIENT` sont lies en 1–1 : un administrateur peut ne pas
+  avoir de client.
+- `TENTATIVE_CONNEXION` n'est liee a aucun utilisateur : elle conserve
+  l'identifiant saisi independamment de son existence.
 - `CLIENT_ANALYSE` est pseudonymisee et n'a aucun lien direct vers `CLIENT`.
   La pseudonymisation ne rend pas les donnees anonymes.
+- `date_naissance` est une colonne source temporaire chargee depuis le CSV.
+  P2 la remplace par `tranche_age` dans `CLIENT_ANALYSE`, puis la supprime.
 - `STATISTIQUE_ANONYME` ne doit contenir que des agregats ne permettant pas
   d'identifier un client.
-- Les ventes detaillees ne sont pas generees a partir des seuls agregats du CRM.
