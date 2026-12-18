@@ -21,23 +21,66 @@ def _est_admin() -> bool:
 
 @st.cache_data(ttl=30)
 def _charger_login_logs() -> pd.DataFrame:
-    """Charge les logs de connexion depuis DTOS.GOLD.CONNEXIONS pour un admin."""
+    """Charge les logs de connexion depuis Snowflake (CONNEXIONS, LOGIN_LOGS ou JOURNAL_CONNEXIONS)."""
     if not _est_admin():
         return pd.DataFrame(
-            columns=["id_evenement", "horodatage", "identifiant_saisi", "adresse_ip", "resultat", "navigateur"]
+            columns=["id_evenement", "date_tentative", "nom_user", "statut", "motif", "navigateur"]
         )
 
     conn = st.connection("snowflake")
-    df = conn.query(
-        """
-        SELECT ID_EVENEMENT, HORODATAGE, IDENTIFIANT_SAISI, ADRESSE_IP, RESULTAT, NAVIGATEUR
-        FROM DTOS.GOLD.CONNEXIONS
-        ORDER BY HORODATAGE DESC
-        """,
-        ttl=30,
+    requetes = [
+        (
+            """
+            SELECT
+                ID_EVENEMENT,
+                HORODATAGE AS DATE_TENTATIVE,
+                IDENTIFIANT_SAISI AS NOM_USER,
+                RESULTAT AS STATUT,
+                ADRESSE_IP AS MOTIF,
+                NAVIGATEUR
+            FROM DTOS.GOLD.CONNEXIONS
+            ORDER BY HORODATAGE DESC
+            """
+        ),
+        (
+            """
+            SELECT
+                ID_EVENEMENT,
+                DATE_TENTATIVE,
+                NOM_USER,
+                STATUT,
+                MOTIF,
+                NULL AS NAVIGATEUR
+            FROM DTOS.GOLD.LOGIN_LOGS
+            ORDER BY DATE_TENTATIVE DESC
+            """
+        ),
+        (
+            """
+            SELECT
+                ID_EVENEMENT,
+                HORODATAGE AS DATE_TENTATIVE,
+                IDENTIFIANT_SAISI AS NOM_USER,
+                RESULTAT AS STATUT,
+                ADRESSE_IP AS MOTIF,
+                NAVIGATEUR
+            FROM DTOS.GOLD.JOURNAL_CONNEXIONS
+            ORDER BY HORODATAGE DESC
+            """
+        ),
+    ]
+
+    for sql in requetes:
+        try:
+            df = conn.query(sql, ttl=30)
+            df.columns = df.columns.str.lower()
+            return df
+        except Exception:
+            continue
+
+    return pd.DataFrame(
+        columns=["id_evenement", "date_tentative", "nom_user", "statut", "motif", "navigateur"]
     )
-    df.columns = df.columns.str.lower()
-    return df
 
 
 @st.cache_data(ttl=300)
@@ -111,9 +154,9 @@ def _afficher_section_logs() -> None:
             return
 
         df_filtre = df_logs.copy()
-        if filtre_statut != "Tous" and "resultat" in df_filtre.columns:
+        if filtre_statut != "Tous" and "statut" in df_filtre.columns:
             df_filtre = df_filtre[
-                df_filtre["resultat"].astype(str).str.upper().str.startswith(filtre_statut)
+                df_filtre["statut"].astype(str).str.upper().str.startswith(filtre_statut)
             ]
 
         st.dataframe(df_filtre, width="stretch", hide_index=True)
