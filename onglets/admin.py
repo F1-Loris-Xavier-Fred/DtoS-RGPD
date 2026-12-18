@@ -70,49 +70,49 @@ def _charger_table_rgpd(nom_table: str, order_by: str = "") -> pd.DataFrame:
         return pd.DataFrame()
 
 
-def _afficher_section_logs() -> None:
-    if not _est_admin():
-        st.error("Accès refusé : les logs de connexion sont réservés aux administrateurs.")
-        return
+# def _afficher_section_logs() -> None:
+#     if not _est_admin():
+#         st.error("Accès refusé : les logs de connexion sont réservés aux administrateurs.")
+#         return
 
-    st.markdown("### Logs de connexion")
+#     st.markdown("### Logs de connexion")
 
-    with st.expander("Logs", expanded=True):
-        col1, col2 = st.columns([4, 1], vertical_alignment="center")
+#     with st.expander("Logs", expanded=True):
+#         col1, col2 = st.columns([4, 1], vertical_alignment="center")
 
-        with col1:
-            col_label, col_select = st.columns([1, 8], vertical_alignment="center")
-            with col_label:
-                st.markdown("**Statut**")
-            with col_select:
-                filtre_statut = st.selectbox(
-                    "Statut",
-                    options=["Tous", "SUCCESS", "FAILED"],
-                    key="filtre_statut_logs",
-                    label_visibility="collapsed",
-                )
+#         with col1:
+#             col_label, col_select = st.columns([1, 8], vertical_alignment="center")
+#             with col_label:
+#                 st.markdown("**Statut**")
+#             with col_select:
+#                 filtre_statut = st.selectbox(
+#                     "Statut",
+#                     options=["Tous", "SUCCESS", "FAILED"],
+#                     key="filtre_statut_logs",
+#                     label_visibility="collapsed",
+#                 )
 
-        with col2:
-            if st.button("Rafraîchir les logs", key="btn_refresh_login_logs"):
-                _charger_login_logs.clear()
-                _charger_table_rgpd.clear()
-                st.rerun()
+#         with col2:
+#             if st.button("Rafraîchir les logs", key="btn_refresh_login_logs"):
+#                 _charger_login_logs.clear()
+#                 _charger_table_rgpd.clear()
+#                 st.rerun()
 
-        try:
-            df_logs = _charger_login_logs()
-        except Exception as exc:
-            st.error(f"Impossible de charger les logs de connexion : {exc}")
-            return
+#         try:
+#             df_logs = _charger_login_logs()
+#         except Exception as exc:
+#             st.error(f"Impossible de charger les logs de connexion : {exc}")
+#             return
 
-        if df_logs.empty:
-            st.info("Aucune tentative de connexion enregistrée pour le moment.")
-            return
+#         if df_logs.empty:
+#             st.info("Aucune tentative de connexion enregistrée pour le moment.")
+#             return
 
-        df_filtre = df_logs.copy()
-        if filtre_statut != "Tous" and "statut" in df_filtre.columns:
-            df_filtre = df_filtre[df_filtre["statut"].astype(str).str.upper() == filtre_statut]
+#         df_filtre = df_logs.copy()
+#         if filtre_statut != "Tous" and "statut" in df_filtre.columns:
+#             df_filtre = df_filtre[df_filtre["statut"].astype(str).str.upper() == filtre_statut]
 
-        st.dataframe(df_filtre, width="stretch", hide_index=True)
+#         st.dataframe(df_filtre, width="stretch", hide_index=True)
 
 
 def _afficher_section_rgpd() -> None:
