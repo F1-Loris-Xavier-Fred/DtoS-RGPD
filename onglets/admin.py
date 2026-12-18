@@ -21,16 +21,18 @@ def _est_admin() -> bool:
 
 @st.cache_data(ttl=30)
 def _charger_login_logs() -> pd.DataFrame:
-    """Charge les logs de connexion depuis Snowflake uniquement pour un administrateur."""
+    """Charge les logs de connexion depuis DTOS.GOLD.CONNEXIONS pour un admin."""
     if not _est_admin():
-        return pd.DataFrame(columns=["id_evenement", "date_tentative", "nom_user", "statut", "motif"])
+        return pd.DataFrame(
+            columns=["id_evenement", "horodatage", "identifiant_saisi", "adresse_ip", "resultat", "navigateur"]
+        )
 
     conn = st.connection("snowflake")
     df = conn.query(
         """
-        SELECT ID_EVENEMENT, DATE_TENTATIVE, NOM_USER, STATUT, MOTIF
-        FROM DTOS.GOLD.LOGIN_LOGS
-        ORDER BY DATE_TENTATIVE DESC
+        SELECT ID_EVENEMENT, HORODATAGE, IDENTIFIANT_SAISI, ADRESSE_IP, RESULTAT, NAVIGATEUR
+        FROM DTOS.GOLD.CONNEXIONS
+        ORDER BY HORODATAGE DESC
         """,
         ttl=30,
     )
@@ -109,8 +111,10 @@ def _afficher_section_logs() -> None:
             return
 
         df_filtre = df_logs.copy()
-        if filtre_statut != "Tous" and "statut" in df_filtre.columns:
-            df_filtre = df_filtre[df_filtre["statut"].astype(str).str.upper() == filtre_statut]
+        if filtre_statut != "Tous" and "resultat" in df_filtre.columns:
+            df_filtre = df_filtre[
+                df_filtre["resultat"].astype(str).str.upper().str.startswith(filtre_statut)
+            ]
 
         st.dataframe(df_filtre, width="stretch", hide_index=True)
 
