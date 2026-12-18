@@ -160,9 +160,10 @@ def p3_commentaires(con):
     
     for row in df.itertuples(index=False):
         cid = row.id_client
-        orig = row.commentaire_conseiller.lower() or ""
+        orig = row.commentaire_conseiller or ""
         if orig.strip() == "":
             continue
+        low = orig.lower()
 
     if any(mot in low for mot in mots_interdits):
       modifications[cid] = ""
@@ -233,7 +234,7 @@ def p4_inactifs(con, ref):
             df_stats["date_limite_ref"] = limite
 
             # Table anonyme de statistiques (sans identifiants directs)
-            _ecrire_snowflake(con, df_stats, "CLIENTS_INACTIFS_STATS", overwrite=False)
+            ecrire_table(con, df_stats, "CLIENTS_INACTIFS_STATS", overwrite=False)
 
             # Suppression des fiches inactives de la table CLIENTS
             ids = tuple(df_inactifs["id_client"].tolist())
