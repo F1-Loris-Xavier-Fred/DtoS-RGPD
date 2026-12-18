@@ -22,6 +22,8 @@ import sqlite3
 from datetime import date, datetime
 
 import pandas as pd
+from pathlib import Path
+import snowflake.connector
 from snowflake.connector.pandas_tools import write_pandas
 
 # =====================================================================
@@ -49,6 +51,7 @@ MOTS_SENSIBLES = [
     "ramadan",
     "shabbat",
     "syndical",
+    "militant",
 ]
 MOTS_EXCESSIFS = [
     "mauvais payeur",
@@ -62,6 +65,52 @@ MOTS_EXCESSIFS = [
 # =====================================================================
 # Fonctions utilitaires : déjà écrites, ne pas modifier
 # =====================================================================
+def charger_env():
+  """Charge .env depuis <racine>/.streamlit/.env sans écraser l'environnement."""
+  racine = Path(__file__).resolve().parents[1]
+  chemin_env = racine / ".streamlit" / ".env"
+  fichier = Path(chemin_env)
+
+  if load_dotenv is not None:
+    load_dotenv(dotenv_path=fichier, override=False)
+    return
+
+  for ligne in fichier.read_text(encoding="utf-8").splitlines():
+    ligne = ligne.strip()
+    if not ligne or ligne.startswith("#") or "=" not in ligne:
+      continue
+    cle, valeur = ligne.split("=", 1)
+    os.environ.setdefault(cle.strip(), valeur.strip().strip('"').strip("'"))
+
+
+def connecter_snowflake():
+  """Ouvre une connexion Snowflake à partir de <racine>/.streamlit/.env."""
+  charger_env()
+
+  obligatoires = [
+      "SNOWFLAKE_ACCOUNT",
+      "SNOWFLAKE_USER",
+      "SNOWFLAKE_PASSWORD",
+      "SNOWFLAKE_DATABASE",
+      "SNOWFLAKE_SCHEMA",
+  ]
+  manquantes = [var for var in obligatoires if not os.environ.get(var)]
+  if manquantes:
+    raise RuntimeError(
+        "Variables d'environnement Snowflake manquantes : "
+        + ", ".join(manquantes)
+    )
+
+  return snowflake.connector.connect(
+      account=os.environ["SNOWFLAKE_ACCOUNT"],
+      user=os.environ["SNOWFLAKE_USER"],
+      password=os.environ["SNOWFLAKE_PASSWORD"],
+      role=os.environ.get("SNOWFLAKE_ROLE"),
+      warehouse=os.environ.get("SNOWFLAKE_WAREHOUSE"),
+      database=os.environ["SNOWFLAKE_DATABASE"],
+      schema=os.environ["SNOWFLAKE_SCHEMA"],
+  )
+
 def lire(con, requete, parametres=()):
   """Exécute une requête SELECT sur Snowflake et renvoie un DataFrame."""
   with con.cursor() as cur:
@@ -70,7 +119,7 @@ def lire(con, requete, parametres=()):
     return pd.DataFrame(cur.fetchall(), columns=colonnes)
 
 
-def ecrire_table(con, df, nom_table):
+def ecrire_table(con, df, nom_table, overwrite=True):
   """Remplace complètement la table nom_table dans Snowflake par le contenu de df."""
   df_out = df.copy()
   df_out.columns = [c.upper() for c in df_out.columns]
@@ -92,11 +141,23 @@ def colonne_existe(con, table, colonne):
 
 
 def tracer(con, procedure, nb_lignes):
-    """Affiche le résultat et l'enregistre dans la table journal_tri (preuve pour le DPO)."""
-    con.execute("CREATE TABLE IF NOT EXISTS journal_tri (horodatage TEXT, procedure TEXT, lignes_modifiees INTEGER)")
-    con.execute("INSERT INTO journal_tri VALUES (?, ?, ?)",
-                (datetime.now().isoformat(timespec="seconds"), procedure, int(nb_lignes)))
-    print(f"  {procedure:<50} {nb_lignes:>5} ligne(s)")
+  """Affiche le résultat et l'enregistre dans JOURNAL_TRI (preuve pour le DPO)."""
+  horodatage = datetime.now(ZoneInfo("Europe/Paris")).isoformat(
+      timespec="seconds"
+  )
+  with con.cursor() as cur:
+    cur.execute("""
+            CREATE TABLE IF NOT EXISTS JOURNAL_TRI (
+                HORODATAGE TIMESTAMP_LTZ,
+                PROCEDURE VARCHAR,
+                LIGNES_MODIFIEES NUMBER
+            )
+            """)
+    cur.execute(
+        "INSERT INTO JOURNAL_TRI VALUES (TO_TIMESTAMP_LTZ(%s), %s, %s)",
+        (horodatage, procedure, int(nb_lignes)),
+    )
+  print(f"  {procedure:<50} {nb_lignes:>5} ligne(s)")
 
 
 def date_limite(ref, annees):
@@ -165,16 +226,16 @@ def p3_commentaires(con):
             continue
         low = orig.lower()
 
-    if any(mot in low for mot in mots_interdits):
-        modifications[cid] = ""
-        nb_vides += 1
-    else:
-        nouveau = RE_EMAIL.sub("[email masqué]", orig)
-        nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
-        nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
-        if nouveau != orig:
-            modifications[cid] = nouveau
-            nb_masques += 1
+        if any(mot in low for mot in mots_interdits):
+            modifications[cid] = ""
+            nb_vides += 1
+        else:
+            nouveau = RE_EMAIL.sub("[email masqué]", orig)
+            nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
+            nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
+            if nouveau != orig:
+                modifications[cid] = nouveau
+                nb_masques += 1
 
     if modifications:
         with con.cursor() as cur:
@@ -209,7 +270,6 @@ def p4_inactifs(con, ref):
             SELECT *
             FROM CLIENTS
             WHERE DATE_DERNIER_CONTACT IS NOT NULL
-            AND TRIM(DATE_DERNIER_CONTACT) <> ''
             AND DATE_DERNIER_CONTACT < %s
             """,
         (limite,),
@@ -232,7 +292,7 @@ def p4_inactifs(con, ref):
         df_stats["date_limite_ref"] = limite
 
         # Table anonyme de statistiques (sans identifiants directs)
-        ecrire_table(con, df_stats, "CLIENTS_INACTIFS_STATS", overwrite=False)
+        ecrire_table(con, df_stats, "STATISTIQUES_ANONYMES", overwrite=False)
 
         # Suppression des fiches inactives de la table CLIENTS
         ids = tuple(df_inactifs["id_client"].tolist())
@@ -275,7 +335,6 @@ def p6_pseudonymisation(con, sel):
 # =====================================================================
 def main():
     parser = argparse.ArgumentParser(description="Procédures de tri RGPD")
-    parser.add_argument("--base", required=True, help="chemin de la base SQLite")
     parser.add_argument("--date", required=True, help="date de référence AAAA-MM-JJ")
     args = parser.parse_args()
 
@@ -284,9 +343,8 @@ def main():
         raise SystemExit("Secret SEL_PSEUDO absent de l'environnement : arrêt sans rien modifier.")
     ref = date.fromisoformat(args.date)
 
-    con = sqlite3.connect(args.base)
-    # DuckDB : remplacez la ligne ci-dessus par
-    #   import duckdb ; con = duckdb.connect(args.base) ; con.begin()
+    con = connecter_snowflake()
+
     try:
         print(f"Tri RGPD au {ref} sur {args.base}")
         p1_doublons(con)
