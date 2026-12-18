@@ -166,15 +166,15 @@ def p3_commentaires(con):
         low = orig.lower()
 
     if any(mot in low for mot in mots_interdits):
-      modifications[cid] = ""
-      nb_vides += 1
+        modifications[cid] = ""
+        nb_vides += 1
     else:
-      nouveau = RE_EMAIL.sub("[email masqué]", orig)
-      nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
-      nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
-      if nouveau != orig:
-        modifications[cid] = nouveau
-        nb_masques += 1
+        nouveau = RE_EMAIL.sub("[email masqué]", orig)
+        nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
+        nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
+        if nouveau != orig:
+            modifications[cid] = nouveau
+            nb_masques += 1
 
     if modifications:
         with con.cursor() as cur:
@@ -201,75 +201,73 @@ def p4_inactifs(con, ref):
     4. Supprimer ces fiches de la table clients.
     5. tracer(...)
     """
-    def p4_inactifs(con, ref):
-        """P4 · Archiver anonymement puis supprimer les clients inactifs > DUREE_CLIENTS_ANS."""
-        limite = date_limite(ref, DUREE_CLIENTS_ANS)
+    limite = date_limite(ref, DUREE_CLIENTS_ANS)
 
-        df_inactifs = lire(
-            con,
-            """
-                SELECT *
-                FROM CLIENTS
-                WHERE DATE_DERNIER_CONTACT IS NOT NULL
-                AND TRIM(DATE_DERNIER_CONTACT) <> ''
-                AND DATE_DERNIER_CONTACT < %s
-                """,
-            (limite,),
-        )
+    df_inactifs = lire(
+        con,
+        """
+            SELECT *
+            FROM CLIENTS
+            WHERE DATE_DERNIER_CONTACT IS NOT NULL
+            AND TRIM(DATE_DERNIER_CONTACT) <> ''
+            AND DATE_DERNIER_CONTACT < %s
+            """,
+        (limite,),
+    )
 
-        nb = len(df_inactifs)
-        if nb > 0:
-            cols_stats = [
-                c
-                for c in [
-                    "date_dernier_contact",
-                    "nb_achats",
-                    "montant_total_eur",
-                    "canal_acquisition",
-                    "tranche_age",
-                ]
-                if c in df_inactifs.columns
+    nb = len(df_inactifs)
+    if nb > 0:
+        cols_stats = [
+            c
+            for c in [
+                "date_dernier_contact",
+                "nb_achats",
+                "montant_total_eur",
+                "canal_acquisition",
+                "tranche_age",
             ]
-            df_stats = df_inactifs[cols_stats].copy()
-            df_stats["date_limite_ref"] = limite
+            if c in df_inactifs.columns
+        ]
+        df_stats = df_inactifs[cols_stats].copy()
+        df_stats["date_limite_ref"] = limite
 
-            # Table anonyme de statistiques (sans identifiants directs)
-            ecrire_table(con, df_stats, "CLIENTS_INACTIFS_STATS", overwrite=False)
+        # Table anonyme de statistiques (sans identifiants directs)
+        ecrire_table(con, df_stats, "CLIENTS_INACTIFS_STATS", overwrite=False)
 
-            # Suppression des fiches inactives de la table CLIENTS
-            ids = tuple(df_inactifs["id_client"].tolist())
-            placeholders = ",".join(["%s"] * len(ids))
-            with con.cursor() as cur:
-                cur.execute(
-                    f"DELETE FROM CLIENTS WHERE ID_CLIENT IN ({placeholders})",
-                    ids,
-                )
+        # Suppression des fiches inactives de la table CLIENTS
+        ids = tuple(df_inactifs["id_client"].tolist())
+        placeholders = ",".join(["%s"] * len(ids))
+        with con.cursor() as cur:
+            cur.execute(
+                f"DELETE FROM CLIENTS WHERE ID_CLIENT IN ({placeholders})",
+                ids,
+            )
 
-        tracer(con, "P4 clients inactifs anonymisés", nb)
-
-
-    def p5_journal(con, ref):
-        """P5 · Journal des connexions.
-
-        1. Supprimer les événements plus anciens que DUREE_JOURNAL_ANS.
-        2. Repérer les saisies qui n'auraient jamais dû être enregistrées, et les masquer.
-        3. Tracer les deux résultats séparément.
-        """
-        # TODO
-        tracer(con, "P5 événements trop anciens supprimés", 0)
-        tracer(con, "P5 saisies masquées", 0)
+    tracer(con, "P4 clients inactifs anonymisés", nb)
 
 
-    def p6_pseudonymisation(con, sel):
-        """P6 · Recréer la table clients_analyse lue par l'application.
+def p5_journal(con, ref):
+    """P5 · Journal des connexions.
 
-        1. Choisir les colonnes utiles à l'analyse ; aucune colonne directement identifiante.
-        2. Remplacer l'e-mail par un pseudonyme HMAC-SHA256 calculé avec sel (voir page 6 du brief).
-        3. ecrire_table(con, df, "clients_analyse")
-        4. tracer(...)
-        """
-        # TODO
-        tracer(con, "P6 table clients_analyse recréée", 0)
+    1. Supprimer les événements plus anciens que DUREE_JOURNAL_ANS.
+    2. Repérer les saisies qui n'auraient jamais dû être enregistrées, et les masquer.
+    3. Tracer les deux résultats séparément.
+    """
+    # TODO
+    tracer(con, "P5 événements trop anciens supprimés", 0)
+    tracer(con, "P5 saisies masquées", 0)
+
+
+def p6_pseudonymisation(con, sel):
+    """P6 · Recréer la table clients_analyse lue par l'application.
+
+    1. Choisir les colonnes utiles à l'analyse ; aucune colonne directement identifiante.
+    2. Remplacer l'e-mail par un pseudonyme HMAC-SHA256 calculé avec sel (voir page 6 du brief).
+    3. ecrire_table(con, df, "clients_analyse")
+    4. tracer(...)
+    """
+    # TODO
+    tracer(con, "P6 table clients_analyse recréée", 0)
 
 
 # =====================================================================
