@@ -38,7 +38,7 @@ RE_EMAIL = re.compile(
 RE_TEL = re.compile(
     r"(?:\+33[\s.-]*[1-9]|0[1-9])(?:[\s.-]*\d){8}",
 )
-RE_IBAN = re.compile(r"\bFR\d{2}(?:[\s.-]*[0-9A-Z]){11,30}\b", re.IGNORECASE)
+RE_IBAN = re.compile(r"IBAN.*", re.IGNORECASE)
 MOTS_SENSIBLES = [
     "sante", "maladie", "handicap", "enceinte", "grossesse",
     "religion", "origine", "syndicat", "politique", "orientation",

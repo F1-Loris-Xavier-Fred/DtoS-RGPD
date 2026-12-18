@@ -16,7 +16,7 @@ CLI00015;Mme;Leclercq;Lucie;01.99.00.51.68;2024-08-18;;2024-11-26;0;0.0;0;recomm
 CLI00017;M.;Henry;Antoine;0199001195;2018-05-08;2024-05-17;2024-05-17;2;103.33;0;magasin;17;17;
 CLI00019;M.;Denis;Olivier;01.99.00.36.08;2026-04-10;2026-06-06;2026-06-06;4;435.11;1;recommandation;19;19;
 CLI00020;M.;Brun;Loïc;0639981629;2026-11-27;;2026-11-28;0;0.0;1;recommandation;20;20;
-CLI00021;M.;Vidal;Samir;+33 6 39 98 07 29;2025-01-12;2025-12-16;2025-12-16;1;27.97;1;magasin;21;21;IBAN communiqué par téléphone : FR76 8882 [téléphone supprimé]96 9327 647
+CLI00021;M.;Vidal;Samir;+33 6 39 98 07 29;2025-01-12;2025-12-16;2025-12-16;1;27.97;1;magasin;21;21;[IBAN supprimé]
 CLI00025;Mme;Garnier;Yasmine;01.99.00.28.11;2026-02-08;2026-04-22;2026-04-22;10;1503.06;1;site web;25;25;A demandé un devis en mars.
 CLI00026;M.;Leroux;Laurent;0639989432;2025-08-10;2026-03-10;2026-03-10;8;1114.28;1;magasin;26;26;
 CLI00028;Mme;  LECLERCQ ;Sarah;0199003682;2026-10-04;2026-12-01;2026-12-01;2;520.18;0;site web;28;28;
@@ -195,7 +195,7 @@ CLI00281;M.;Garcia;Philippe;0639989276;2026-08-17;2026-12-08;2026-12-08;1;202.17
 CLI00282;M.;Fabre;Olivier;01.99.00.27.17;2019-01-17;2023-07-14;2024-12-19;3;545.47;0;site web;282;282;
 CLI00283;M.;Blanchard;Damien;01.99.00.93.69;2019-09-15;2025-04-03;2025-04-03;13;1654.57;1;recommandation;283;283;
 CLI00284;Mme;Noël;Laure;+33 6 39 98 22 79;2022-03-31;2022-12-23;2026-01-30;5;826.12;0;magasin;284;284;Rappeler après le 15 du mois.
-CLI00285;M.;Vidal;Damien;06.39.98.49.24;2025-10-16;2026-10-19;2026-10-19;11;1541.62;1;salon;285;285;IBAN communiqué par téléphone : FR76 5860 1[téléphone supprimé]4 7223 906
+CLI00285;M.;Vidal;Damien;06.39.98.49.24;2025-10-16;2026-10-19;2026-10-19;11;1541.62;1;salon;285;285;[IBAN supprimé]
 CLI00286;M.;Roger;Karim;06 39 98 19 43;2024-07-03;2025-01-30;2025-01-30;3;376.77;1;réseaux sociaux;286;286;
 CLI00287;M.;Arnaud;Yanis;+33 1 99 00 74 07;2026-10-04;2026-11-11;2026-11-11;13;1719.8;1;recommandation;287;287;
 CLI00288;M.;Leclerc;Mathis;06.39.98.49.23;2020-08-01;2024-10-05;2024-10-05;1;117.42;1;magasin;288;288;Militant écologiste, sensible aux arguments environnementaux.
@@ -571,7 +571,7 @@ CLI00830;M.;Kaya;Olivier;+33 6 39 98 62 51;2020-09-08;2024-06-05;2024-06-05;10;9
 CLI00831;M.;Hamon;Karim;0199006867;2019-10-04;2026-03-01;2026-03-01;6;890.9;0;réseaux sociaux;831;831;
 CLI00832;M.;Vidal;Gaëtan;0199006578;2026-10-22;2026-12-02;2026-12-02;2;356.12;0;recommandation;832;832;Achète surtout en période de soldes.
 CLI00834;M.;David;Mathis;01.99.00.00.51;2023-11-07;2024-02-10;2024-02-10;1;189.73;0;salon;834;834;Rappeler après le 15 du mois.
-CLI00835;Mme;Meunier;Agnès;0199009411;2025-12-20;2026-03-05;2026-03-05;2;304.23;0;magasin;835;835;IBAN communiqué par téléphone : FR76 5426 6990 64[téléphone supprimé] 544
+CLI00835;Mme;Meunier;Agnès;0199009411;2025-12-20;2026-03-05;2026-03-05;2;304.23;0;magasin;835;835;[IBAN supprimé]
 CLI00836;M.;Traoré;François;+33 1 99 00 93 02;2025-06-14;2026-11-06;2026-11-06;19;2723.59;1;salon;836;836;
 CLI00837;Mme;Rousseau;Céline;0639986050;2024-07-31;2025-03-02;2025-03-02;5;775.14;0;réseaux sociaux;837;837;Joignable aussi au [téléphone supprimé].
 CLI00838;Mme;Guillaume;Sylvie;06.39.98.07.76;2025-06-06;2025-07-12;2025-07-12;1;17.76;0;magasin;838;838;

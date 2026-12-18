@@ -15,7 +15,7 @@
 
 ### P1 · Doublons
 
-**Codée par :** à attribuer
+**Codée par :**équipe FLX
 - Ce que la procédure détecte : plusieurs fiches pouvant désigner la même personne.
 - Critère utilisé pour dire « même personne » : e-mail normalisé dans `USERS`, puis nom, prénom et date de naissance si l'e-mail est absent.
 - Pourquoi pas le nom et le prénom : ils peuvent être identiques pour deux personnes différentes.
@@ -28,7 +28,7 @@
 
 ### P2 · Minimisation
 
-**Codée par :** à attribuer
+**Codée par :** équipe FLX
 - Ce que la procédure détecte : date de naissance et consentements invalides.
 - Tranches d'âge choisies : `0-14`, `15-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65+`.
 - Règle appliquée à la date de naissance : calculer `tranche_age`, supprimer `date_naissance`.
@@ -64,7 +64,7 @@
 
 ### P5 · Journal des connexions
 
-**Codée par :** à attribuer
+**Codée par :** équipe FLX
 - Ce qui est supprimé : événements antérieurs à un an.
 - Ce qui est masqué : e-mails et téléphones saisis dans `identifiant_saisi`, avec les motifs définis.
 - Ce qui est conservé malgré tout, et pourquoi (sécurité) : horodatage, résultat et navigateur pour la traçabilité des tentatives.
@@ -75,7 +75,7 @@
 
 ### P6 · Table d'analyse pseudonymisée
 
-**Codée par :** à attribuer
+**Codée par :** équipe FLX
 - Colonnes gardées : HMAC, tranche d'âge, date du dernier contact, nombre d'achats, montant total, consentement newsletter et canal d'acquisition.
 - Colonnes retirées : nom, prénom, e-mail, téléphone, adresse, civilité inutile, commentaire et date de naissance.
 - Méthode de pseudonymisation : HMAC-SHA256 de `USERS.NOM_USER` avec un secret en environnement.

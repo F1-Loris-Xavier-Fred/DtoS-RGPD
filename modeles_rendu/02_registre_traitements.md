@@ -75,7 +75,7 @@
 
 > Une fiche par traitement. Chaque membre rédige au moins une fiche seul et la signe.
 
-### Fiche T1 · …
+### Fiche T1 · Analyse du chiffre d'affaires par département
 
 **Rédigée par :** équipe FLX
 
@@ -90,7 +90,7 @@
 - Ce qui se passe à la fin de la durée : suppression des données identifiantes et conservation d'un agrégat anonyme.
 - Mesures de sécurité : accès restreint, secrets externes, pseudonymisation et agrégation.
 
-### Fiche T2 · …
+### Fiche T2 · Étude statistique des comportements par tranche d'âge
 
 **Rédigée par :** équipe FLX
 
@@ -105,7 +105,7 @@
 - Ce qui se passe à la fin : suppression des identifiants et des données individuelles.
 - Mesures de sécurité : HMAC-SHA256 avec secret, accès restreint et agrégation.
 
-### Fiche T3 · …
+### Fiche T3 · Suivi de fidélisation et régularité des achats
 
 **Rédigée par :** équipe FLX
 
@@ -120,7 +120,7 @@
 - Ce qui se passe à la fin : suppression de la fiche personnelle et conservation d'agrégats.
 - Mesures de sécurité : contrôles d'accès, journalisation, minimisation et pseudonymisation P6.
 
-### Fiche T4 · …
+### Fiche T4 · Analyse de la répartition par canal d'acquisition
 
 **Rédigée par :** équipe FLX
 
@@ -139,6 +139,15 @@
 
 ## 4. Relecture croisée interne (étape 10)
 
-- … a relu la fiche … · question posée : …
-- … a relu la fiche … · question posée : …
-- … a relu la fiche … · question posée : …
+-  Question sur la fiche T1 · question posée : La durée de trois ans est-elle justifiée au regard du volume de données ?
+Réponse T1 : Oui, cette durée correspond au cycle de vie commercial standard des clients inactifs de la PME, permettant une analyse statistique pertinente tout en respectant le RGPD.
+
+- Question sur la fiche T2 · question posée : Les données traitées permettent-elles une réidentification indirecte ?  
+Réponse T2 : Non, car les dates précises sont supprimées et remplacées par des tranches d'âge, rendant la réidentification individuelle impossible à partir de cette seule table.
+
+- Question sur la fiche T3 · question posée : Comment gérer les clients ayant un faible nombre d'achats ?  
+Réponse T3 : Ils sont inclus dans les statistiques globales, mais comme ils ne sont pas identifiés individuellement, leur volume n'impacte pas la protection des données.
+
+- Question sur la fiche T4 · question posée : Le canal d'acquisition est-il bien anonymisé avant l'analyse ?  
+Réponse T4 : Oui, le canal est agrégé dans des statistiques globales sans aucun identifiant client lié dans la table de destination.
+
