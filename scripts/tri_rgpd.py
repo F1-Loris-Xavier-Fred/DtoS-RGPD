@@ -166,15 +166,15 @@ def p3_commentaires(con):
         low = orig.lower()
 
     if any(mot in low for mot in mots_interdits):
-      modifications[cid] = ""
-      nb_vides += 1
+        modifications[cid] = ""
+        nb_vides += 1
     else:
-      nouveau = RE_EMAIL.sub("[email masqué]", orig)
-      nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
-      nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
-      if nouveau != orig:
-        modifications[cid] = nouveau
-        nb_masques += 1
+        nouveau = RE_EMAIL.sub("[email masqué]", orig)
+        nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
+        nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
+        if nouveau != orig:
+            modifications[cid] = nouveau
+            nb_masques += 1
 
     if modifications:
         with con.cursor() as cur:
