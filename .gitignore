@@ -170,3 +170,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 /onglets/graph copy.py
+/data/projet.db

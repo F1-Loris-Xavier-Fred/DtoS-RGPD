@@ -17,26 +17,41 @@ def verify_password(password: str, hashed: str) -> bool:
 
 def enregistrer_tentative_login(nom_user: str, succes: bool, motif: str) -> None:
     """Enregistre une tentative de connexion (succès ou échec) dans Snowflake."""
+    horodatage_paris = datetime.now(ZoneInfo("Europe/Paris"))
     evenement = {
         "id_evenement": f"APP{uuid.uuid4().hex[:7].upper()}",
-        "date_tentative": datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M:%S %Z"),
-        "nom_user": (nom_user or "").strip() or "<vide>",
-        "statut": "SUCCESS" if succes else "FAILED",
+        "horodatage": horodatage_paris.astimezone(ZoneInfo("UTC")).replace(tzinfo=None),
+        "identifiant_saisi": (nom_user or "").strip() or "<vide>",
+        "resultat": "SUCCESS" if succes else "FAILED",
         "motif": motif,
     }
 
-    # On ne garde l'historique en session que pour un admin
     user = st.session_state.get("user")
     if isinstance(user, dict) and str(user.get("role", "")).strip().lower() == "admin":
-        historique = st.session_state.setdefault("login_logs", [])
-        historique.append(evenement)
+        historique = st.session_state.setdefault("connexions", [])
+        historique.append(
+            {
+                "id_evenement": evenement["id_evenement"],
+                "date_tentative": horodatage_paris.strftime("%Y-%m-%d %H:%M:%S %Z"),
+                "nom_user": evenement["identifiant_saisi"],
+                "statut": evenement["resultat"],
+                "motif": evenement["motif"],
+            }
+        )
     else:
-        st.session_state.pop("login_logs", None)
+        st.session_state.pop("connexions", None)
 
     conn = st.connection("snowflake")
     sql = """
-        INSERT INTO DTOS.GOLD.LOGIN_LOGS (ID_EVENEMENT, DATE_TENTATIVE, NOM_USER, STATUT, MOTIF)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO DTOS.GOLD.CONNEXIONS (
+            ID_EVENEMENT,
+            HORODATAGE,
+            IDENTIFIANT_SAISI,
+            ADRESSE_IP,
+            RESULTAT,
+            NAVIGATEUR
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
     """
 
     raw_conn = conn.raw_connection
@@ -46,10 +61,11 @@ def enregistrer_tentative_login(nom_user: str, succes: bool, motif: str) -> None
             sql,
             (
                 evenement["id_evenement"],
-                evenement["date_tentative"],
-                evenement["nom_user"],
-                evenement["statut"],
-                evenement["motif"],
+                evenement["horodatage"],
+                evenement["identifiant_saisi"],
+                None,
+                f"{evenement['resultat']} - {evenement['motif']}",
+                "Streamlit",
             ),
             _force_qmark_paramstyle=True,
         )

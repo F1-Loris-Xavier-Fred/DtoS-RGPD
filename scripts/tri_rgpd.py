@@ -4,8 +4,8 @@ Groupe : …
 Membres : …
 
 Lancement (le secret est lu dans l'environnement, jamais écrit ici) :
-    Windows PowerShell :  $env:SEL_PSEUDO="votre-secret" ; python scripts/tri_rgpd.py --base donnees/projet.db --date 2026-12-14
-    macOS / Linux :       SEL_PSEUDO="votre-secret" python scripts/tri_rgpd.py --base donnees/projet.db --date 2026-12-14
+    Windows PowerShell :  $env:SEL_PSEUDO="votre-secret" ; python scripts/tri_rgpd.py --date 2026-12-14
+    macOS / Linux :       SEL_PSEUDO="votre-secret" python scripts/tri_rgpd.py --date 2026-12-14
 
 Ce qui est déjà écrit : les paramètres, la vérification du secret, les fonctions utilitaires
 (lire, ecrire_table, colonne_existe, tracer) et l'ordre d'exécution.
@@ -115,6 +115,7 @@ def connecter_snowflake():
       database=os.environ["SNOWFLAKE_DATABASE"],
       schema=os.environ["SNOWFLAKE_SCHEMA"],
   )
+
 
 def lire(con, requete, parametres=()):
   """Exécute une requête SELECT sur Snowflake et renvoie un DataFrame."""
@@ -272,6 +273,7 @@ def p1_doublons(con):
     5. tracer(con, "P1 doublons supprimés", nombre)
     """
     cols = _colonnes_table(con, "CLIENTS")
+    cols_upper = {c.upper() for c in cols}
     col_nom = "NOM_CLIENT" if "nom_client" in cols else "NOM"
     col_prenom = "PRENOM_CLIENT" if "prenom_client" in cols else "PRENOM"
     col_dob = "DATE_NAISSANCE" if "date_naissance" in cols else "NULL"
@@ -283,29 +285,36 @@ def p1_doublons(con):
                    DATE_DERNIER_CONTACT, NB_ACHATS, MONTANT_TOTAL_EUR
             FROM CLIENTS
         """
+        df = lire(con, requete)
     elif "id_user" in cols:
+        expr_nom = f"c.{col_nom}" if col_nom in cols_upper else "NULL"
+        expr_prenom = f"c.{col_prenom}" if col_prenom in cols_upper else "NULL"
+        expr_dob = f"c.{col_dob}" if col_dob != "NULL" else "NULL"
         requete = f"""
-            SELECT c.ID_CLIENT, u.NOM_USER AS EMAIL, c.{col_nom} AS NOM,
-                   c.{col_prenom} AS PRENOM, c.{col_dob} AS DATE_NAISSANCE,
+            SELECT c.ID_CLIENT, u.NOM_USER AS EMAIL, {expr_nom} AS NOM,
+                   {expr_prenom} AS PRENOM, {expr_dob} AS DATE_NAISSANCE,
                    c.DATE_CREATION, c.DATE_DERNIER_CONTACT,
                    c.NB_ACHATS, c.MONTANT_TOTAL_EUR, c.ID_USER
             FROM CLIENTS c
             LEFT JOIN USERS u ON c.ID_USER = u.ID_USER
         """
+        df = lire(con, requete)
     else:
-        requete = f"""
-            SELECT ID_CLIENT, NULL AS EMAIL, {col_nom} AS NOM, {col_prenom} AS PRENOM,
-                   {col_dob} AS DATE_NAISSANCE, DATE_CREATION,
-                   DATE_DERNIER_CONTACT, NB_ACHATS, MONTANT_TOTAL_EUR
-            FROM CLIENTS
-        """
+        cols_str = ", ".join([
+            c for c in cols
+            if c.lower() in [
+                "id_client", col_nom.lower(), col_prenom.lower(),
+                "date_creation", "date_dernier_contact", "nb_achats", "montant_total_eur",
+            ]
+        ])
+        requete = f"SELECT {cols_str} FROM CLIENTS"
+        df = lire(con, requete)
+        df["email"] = None
 
-    df = lire(con, requete)
     if df.empty:
         tracer(con, "P1 doublons supprimés", 0)
         return
 
-    # Clé fiable : e-mail normalisé si présent, sinon (nom, prénom sans accents, date de naissance)
     def construire_cle(row):
         email = str(row.email or "").strip().lower()
         if email:
@@ -368,7 +377,6 @@ def p2_minimisation(con, ref):
         with con.cursor() as cur:
             cur.execute("ALTER TABLE CLIENTS ADD COLUMN TRANCHE_AGE VARCHAR(30)")
 
-    # Détermine si CONSENTEMENT_NEWSLETTER est booléen (DDL Snowflake) ou texte ('oui'/'non')
     est_booleen = any(isinstance(v, bool) for v in df["consentement_newsletter"].dropna())
     if not est_booleen:
         meta = lire(
@@ -560,7 +568,6 @@ def p4_inactifs(con, ref):
                 ids,
             )
 
-            # Supprime aussi les comptes utilisateurs associés (contenant l'e-mail)
             if "id_user" in df_inactifs.columns:
                 user_ids = [int(uid) for uid in df_inactifs["id_user"].dropna().unique().tolist()]
                 _supprimer_users_orphelins(con, user_ids)
