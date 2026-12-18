@@ -22,6 +22,7 @@ import sqlite3
 from datetime import date, datetime
 
 import pandas as pd
+from snowflake.connector.pandas_tools import write_pandas
 
 # =====================================================================
 # Règles de la PME (page 2 du brief) : à modifier ici seulement
@@ -31,31 +32,58 @@ DUREE_JOURNAL_ANS = 1   # journaux de connexion
 AGE_CONSENTEMENT = 15   # en dessous, le consentement seul n'est pas valable
 
 # Vos motifs et listes de mots (mercredi) : testez-les sur regex101 avant
-RE_EMAIL = re.compile(r"…")        # TODO
-RE_TEL = re.compile(r"…")          # TODO : tous les formats présents dans le fichier
-RE_IBAN = re.compile(r"…")         # TODO
-MOTS_SENSIBLES = []                # TODO : construits en lisant les commentaires
-MOTS_EXCESSIFS = []                # TODO
+RE_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", re.IGNORECASE)
+RE_TEL = re.compile(r"(?<!\d)(?:\+33[\s.]?\d(?:[\s.]?\d{2}){4}|0\d(?:[\s.]?\d{2}){4})(?!\d)")
+RE_IBAN = re.compile(r"\bFR\d{2}(?:[\s]?\d{4}){5}[\s]?\d{3}\b", re.IGNORECASE)
+
+MOTS_SENSIBLES = [
+    "enceinte",
+    "grossesse",
+    "chimiothérapie",
+    "chimio",
+    "diabétique",
+    "diabète",
+    "arrêt maladie",
+    "malvoyante",
+    "malvoyant",
+    "ramadan",
+    "shabbat",
+    "syndical",
+]
+MOTS_EXCESSIFS = [
+    "mauvais payeur",
+    "désagréable",
+    "radin",
+    "pénible",
+    "revendicatif",
+]
 
 
 # =====================================================================
 # Fonctions utilitaires : déjà écrites, ne pas modifier
 # =====================================================================
 def lire(con, requete, parametres=()):
-    """Exécute une requête SELECT et renvoie un DataFrame (marche avec sqlite3 et duckdb)."""
-    cur = con.execute(requete, parametres)
-    colonnes = [d[0] for d in cur.description]
+  """Exécute une requête SELECT sur Snowflake et renvoie un DataFrame."""
+  with con.cursor() as cur:
+    cur.execute(requete, parametres)
+    colonnes = [d[0].lower() for d in cur.description]
     return pd.DataFrame(cur.fetchall(), columns=colonnes)
 
 
 def ecrire_table(con, df, nom_table):
-    """Remplace complètement la table nom_table par le contenu de df."""
-    if isinstance(con, sqlite3.Connection):
-        df.to_sql(nom_table, con, if_exists="replace", index=False)
-    else:  # duckdb
-        con.register("df_temp", df)
-        con.execute(f"CREATE OR REPLACE TABLE {nom_table} AS SELECT * FROM df_temp")
-        con.unregister("df_temp")
+  """Remplace complètement la table nom_table dans Snowflake par le contenu de df."""
+  df_out = df.copy()
+  df_out.columns = [c.upper() for c in df_out.columns]
+
+  ok, _, _, _ = write_pandas(
+      con,
+      df_out,
+      table_name=nom_table.upper(),
+      overwrite=True,
+      auto_create_table=True,
+  )
+  if not ok:
+    raise RuntimeError(f"Échec de l'écriture dans {nom_table}")
 
 
 def colonne_existe(con, table, colonne):
@@ -123,9 +151,44 @@ def p3_commentaires(con):
     4. Mettre à jour uniquement les lignes qui ont changé.
     5. Tracer les commentaires vidés et les commentaires masqués séparément.
     """
-    # TODO
-    tracer(con, "P3 commentaires vidés", 0)
-    tracer(con, "P3 commentaires masqués", 0)
+    df = lire(con,"SELECT ID_CLIENT, COMMENTAIRE_CONSEILLER FROM CLIENTS",)
+
+    mots_interdits = [m.lower() for m in (MOTS_SENSIBLES + MOTS_EXCESSIFS)]
+    nb_vides = 0
+    nb_masques = 0
+    modifications = {}
+    
+    for row in df.itertuples(index=False):
+        cid = row.id_client
+        orig = row.commentaire_conseiller.lower() or ""
+        if orig.strip() == "":
+            continue
+
+    if any(mot in low for mot in mots_interdits):
+      modifications[cid] = ""
+      nb_vides += 1
+    else:
+      nouveau = RE_EMAIL.sub("[email masqué]", orig)
+      nouveau = RE_TEL.sub("[téléphone masqué]", nouveau)
+      nouveau = RE_IBAN.sub("[IBAN masqué]", nouveau)
+      if nouveau != orig:
+        modifications[cid] = nouveau
+        nb_masques += 1
+
+    if modifications:
+        with con.cursor() as cur:
+            for cid, val in modifications.items():
+                cur.execute(
+                    """
+                    UPDATE CLIENTS
+                    SET COMMENTAIRE_CONSEILLER = %s
+                    WHERE ID_CLIENT = %s
+                    """,
+                    (val, cid),
+                )
+
+    tracer(con, "P3 commentaires vidés", nb_vides)
+    tracer(con, "P3 commentaires masqués", nb_masques)
 
 
 def p4_inactifs(con, ref):
@@ -137,32 +200,75 @@ def p4_inactifs(con, ref):
     4. Supprimer ces fiches de la table clients.
     5. tracer(...)
     """
-    # TODO
-    tracer(con, "P4 clients inactifs anonymisés", 0)
+    def p4_inactifs(con, ref):
+        """P4 · Archiver anonymement puis supprimer les clients inactifs > DUREE_CLIENTS_ANS."""
+        limite = date_limite(ref, DUREE_CLIENTS_ANS)
+
+        df_inactifs = lire(
+            con,
+            """
+                SELECT *
+                FROM CLIENTS
+                WHERE DATE_DERNIER_CONTACT IS NOT NULL
+                AND TRIM(DATE_DERNIER_CONTACT) <> ''
+                AND DATE_DERNIER_CONTACT < %s
+                """,
+            (limite,),
+        )
+
+        nb = len(df_inactifs)
+        if nb > 0:
+            cols_stats = [
+                c
+                for c in [
+                    "date_dernier_contact",
+                    "nb_achats",
+                    "montant_total_eur",
+                    "canal_acquisition",
+                    "tranche_age",
+                ]
+                if c in df_inactifs.columns
+            ]
+            df_stats = df_inactifs[cols_stats].copy()
+            df_stats["date_limite_ref"] = limite
+
+            # Table anonyme de statistiques (sans identifiants directs)
+            _ecrire_snowflake(con, df_stats, "CLIENTS_INACTIFS_STATS", overwrite=False)
+
+            # Suppression des fiches inactives de la table CLIENTS
+            ids = tuple(df_inactifs["id_client"].tolist())
+            placeholders = ",".join(["%s"] * len(ids))
+            with con.cursor() as cur:
+                cur.execute(
+                    f"DELETE FROM CLIENTS WHERE ID_CLIENT IN ({placeholders})",
+                    ids,
+                )
+
+        tracer(con, "P4 clients inactifs anonymisés", nb)
 
 
-def p5_journal(con, ref):
-    """P5 · Journal des connexions.
+    def p5_journal(con, ref):
+        """P5 · Journal des connexions.
 
-    1. Supprimer les événements plus anciens que DUREE_JOURNAL_ANS.
-    2. Repérer les saisies qui n'auraient jamais dû être enregistrées, et les masquer.
-    3. Tracer les deux résultats séparément.
-    """
-    # TODO
-    tracer(con, "P5 événements trop anciens supprimés", 0)
-    tracer(con, "P5 saisies masquées", 0)
+        1. Supprimer les événements plus anciens que DUREE_JOURNAL_ANS.
+        2. Repérer les saisies qui n'auraient jamais dû être enregistrées, et les masquer.
+        3. Tracer les deux résultats séparément.
+        """
+        # TODO
+        tracer(con, "P5 événements trop anciens supprimés", 0)
+        tracer(con, "P5 saisies masquées", 0)
 
 
-def p6_pseudonymisation(con, sel):
-    """P6 · Recréer la table clients_analyse lue par l'application.
+    def p6_pseudonymisation(con, sel):
+        """P6 · Recréer la table clients_analyse lue par l'application.
 
-    1. Choisir les colonnes utiles à l'analyse ; aucune colonne directement identifiante.
-    2. Remplacer l'e-mail par un pseudonyme HMAC-SHA256 calculé avec sel (voir page 6 du brief).
-    3. ecrire_table(con, df, "clients_analyse")
-    4. tracer(...)
-    """
-    # TODO
-    tracer(con, "P6 table clients_analyse recréée", 0)
+        1. Choisir les colonnes utiles à l'analyse ; aucune colonne directement identifiante.
+        2. Remplacer l'e-mail par un pseudonyme HMAC-SHA256 calculé avec sel (voir page 6 du brief).
+        3. ecrire_table(con, df, "clients_analyse")
+        4. tracer(...)
+        """
+        # TODO
+        tracer(con, "P6 table clients_analyse recréée", 0)
 
 
 # =====================================================================
