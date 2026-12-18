@@ -72,21 +72,20 @@ MOTS_EXCESSIFS = [
 # Fonctions utilitaires : déjà écrites, ne pas modifier
 # =====================================================================
 def charger_env():
-  """Charge .env depuis <racine>/.streamlit/.env sans écraser l'environnement."""
+  """Charge .env depuis <racine>/.env et <racine>/.streamlit/.env sans écraser l'environnement."""
   racine = Path(__file__).resolve().parents[1]
-  chemin_env = racine / ".streamlit" / ".env"
-  fichier = Path(chemin_env)
-
-  if load_dotenv is not None:
-    load_dotenv(dotenv_path=fichier, override=False)
-    return
-
-  for ligne in fichier.read_text(encoding="utf-8").splitlines():
-    ligne = ligne.strip()
-    if not ligne or ligne.startswith("#") or "=" not in ligne:
+  for fichier in (racine / ".env", racine / ".streamlit" / ".env"):
+    if not fichier.exists():
       continue
-    cle, valeur = ligne.split("=", 1)
-    os.environ.setdefault(cle.strip(), valeur.strip().strip('"').strip("'"))
+    if load_dotenv is not None:
+      load_dotenv(dotenv_path=fichier, override=False)
+      continue
+    for ligne in fichier.read_text(encoding="utf-8").splitlines():
+      ligne = ligne.strip()
+      if not ligne or ligne.startswith("#") or "=" not in ligne:
+        continue
+      cle, valeur = ligne.split("=", 1)
+      os.environ.setdefault(cle.strip(), valeur.strip().strip('"').strip("'"))
 
 
 def connecter_snowflake():
@@ -706,6 +705,7 @@ def main():
     parser.add_argument("--date", required=True, help="date de référence AAAA-MM-JJ")
     args = parser.parse_args()
 
+    charger_env()
     sel = os.environ.get("SEL_PSEUDO")
     if not sel:
         raise SystemExit("Secret SEL_PSEUDO absent de l'environnement : arrêt sans rien modifier.")

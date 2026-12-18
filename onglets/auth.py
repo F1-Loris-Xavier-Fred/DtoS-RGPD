@@ -36,7 +36,7 @@ def enregistrer_tentative_login(nom_user: str, succes: bool, motif: str) -> None
     conn = st.connection("snowflake")
     sql = """
         INSERT INTO DTOS.GOLD.LOGIN_LOGS (ID_EVENEMENT, DATE_TENTATIVE, NOM_USER, STATUT, MOTIF)
-        VALUES (%s, %s, %s, %s, %s)
+        VALUES (?, ?, ?, ?, ?)
     """
 
     raw_conn = conn.raw_connection
@@ -51,6 +51,7 @@ def enregistrer_tentative_login(nom_user: str, succes: bool, motif: str) -> None
                 evenement["statut"],
                 evenement["motif"],
             ),
+            _force_qmark_paramstyle=True,
         )
         raw_conn.commit()
     finally:
