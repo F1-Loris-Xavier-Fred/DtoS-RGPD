@@ -7,6 +7,7 @@ Lancement : streamlit run app.py
 import base64
 from pathlib import Path
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 # st.set_page_config doit être appelé avant toute autre commande Streamlit
@@ -167,6 +168,84 @@ def charger_donnees_gold_csv() -> tuple[ # Obsolète mais on garde au cas où
 
     return df_circuits, df_gp, df_status, df_laps, df_ecuries, df_pilotes
 
+
+@st.cache_data(ttl=60)
+def charger_clients_analyse() -> pd.DataFrame:
+    """Charge la table pseudonymisée CLIENTS_ANALYSE depuis Snowflake."""
+    conn = st.connection("snowflake")
+    try:
+        df = conn.query(
+            """
+            SELECT ID_CLIENT, TRANCHE_AGE, DATE_DERNIER_CONTACT,
+                   NB_ACHATS, MONTANT_TOTAL_EUR, CONSENTEMENT_NEWSLETTER, CANAL_ACQUISITION
+            FROM DTOS.GOLD.CLIENTS_ANALYSE
+            """,
+            ttl=60,
+        )
+        df.columns = df.columns.str.lower()
+        return df
+    except Exception:
+        return pd.DataFrame()
+
+
+def _afficher_onglet_clients() -> None:
+    """Affiche les analyses clients à partir de la table pseudonymisée CLIENTS_ANALYSE."""
+    st.subheader("Analyse Clients (table pseudonymisée `CLIENTS_ANALYSE`)")
+    df_clients = charger_clients_analyse()
+    if df_clients.empty:
+        st.info("La table `CLIENTS_ANALYSE` est vide ou absente. Exécutez `scripts/tri_rgpd.py` pour l'alimenter.")
+        return
+
+    df = df_clients.copy()
+    df["nb_achats"] = pd.to_numeric(df["nb_achats"], errors="coerce").fillna(0)
+    df["montant_total_eur"] = pd.to_numeric(df["montant_total_eur"], errors="coerce").fillna(0.0)
+    df["consentement_newsletter"] = df["consentement_newsletter"].fillna(False).astype(bool)
+
+    nb_total = len(df)
+    ca_total = float(df["montant_total_eur"].sum())
+    taux_fideles = float((df["nb_achats"] >= 2).mean() * 100) if nb_total else 0.0
+    taux_newsletter = float(df["consentement_newsletter"].mean() * 100) if nb_total else 0.0
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Clients actifs (pseudonymisés)", f"{nb_total}")
+    k2.metric("Chiffre d'affaires total", f"{ca_total:,.2f} €".replace(",", " "))
+    k3.metric("Clients fidèles (>= 2 achats)", f"{taux_fideles:.1f} %")
+    k4.metric("Consentement newsletter", f"{taux_newsletter:.1f} %")
+
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        ca_age = (
+            df.groupby("tranche_age", as_index=False)["montant_total_eur"]
+            .sum()
+            .sort_values("tranche_age")
+        )
+        fig_age = px.bar(
+            ca_age,
+            x="tranche_age",
+            y="montant_total_eur",
+            title="Chiffre d'affaires par tranche d'âge",
+            labels={"tranche_age": "Tranche d'âge", "montant_total_eur": "CA (€)"},
+        )
+        st.plotly_chart(fig_age, width="stretch")
+
+    with col_g2:
+        canaux = (
+            df.groupby("canal_acquisition", as_index=False)
+            .agg(nb_clients=("id_client", "count"), ca=("montant_total_eur", "sum"))
+            .sort_values("nb_clients", ascending=False)
+        )
+        fig_canal = px.bar(
+            canaux,
+            x="canal_acquisition",
+            y="nb_clients",
+            title="Clients par canal d'acquisition",
+            labels={"canal_acquisition": "Canal", "nb_clients": "Nombre de clients"},
+        )
+        st.plotly_chart(fig_canal, width="stretch")
+
+    st.caption("Aperçu sans aucune donnée directement identifiante (`ID_CLIENT` en HMAC-SHA256).")
+    st.dataframe(df.head(20), width="stretch", hide_index=True)
+
 @st.cache_data
 def charger_donnees_gold() -> tuple[
     pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame
@@ -215,6 +294,84 @@ def charger_donnees_gold() -> tuple[
         df_laps["annee"] = pd.to_numeric(df_laps["id_saison"], errors="coerce")
 
     return df_circuits, df_gp, df_status, df_laps, df_ecuries, df_pilotes
+
+
+@st.cache_data(ttl=60)
+def charger_clients_analyse() -> pd.DataFrame:
+    """Charge la table pseudonymisée CLIENTS_ANALYSE depuis Snowflake."""
+    conn = st.connection("snowflake")
+    try:
+        df = conn.query(
+            """
+            SELECT ID_CLIENT, TRANCHE_AGE, DATE_DERNIER_CONTACT,
+                   NB_ACHATS, MONTANT_TOTAL_EUR, CONSENTEMENT_NEWSLETTER, CANAL_ACQUISITION
+            FROM DTOS.GOLD.CLIENTS_ANALYSE
+            """,
+            ttl=60,
+        )
+        df.columns = df.columns.str.lower()
+        return df
+    except Exception:
+        return pd.DataFrame()
+
+
+def _afficher_onglet_clients() -> None:
+    """Affiche les analyses clients à partir de la table pseudonymisée CLIENTS_ANALYSE."""
+    st.subheader("Analyse Clients (table pseudonymisée `CLIENTS_ANALYSE`)")
+    df_clients = charger_clients_analyse()
+    if df_clients.empty:
+        st.info("La table `CLIENTS_ANALYSE` est vide ou absente. Exécutez `scripts/tri_rgpd.py` pour l'alimenter.")
+        return
+
+    df = df_clients.copy()
+    df["nb_achats"] = pd.to_numeric(df["nb_achats"], errors="coerce").fillna(0)
+    df["montant_total_eur"] = pd.to_numeric(df["montant_total_eur"], errors="coerce").fillna(0.0)
+    df["consentement_newsletter"] = df["consentement_newsletter"].fillna(False).astype(bool)
+
+    nb_total = len(df)
+    ca_total = float(df["montant_total_eur"].sum())
+    taux_fideles = float((df["nb_achats"] >= 2).mean() * 100) if nb_total else 0.0
+    taux_newsletter = float(df["consentement_newsletter"].mean() * 100) if nb_total else 0.0
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Clients actifs (pseudonymisés)", f"{nb_total}")
+    k2.metric("Chiffre d'affaires total", f"{ca_total:,.2f} €".replace(",", " "))
+    k3.metric("Clients fidèles (>= 2 achats)", f"{taux_fideles:.1f} %")
+    k4.metric("Consentement newsletter", f"{taux_newsletter:.1f} %")
+
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        ca_age = (
+            df.groupby("tranche_age", as_index=False)["montant_total_eur"]
+            .sum()
+            .sort_values("tranche_age")
+        )
+        fig_age = px.bar(
+            ca_age,
+            x="tranche_age",
+            y="montant_total_eur",
+            title="Chiffre d'affaires par tranche d'âge",
+            labels={"tranche_age": "Tranche d'âge", "montant_total_eur": "CA (€)"},
+        )
+        st.plotly_chart(fig_age, width="stretch")
+
+    with col_g2:
+        canaux = (
+            df.groupby("canal_acquisition", as_index=False)
+            .agg(nb_clients=("id_client", "count"), ca=("montant_total_eur", "sum"))
+            .sort_values("nb_clients", ascending=False)
+        )
+        fig_canal = px.bar(
+            canaux,
+            x="canal_acquisition",
+            y="nb_clients",
+            title="Clients par canal d'acquisition",
+            labels={"canal_acquisition": "Canal", "nb_clients": "Nombre de clients"},
+        )
+        st.plotly_chart(fig_canal, width="stretch")
+
+    st.caption("Aperçu sans aucune donnée directement identifiante (`ID_CLIENT` en HMAC-SHA256).")
+    st.dataframe(df.head(20), width="stretch", hide_index=True)
 
 charger_css()
 df_circuits, df_gp, df_status, df_laps, df_ecuries, df_pilotes = charger_donnees_gold()
@@ -414,7 +571,7 @@ contexte = {
 
 est_admin = admin._est_admin()
 
-noms_onglets = ["Accueil", "Entonnoir", "Graphiques", "Circuits", "Écuries"]
+noms_onglets = ["Accueil", "Entonnoir", "Graphiques", "Circuits", "Écuries", "Clients"]
 if est_admin:
     noms_onglets.append("Admin")
 
@@ -435,6 +592,9 @@ with onglets[3]:
 with onglets[4]:
     ecuries.afficher(contexte)
 
+with onglets[5]:
+    _afficher_onglet_clients()
+
 if est_admin:
-    with onglets[5]:
+    with onglets[6]:
         admin.afficher()

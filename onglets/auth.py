@@ -1,15 +1,24 @@
-from datetime import datetime, timezone
+from datetime import datetime
+import uuid
 from zoneinfo import ZoneInfo
 import bcrypt
 import streamlit as st
 
+
 def verify_password(password: str, hashed: str) -> bool:
-    return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
+    """Vérifie un mot de passe contre un hash bcrypt stocké en base."""
+    if not password or not hashed or not str(hashed).startswith("$2"):
+        return False
+    try:
+        return bcrypt.checkpw(password.encode("utf-8"), str(hashed).encode("utf-8"))
+    except ValueError:
+        return False
 
 
 def enregistrer_tentative_login(nom_user: str, succes: bool, motif: str) -> None:
     """Enregistre une tentative de connexion (succès ou échec) dans Snowflake."""
     evenement = {
+        "id_evenement": f"APP{uuid.uuid4().hex[:7].upper()}",
         "date_tentative": datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M:%S %Z"),
         "nom_user": (nom_user or "").strip() or "<vide>",
         "statut": "SUCCESS" if succes else "FAILED",
@@ -25,26 +34,31 @@ def enregistrer_tentative_login(nom_user: str, succes: bool, motif: str) -> None
         st.session_state.pop("login_logs", None)
 
     conn = st.connection("snowflake")
-    safe_date = evenement["date_tentative"].replace("'", "''")
-    safe_user = evenement["nom_user"].replace("'", "''")
-    safe_statut = evenement["statut"].replace("'", "''")
-    safe_motif = evenement["motif"].replace("'", "''")
-
-    sql = f"""
-        INSERT INTO DTOS.GOLD.LOGIN_LOGS (DATE_TENTATIVE, NOM_USER, STATUT, MOTIF)
-        VALUES ('{safe_date}', '{safe_user}', '{safe_statut}', '{safe_motif}')
+    sql = """
+        INSERT INTO DTOS.GOLD.LOGIN_LOGS (ID_EVENEMENT, DATE_TENTATIVE, NOM_USER, STATUT, MOTIF)
+        VALUES (%s, %s, %s, %s, %s)
     """
 
     raw_conn = conn.raw_connection
     cursor = raw_conn.cursor()
     try:
-        cursor.execute(sql)
+        cursor.execute(
+            sql,
+            (
+                evenement["id_evenement"],
+                evenement["date_tentative"],
+                evenement["nom_user"],
+                evenement["statut"],
+                evenement["motif"],
+            ),
+        )
         raw_conn.commit()
     finally:
         cursor.close()
 
 
 def verifier_connexion(nom_user: str, mdp_user: str) -> tuple[dict | None, str]:
+    """Vérifie les identifiants contre DTOS.GOLD.USERS (comptes applicatifs uniquement)."""
     identifiant = (nom_user or "").strip()
     if not identifiant or not mdp_user:
         return None, "Identifiant ou mot de passe vide"
@@ -63,6 +77,10 @@ def verifier_connexion(nom_user: str, mdp_user: str) -> tuple[dict | None, str]:
         return None, "Utilisateur introuvable"
 
     df.columns = df.columns.str.upper()
+    role = str(df.iloc[0]["ROLE"]).strip().lower()
+    if role not in {"admin", "lecteur"}:
+        return None, "Compte non autorisé sur l'application"
+
     hash_en_base = df.iloc[0]["MDP_USER"]
     if verify_password(mdp_user, hash_en_base):
         return (
